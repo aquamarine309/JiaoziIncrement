@@ -17,7 +17,7 @@ export function checkUpdate() {
     if (text === `${Player.defaultStart.version}`) {
       Modal.message.show("当前版本为最新版本！")
     } else {
-      Modal.message.show(`发现新版本: r${text}，请刷新网页！`)
+      Modal.message.show(`发现新版本: r${text}，请刷新网页哦！`)
     }
   })
 }

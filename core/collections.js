@@ -200,7 +200,7 @@ export function collectionGenerator(options) {
     for (const key in options) {
       const cols = Collections[key];
       for (const col of cols) {
-        col.add(bulk * options[key] * cols.length / total);
+        col.add(Math.round(bulk * options[key] * cols.length / total));
       }
     };
     return;

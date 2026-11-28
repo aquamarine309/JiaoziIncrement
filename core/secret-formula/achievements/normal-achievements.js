@@ -49,7 +49,7 @@ export const normalAchievements = [
     get reward() { return $t("achievement_21_reward") },
     effect: () => Currency.bigResetCount.value.pow(0.8).add(1),
     formatEffect: value => formatX(value, 2, 3),
-    cap: DC.D50
+    cap: DC.E2
   },
   {
     id: 22,

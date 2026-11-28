@@ -119,6 +119,9 @@ export const migrations = {
       player.records.recentBigReset = Player.defaultStart.records.recentBigReset;
       player.records.recentSteamer = Player.defaultStart.records.recentSteamer;
       player.records.recentSimulation = Player.defaultStart.records.recentSimulation;
+    },
+    8.14: player => {
+      player.collections = player.collections.map(coll => Math.round(coll));
     }
   },
   prePatch(saveData) {
