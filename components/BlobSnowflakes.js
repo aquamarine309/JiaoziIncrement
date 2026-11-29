@@ -1,8 +1,8 @@
-import BlobBackground from "./BlobBackground.js";
-import BlobSnowflake from "./BlobSnowflake.js";
+import BlobBackground from './BlobBackground.js';
+import BlobSnowflake from './BlobSnowflake.js';
 
 export default {
-  name: "BlobSnowflakes",
+  name: 'BlobSnowflakes',
   components: {
     BlobSnowflake,
     BlobBackground,
@@ -14,17 +14,17 @@ export default {
       initialized: false,
       bounds: {
         x: 0,
-        y: 0
-      }
+        y: 0,
+      },
     };
   },
   mounted() {
     this.updateSize();
-    window.addEventListener("resize", this.updateSize);
+    window.addEventListener('resize', this.updateSize);
     this.initialized = true;
   },
   destroyed() {
-    window.removeEventListener("resize", this.updateSize);
+    window.removeEventListener('resize', this.updateSize);
   },
   methods: {
     update() {
@@ -34,7 +34,7 @@ export default {
     updateSize() {
       this.bounds.x = document.documentElement.clientWidth;
       this.bounds.y = document.documentElement.clientHeight;
-    }
+    },
   },
   template: `  <div v-if="initialized">
     <svg
@@ -57,5 +57,5 @@ export default {
         :bounds="bounds"
       />
     </svg>
-  </div>`
+  </div>`,
 };

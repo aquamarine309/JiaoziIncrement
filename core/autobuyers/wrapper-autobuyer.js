@@ -1,6 +1,6 @@
-import { DC } from "../constants.js";
+import { DC } from '../constants.js';
 
-import { UpgradeableAutobuyerState } from "./autobuyer.js";
+import { UpgradeableAutobuyerState } from './autobuyer.js';
 
 export class WrapperAutobuyerState extends UpgradeableAutobuyerState {
   get data() {
@@ -8,7 +8,7 @@ export class WrapperAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   get name() {
-    return $t("wrapper");
+    return $t('wrapper');
   }
 
   get isUnlocked() {
@@ -56,12 +56,10 @@ export class WrapperAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   toggleMode() {
-    if (NormalChallenge(3).isRunning) return
-    this.mode = [
-      AUTOBUYER_MODE.BUY_SINGLE,
-      AUTOBUYER_MODE.BUY_MAX
-    ]
-      .nextSibling(this.mode);
+    if (NormalChallenge(3).isRunning) return;
+    this.mode = [AUTOBUYER_MODE.BUY_SINGLE, AUTOBUYER_MODE.BUY_MAX].nextSibling(
+      this.mode,
+    );
   }
 
   get canTick() {
@@ -88,15 +86,15 @@ export class WrapperAutobuyerState extends UpgradeableAutobuyerState {
   get resetTickOn() {
     return PRESTIGE_EVENT.STEAMER;
   }
-  
+
   //这行代码别删，因为下面的set会把原先的get弄没，要重新写一遍才能保证自动饺子皮可以正常切换
   get isActive() {
-    return super.isActive
+    return super.isActive;
   }
-  
+
   set isActive(value) {
-    if (NormalChallenge(3).isRunning) return
-    this.data.isActive = value
+    if (NormalChallenge(3).isRunning) return;
+    this.data.isActive = value;
   }
 
   reset() {
@@ -104,6 +102,5 @@ export class WrapperAutobuyerState extends UpgradeableAutobuyerState {
     this.data.mode = AUTOBUYER_MODE.BUY_SINGLE;
     this.data.isUnlocked = false;
     this.data.isBought = false;
-    TabNotification.newAutobuyer.clearTrigger();
   }
 }

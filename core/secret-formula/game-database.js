@@ -1,15 +1,15 @@
-import { tabs } from "./tabs.js";
-import { sidebarResources } from "./sidebar-resources.js";
+import { tabs } from './tabs.js';
+import { sidebarResources } from './sidebar-resources.js';
 import { collections } from './collections.js';
-import { confirmationTypes } from "./confirmation-types.js";
-import { steamer } from "./steamer/index.js";
-import { h2p } from "./h2p.js";
-import { challenges } from "./challenges/index.js";
-import { awayProgressTypes } from "./away-progress-types.js";
-import { tabNotifications } from "./tab-notifications.js";
-import { achievements } from "./achievements/index.js";
-import { languages } from "./languages.js";
-import { simulation } from "./simulation/index.js";
+import { confirmationTypes } from './confirmation-types.js';
+import { steamer } from './steamer/index.js';
+import { h2p } from './h2p.js';
+import { challenges } from './challenges/index.js';
+import { awayProgressTypes } from './away-progress-types.js';
+import { tabNotifications } from './tab-notifications.js';
+import { achievements } from './achievements/index.js';
+import { languages } from './languages.js';
+import { simulation } from './simulation/index.js';
 
 export const GameDatabase = {
   tabs,
@@ -23,7 +23,7 @@ export const GameDatabase = {
   tabNotifications,
   achievements,
   languages,
-  simulation
+  simulation,
 };
 
 window.GameDatabase = GameDatabase;
@@ -44,6 +44,6 @@ window.mapGameDataToObject = function mapGameDataToObject(gameData, mapFun) {
   }
   return {
     all: Object.values(out),
-    ...out
+    ...out,
   };
 };

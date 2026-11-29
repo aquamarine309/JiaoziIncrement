@@ -1,11 +1,18 @@
-import CostDisplay from "../../CostDisplay.js";
-import HintText from "../../HintText.js";
+/**
+ * Stuffing shop button.
+ *
+ * Clicking buys one stuffing while the cap is not reached; once the run is
+ * capped out it becomes the Big Reset button instead (handled by
+ * `manualRequestStuffing`).
+ */
+import CostDisplay from '../../CostDisplay.js';
+import HintText from '../../HintText.js';
 
 export default {
-  name: "StuffingButton",
+  name: 'StuffingButton',
   components: {
     CostDisplay,
-    HintText
+    HintText,
   },
   data() {
     return {
@@ -19,29 +26,32 @@ export default {
       canBigReset: false,
       hasTutorial: false,
       colAmount: 0,
-      layerName: "",
-      collName: "",
-      name: ""
+      layerName: '',
+      collName: '',
+      name: '',
     };
   },
   computed: {
     classObject() {
       return {
-        "o-stuffing-btn": true,
-        "o-stuffing-btn--available": this.canBeBought && this.isAffordable,
-        "o-stuffing-btn--can-big-reset": this.canBigReset,
-        "o-stuffing-btn--cannot-big-reset": this.canBigReset && !this.isAffordable,
-        "tutorial--glow": this.canBeBought && this.isAffordable && this.hasTutorial,
-      }
+        'o-stuffing-btn': true,
+        'o-stuffing-btn--available': this.canBeBought && this.isAffordable,
+        'o-stuffing-btn--can-big-reset': this.canBigReset,
+        'o-stuffing-btn--cannot-big-reset':
+          this.canBigReset && !this.isAffordable,
+        'tutorial--glow':
+          this.canBeBought && this.isAffordable && this.hasTutorial,
+      };
     },
     config() {
       return {
         cost: this.cost,
-        formatCost: value => format(value, 2)
-      }
-    }
+        formatCost: (value) => format(value, 2),
+      };
+    },
   },
   methods: {
+    /** Refreshes purchase state, price and the Big Reset preview. */
     update() {
       this.name = Stuffing.name;
       this.canBeBought = Stuffing.canBeBought;
@@ -52,13 +62,13 @@ export default {
       this.hasTutorial = Tutorial.isActive(TUTORIAL_STATE.STUFFING);
       this.colAmount = gainedCols();
       const unlocked = PlayerProgress.collectionUnlocked();
-      this.layerName = unlocked ? $t("bigReset")  : $t("_bigReset");
-      this.collName = unlocked ? $t("collection") : $t("first_collection");
+      this.layerName = unlocked ? $t('collectionReset') : $t('bigReset');
+      this.collName = unlocked ? $t('collection') : $t('first_collection');
       if (!this.canBeBought) this.lockedText = Stuffing.lockedText;
     },
     purchase() {
-      manualRequestStuffing()
-    }
+      manualRequestStuffing();
+    },
   },
   template: `
   <div>
@@ -88,5 +98,5 @@ export default {
       />
   </button>
 </div>
-  `
+  `,
 };

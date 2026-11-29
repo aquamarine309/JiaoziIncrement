@@ -1,14 +1,14 @@
-import ExpandingControlBox from "../../ExpandingControlBox.js";
-import OpenModalHotkeysButton from "../../OpenModalHotkeysButton.js";
-import OptionsButton from "../../OptionsButton.js";
-import PrimaryToggleButton from "../../PrimaryToggleButton.js";
-import SelectNotationDropdown from "./SelectNotationDropdown.js";
-import SelectThemeDropdown from "./SelectThemeDropdown.js";
-import SelectSidebarDropdown from "./SelectSidebarDropdown.js";
-import UpdateRateSlider from "./UpdateRateSlider.js";
+import ExpandingControlBox from '../../ExpandingControlBox.js';
+import OpenModalHotkeysButton from '../../OpenModalHotkeysButton.js';
+import OptionsButton from '../../OptionsButton.js';
+import PrimaryToggleButton from '../../PrimaryToggleButton.js';
+import SelectNotationDropdown from './SelectNotationDropdown.js';
+import SelectThemeDropdown from './SelectThemeDropdown.js';
+import SelectSidebarDropdown from './SelectSidebarDropdown.js';
+import UpdateRateSlider from './UpdateRateSlider.js';
 
 export default {
-  name: "OptionsVisualTab",
+  name: 'OptionsVisualTab',
   components: {
     UpdateRateSlider,
     PrimaryToggleButton,
@@ -17,31 +17,31 @@ export default {
     OpenModalHotkeysButton,
     SelectThemeDropdown,
     SelectNotationDropdown,
-    SelectSidebarDropdown
+    SelectSidebarDropdown,
   },
   data() {
     return {
-      theme: "",
-      notation: "",
-      sidebarResource: "",
+      theme: '',
+      notation: '',
+      sidebarResource: '',
       headerTextColored: true,
       displayHotkeys: true,
-      language: ""
+      language: '',
     };
   },
   computed: {
     sidebarDB: () => GameDatabase.sidebarResources,
     languageLabel() {
-      return `${$t("language")}: ${this.language}`
+      return `${$t('language')}: ${this.language}`;
     },
     themeLabel() {
-      return `${$t("theme")}: ${Themes.find(this.theme).displayName()}`;
+      return `${$t('theme')}: ${Themes.find(this.theme).displayName()}`;
     },
     notationLabel() {
-      return `${$t("notation")}: ${this.notation}`;
+      return `${$t('notation')}: ${this.notation}`;
     },
     sidebarLabel() {
-      return `${$t("sidebar")}: ${this.sidebarResource}`;
+      return `${$t('sidebar')}: ${this.sidebarResource}`;
     },
   },
   watch: {
@@ -49,8 +49,8 @@ export default {
       player.options.headerTextColored = newValue;
     },
     displayHotkeys(newValue) {
-      player.options.displayHotkeys = newValue
-    }
+      player.options.displayHotkeys = newValue;
+    },
   },
   methods: {
     update() {
@@ -58,8 +58,14 @@ export default {
       this.theme = Theme.currentName();
       this.notation = options.notation;
       this.language = Languages.current.formattedName;
-      this.sidebarResource = player.options.sidebarResourceID === 0 ? $t("lastestResource") : $t(this.sidebarDB.find(e => e.id === player.options.sidebarResourceID)
-        .optionName);
+      this.sidebarResource =
+        player.options.sidebarResourceID === 0
+          ? $t('latestResource')
+          : $t(
+              this.sidebarDB.find(
+                (e) => e.id === player.options.sidebarResourceID,
+              ).optionName,
+            );
       this.headerTextColored = options.headerTextColored;
     },
   },
@@ -146,5 +152,5 @@ export default {
       <OpenModalHotkeysButton />
     </div>
   </div>
-  `
-}
+  `,
+};

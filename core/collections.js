@@ -1,17 +1,19 @@
-import { GameMechanicState } from "./game-mechanics/index.js";
-import { deepmergeAll } from "../deepmerge.js";
+import { GameMechanicState } from './game-mechanics/index.js';
+import { deepmergeAll } from '../deepmerge.js';
 
 class CollectionState extends GameMechanicState {
-    constructor(config) {
+  constructor(config) {
     const configCopy = deepmergeAll([{}, config]);
     const effectFn = config.effectFn;
     configCopy.effect = () => effectFn(this.totalAmount);
-    if (configCopy.cappedAmount) configCopy.cap = () => config.effectFn(this.cappedAmount);
+    if (configCopy.cappedAmount)
+      configCopy.cap = () => config.effectFn(this.cappedAmount);
     super(configCopy);
   }
 
   get cappedAmount() {
-    if (typeof this.config.cappedAmount === "function") return this.config.cappedAmount();
+    if (typeof this.config.cappedAmount === 'function')
+      return this.config.cappedAmount();
     return this.config.cappedAmount;
   }
 
@@ -20,9 +22,9 @@ class CollectionState extends GameMechanicState {
   }
 
   get name() {
-    return Theme.current().isInverted ?
-      $t(`collection_${this.key}_name_theme`) :
-      $t(`collection_${this.key}_name`);
+    return Theme.current().isInverted
+      ? $t(`collection_${this.key}_name_theme`)
+      : $t(`collection_${this.key}_name`);
   }
 
   get key() {
@@ -57,7 +59,8 @@ class CollectionState extends GameMechanicState {
     if (this.isActive) return false;
     if (!this.isUnlocked) return false;
     if (this.totalAmount <= 0) return false;
-    if (NormalChallenge(5).isRunning && this.id >= 6 && this.id <= 8) return false;
+    if (NormalChallenge(5).isRunning && this.id >= 6 && this.id <= 8)
+      return false;
     if (Collections.activeAmount >= Collections.maxActiveAmount) return false;
     return true;
   }
@@ -85,12 +88,12 @@ class CollectionState extends GameMechanicState {
     if (this.rarity !== COLLEACTION_RARITY.RARE) {
       player.requirementChecks.simulation.allRare = false;
     }
-    player.colActiveBits |= (1 << this.id);
+    player.colActiveBits |= 1 << this.id;
   }
 
   amplify() {
     if (!this.canAmplify) return;
-    player.colAmplifiedBits |= (1 << this.id);
+    player.colAmplifiedBits |= 1 << this.id;
   }
 
   get rarity() {
@@ -108,7 +111,7 @@ class CollectionState extends GameMechanicState {
 
 export const Collection = mapGameData(
   GameDatabase.collections,
-  config => new CollectionState(config)
+  (config) => new CollectionState(config),
 );
 
 export const Collections = {
@@ -116,11 +119,13 @@ export const Collections = {
   all: Collection,
 
   get isFullUnlocked() {
-    return PlayerProgress.steamerUnlocked() || this.all.every(c => c.isUnlocked);
+    return (
+      PlayerProgress.steamerUnlocked() || this.all.every((c) => c.isUnlocked)
+    );
   },
 
   get activeAmount() {
-    return this.all.countWhere(c => c.isActive);
+    return this.all.countWhere((c) => c.isActive);
   },
 
   get maxActiveAmount() {
@@ -138,11 +143,17 @@ export const Collections = {
   },
 
   get amplificationPointsLeft() {
-    return Currency.amplificationPoints.value - this.all.filter(c => c.isAmplified).map(c => c.amplificationPoints).sum();
+    return (
+      Currency.amplificationPoints.value -
+      this.all
+        .filter((c) => c.isAmplified)
+        .map((c) => c.amplificationPoints)
+        .sum()
+    );
   },
 
   fullReset() {
-    this.all.forEach(v => v.amount = 0);
+    this.all.forEach((v) => (v.amount = 0));
     player.totalColls = 0;
   },
 
@@ -158,10 +169,10 @@ export const Collections = {
 
   epic: [],
 
-  legendary: []
+  legendary: [],
 };
 
-(function() {
+(function () {
   for (const col of Collections.all) {
     Collections[col.rarity].push(col);
     Collections[col.key] = col;
@@ -194,15 +205,15 @@ export function collectionGenerator(options) {
   let total = 0;
   for (const key in options) {
     total += options[key] * Collections[key].length;
-  };
+  }
 
   if (bulk > 10) {
     for (const key in options) {
       const cols = Collections[key];
       for (const col of cols) {
-        col.add(Math.round(bulk * options[key] * cols.length / total));
+        col.add(Math.round((bulk * options[key] * cols.length) / total));
       }
-    };
+    }
     return;
   }
 
@@ -213,15 +224,15 @@ export function collectionGenerator(options) {
     for (const key in options) {
       const cols = Collections[key];
       if (
-        uniform > current && 
-        uniform < current + options[key] * cols.length / total
+        uniform > current &&
+        uniform < current + (options[key] * cols.length) / total
       ) {
         const uniform2 = random();
         cols[Math.floor(cols.length * uniform2)].add(1);
         ++times;
         break;
       }
-      current += options[key] * cols.length / total;
+      current += (options[key] * cols.length) / total;
     }
   }
 }

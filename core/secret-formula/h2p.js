@@ -1,59 +1,146 @@
-import { DC } from "../constants.js";
+import { DC } from '../constants.js';
 
 export const h2p = {
   tabs: [
     {
-      name: "饺子制造器",
+      name: '饺子制造器',
+      nameKey: 'h2p_makers_name',
       isUnlocked: () => true,
       info: () => {
-        return `
-          <p>饺子制造器与反物质维度类似，一级饺子制造器生产饺子，高级制造器生产上一级制造器。饺子馅和其它升级可以增加饺子制造器的等级上限。</p>
-          <p><b>制造器的初始价格: ${[10, 1e4, 5e7, 2e14, 1e22, 1e34, 1e46, 1e55, 1e120].map(x => format(x)).join(", ")}</b>。</p>
-          <p><b>制造器的价格增速: ${[1.5, 4, 8, 16, 1e4, 1e9, 1e16, 1e25, 1e40].map(x => format(x, 0, 1)).join(", ")}</b>。</p>
-        `
+        return $t('h2p_makers_info', [
+          [10, 1e4, 5e7, 2e14, 1e22, 1e34, 1e46, 1e55, 1e120]
+            .map((x) => format(x))
+            .join(', '),
+          [1.5, 4, 8, 16, 1e4, 1e9, 1e16, 1e25, 1e40]
+            .map((x) => format(x, 0, 1))
+            .join(', '),
+        ]);
       },
-      tags: ["makers", "制造器", "dumplimg", "饺子"]
+      tags: ['makers', 'dumplings', '制造器', '饺子'],
     },
     {
-      name: "饺子售出",
+      name: '饺子售出',
+      nameKey: 'h2p_sale_name',
       isUnlocked: () => true,
-      info: () => `
-        <p>饺子售出可把饺子换成饺子币。<p>
-        <p><code>${formatInt(1)}个饺子=${format(DC.D0_390895, 0, 6)}饺子币</code></p>
-        <p><b>饺子出售后将重置当前饺子。</b></p>
-        <p>饺子售出需要至少${format(1000)}个饺子。</p>
-        <p>当饺子没有达到最高出售饺子时，有效的饺子数量将${formatPow(0.85, 0, 1)}。</p>
-      `,
-      tags: ["sale", "sell", "sold", "售出", "出售"]
+      info: () =>
+        $t('h2p_sale_info', [
+          formatInt(1),
+          format(DC.D0_390895, 0, 6),
+          format(1000),
+          formatPow(0.85, 0, 1),
+        ]),
+      tags: ['sale', 'sell', 'sold', '售出', '出售'],
     },
     {
-      name: "饺子皮",
+      name: '饺子皮',
+      nameKey: 'h2p_wrappers_name',
       isUnlocked: () => true,
-      info: () => `
-        <p>饺子皮为制造器提供加成。</p>
-        <p><b>加成: <code>a<sup>n</sup></b></code>。</p>
-        <p><b>a</b>为饺子皮的基础值(默认值为<code>√${formatInt(2)}</code>)，<b>n</b>为饺子皮的数量。</p>
-        <p>饺子皮需要用饺子币购买，其价格为超指数增长，且当饺子皮数量大于${formatInt(100)}时，饺子皮的价格增速会进一步增加。</p>
-        <p>当饺子皮数量大于${formatInt(1000)}时，饺子皮的价格将会以非常快的速度增长。</p>
-      `,
-      tags: ["饺子皮", "wrappers", "皮"]
+      info: () =>
+        $t('h2p_wrappers_info', [
+          formatInt(2),
+          formatInt(100),
+          formatInt(1000),
+        ]),
+      tags: ['饺子皮', 'wrappers', '皮'],
     },
     {
-      name: "饺子馅",
+      name: '饺子馅',
+      nameKey: 'h2p_stuffing_name',
       isUnlocked: () => true,
-      info: () => `
-        <p>饺子馅可以提高制造器的上限。初始上限为${formatInt(3)}，后续可以购买更多。</p>
-        <p>购买饺子馅后重置饺子和所有制造器。</p>
-        <p><b>饺子馅的价格: ${[3e3, 1e7, 8e13, 1e20, 1e32, 1e46, 1e68, 1e150].map(x => format(x)).join(", ")}</n>。</p>
-        <p>饺子馅达到上限后，可进行收集重置，收集重置后你可以获得收集饺子，并解锁一个新的标签页。</p>
-        <p>收集重置的需求始终为${format(1e50)}。</p>
-      `,
-      tags: ["饺子馅", "stuffings", "馅"]
-    }
-  ]
+      info: () =>
+        $t('h2p_stuffing_info', [
+          formatInt(3),
+          [3e3, 1e7, 8e13, 1e20, 1e32, 1e46, 1e68, 1e150]
+            .map((x) => format(x))
+            .join(', '),
+          format(1e50),
+        ]),
+      tags: ['饺子馅', 'stuffing', 'fillings', '馅'],
+    },
+    {
+      name: '收集重置',
+      nameKey: 'h2p_bigreset_name',
+      isUnlocked: () =>
+        player.stuffing > 0 || PlayerProgress.collectionUnlocked(),
+      info: () => $t('h2p_bigreset_info'),
+      tags: ['收集重置', '大重置', 'big reset', 'collection reset', '饺子币'],
+    },
+    {
+      name: '收集饺子',
+      nameKey: 'h2p_collections_name',
+      isUnlocked: () => PlayerProgress.collectionUnlocked(),
+      info: () => $t('h2p_collections_info'),
+      tags: ['收集', '收集饺子', 'collections', 'rarity', '品质'],
+    },
+    {
+      name: '蒸笼',
+      nameKey: 'h2p_steamer_name',
+      isUnlocked: () => PlayerProgress.steamerUnlocked(),
+      info: () => $t('h2p_steamer_info'),
+      tags: ['蒸笼', '蒸笼币', 'steamer', 'sc', '破无限', 'break infinity'],
+    },
+    {
+      name: '蘸料工厂',
+      nameKey: 'h2p_factories_name',
+      isUnlocked: () => PlayerProgress.factoriesUnlocked(),
+      info: () => $t('h2p_factories_info'),
+      tags: ['工厂', '蘸料工厂', 'factories', 'mixture factories'],
+    },
+    {
+      name: '蘸料',
+      nameKey: 'h2p_mixtures_name',
+      isUnlocked: () => PlayerProgress.factoriesUnlocked(),
+      info: () => $t('h2p_mixtures_info'),
+      tags: [
+        '蘸料',
+        '盐',
+        '酱油',
+        '醋',
+        'mixtures',
+        'salt',
+        'sauses',
+        'vinegar',
+      ],
+    },
+    {
+      name: '挑战',
+      nameKey: 'h2p_challenges_name',
+      isUnlocked: () => PlayerProgress.hasBroken(),
+      info: () => $t('h2p_challenges_info'),
+      tags: ['挑战', 'challenges', 'c1', 'c2', 'c3'],
+    },
+    {
+      name: '外卖任务',
+      nameKey: 'h2p_tasks_name',
+      isUnlocked: () => PlayerProgress.tasksUnlocked(),
+      info: () => $t('h2p_tasks_info'),
+      tags: ['外卖', '任务', 'tasks', 'takeaway'],
+    },
+    {
+      name: '自动购买器',
+      nameKey: 'h2p_autobuyers_name',
+      isUnlocked: () => true,
+      info: () => $t('h2p_autobuyers_info'),
+      tags: ['自动', '自动购买器', 'autobuyers', 'automation'],
+    },
+    {
+      name: '模拟',
+      nameKey: 'h2p_simulation_name',
+      isUnlocked: () => PlayerProgress.simulationUnlocked(),
+      info: () => $t('h2p_simulation_info'),
+      tags: ['模拟', '核心饺子', '能量', 'simulation', 'cores', 'energy'],
+    },
+    {
+      name: '成就加成',
+      nameKey: 'h2p_achievements_name',
+      isUnlocked: () => true,
+      info: () => $t('h2p_achievements_info'),
+      tags: ['成就', '加成', 'achievements', 'multiplier'],
+    },
+  ],
 };
 
-(function() {
+(function () {
   for (let i = 0; i < h2p.tabs.length; i++) {
     const tab = h2p.tabs[i];
     tab.id = i;
@@ -82,14 +169,17 @@ export const h2p = {
       if (tab.searchTermsRelevance[term] === undefined) {
         tab.searchTermsRelevance[term] = ((i + 1) / lowerCase.length) ** 0.65;
       } else {
-        tab.searchTermsRelevance[term] = Math.max(tab.searchTermsRelevance[term], ((i + 1) / lowerCase.length) ** 0.65);
+        tab.searchTermsRelevance[term] = Math.max(
+          tab.searchTermsRelevance[term],
+          ((i + 1) / lowerCase.length) ** 0.65,
+        );
       }
     }
   };
 
   const addPhrase = (phrase, tab) => {
     addWord(phrase, tab);
-    for (const part of phrase.split(" ")) {
+    for (const part of phrase.split(' ')) {
       addWord(part, tab);
     }
   };
@@ -106,19 +196,27 @@ export const h2p = {
     addPhrase(tab.alias, tab);
   }
 
-  const map2dToObject = function(arr, keyFun, valueFun) {
+  const map2dToObject = function (arr, keyFun, valueFun) {
     const out = {};
     for (let idx1 = 0; idx1 < arr.length; idx1++) {
       for (let idx2 = 0; idx2 < arr[idx1].length; idx2++) {
-        out[keyFun(arr[idx1][idx2], idx1, idx2)] = valueFun(arr[idx1][idx2], idx1, idx2);
+        out[keyFun(arr[idx1][idx2], idx1, idx2)] = valueFun(
+          arr[idx1][idx2],
+          idx1,
+          idx2,
+        );
       }
     }
     return out;
   };
 
   // Very suboptimal code coming up. If anybody has a better solution, PLEASE, implement it.
-  const keyboardify = keybrd => map2dToObject(keybrd.split(",").map(str => str.split("")),
-    key => key, (_key, x, y) => ({ x, y }));
+  const keyboardify = (keybrd) =>
+    map2dToObject(
+      keybrd.split(',').map((str) => str.split('')),
+      (key) => key,
+      (_key, x, y) => ({ x, y }),
+    );
 
   const qwerty = keyboardify(`1234567890,qwertyuiop,asdfghjkl,zxcvbnm`);
   const qwertz = keyboardify(`1234567890,qwertzuiop,asdfghjkl,yxcvbnm`);
@@ -130,8 +228,9 @@ export const h2p = {
 
   const keyboards = [qwerty, qwertz, azerty, dvorak, colemak, workman, qwprf];
 
-  const keyboardDist = function(a, b, keyboard) {
-    const aPos = keyboard[a], bPos = keyboard[b];
+  const keyboardDist = function (a, b, keyboard) {
+    const aPos = keyboard[a],
+      bPos = keyboard[b];
     if (!aPos || !bPos) return 100;
     return Math.max(Math.abs(aPos.x - bPos.x), Math.abs(aPos.y - bPos.y));
   };
@@ -141,7 +240,7 @@ export const h2p = {
   // to a function which roughly estimates how likely the user is to mispress the key based on its
   // minimum distance from several common keyboard layouts.
   // I have no idea how the actual "distance" calculation works but as long as it does don't touch it.
-  const howBadlyTypoedWithKeyboard = function(a, b, keyboard) {
+  const howBadlyTypoedWithKeyboard = function (a, b, keyboard) {
     // If they're the same, skip all calculations
     if (a === b) return 0;
     const aLen = a.length;
@@ -149,7 +248,9 @@ export const h2p = {
     // If they're way too different, don't bother
     if (Math.abs(aLen - bLen) > 3) return 100;
     // 2d Array with dimensions aLen + 1 x bLen + 1
-    const d = new Array(aLen + 1).fill(0).map(() => new Array(bLen + 1).fill(0));
+    const d = new Array(aLen + 1)
+      .fill(0)
+      .map(() => new Array(bLen + 1).fill(0));
 
     for (let i = 0; i <= aLen; i++) {
       d[i][0] = i;
@@ -165,28 +266,31 @@ export const h2p = {
         d[i][j] = Math.min(
           d[i - 1][j] + 0.55,
           d[i][j - 1] + 0.7,
-          d[i - 1][j - 1] + cost
+          d[i - 1][j - 1] + cost,
         );
       }
     }
     return d[aLen][bLen];
   };
 
-  const howBadlyTypoed = function(a, b) {
+  const howBadlyTypoed = function (a, b) {
     // Arbitrarily large number
     let minTypoed = 1e10;
     for (const keyboard of keyboards) {
-      minTypoed = Math.min(minTypoed, howBadlyTypoedWithKeyboard(a, b, keyboard));
+      minTypoed = Math.min(
+        minTypoed,
+        howBadlyTypoedWithKeyboard(a, b, keyboard),
+      );
     }
     return minTypoed;
   };
 
-  const specialChars = ["'", "\"", ",", "-", ".", "_"];
+  const specialChars = ["'", '"', ',', '-', '.', '_'];
 
-  const replaceSpecialChars = function(str) {
+  const replaceSpecialChars = function (str) {
     let result = str;
     for (const i of specialChars) {
-      result = result.replaceAll(i, "");
+      result = result.replaceAll(i, '');
     }
     return result;
   };
@@ -194,33 +298,46 @@ export const h2p = {
   // There are a LOT of magic numbers in this code, mostly from arbitrary choices for "What number is large enough to
   // act as a placeholder for 'basically not found'?"
   // This will need some cleanup if possible.
-  h2p.search = query => {
+  h2p.search = (query) => {
     const truncatedQuery = replaceSpecialChars(query);
-    if (truncatedQuery === "") return h2p.tabs.map(x => ({ tab: x, relevance: 1.5 }));
-    const searchTerms = truncatedQuery.toLowerCase().split(" ").filter(str => str !== "");
+    if (truncatedQuery === '')
+      return h2p.tabs.map((x) => ({ tab: x, relevance: 1.5 }));
+    const searchTerms = truncatedQuery
+      .toLowerCase()
+      .split(' ')
+      .filter((str) => str !== '');
 
     // A higher "Relevance" value actually means it's further away from the search, important to keep in mind
     const relevances = Array.repeat(1e4, h2p.tabs.length);
     for (const searchWord of searchTerms) {
       const minimumRequirement = Math.min(searchWord.length - 0.9, 3) * 0.5;
       for (const searchIndexStr in searchIndex) {
-        const typoThreshold = howBadlyTypoed(replaceSpecialChars(searchIndexStr), searchWord);
+        const typoThreshold = howBadlyTypoed(
+          replaceSpecialChars(searchIndexStr),
+          searchWord,
+        );
         if (typoThreshold < minimumRequirement) {
           for (const tab of searchIndex[searchIndexStr]) {
             const maxRelevance = tab.searchTermsRelevance[searchIndexStr];
             const decrease = Math.max(maxRelevance * 1.6 - 0.9, 0);
-            relevances[tab.id] = Math.min(relevances[tab.id], Math.max(typoThreshold, 1 - maxRelevance) - decrease);
+            relevances[tab.id] = Math.min(
+              relevances[tab.id],
+              Math.max(typoThreshold, 1 - maxRelevance) - decrease,
+            );
           }
         }
       }
     }
-    const results = h2p.tabs.filter(x => relevances[x.id] < 0.9)
-      .map(x => ({ tab: x, relevance: relevances[x.id] }));
+    const results = h2p.tabs
+      .filter((x) => relevances[x.id] < 0.9)
+      .map((x) => ({ tab: x, relevance: relevances[x.id] }));
     // Provide both the relevance and the tab itself
 
     // Sort by id first, then push more relevant results to top.
-    results.sort((a, b) => a.tab.id - b.tab.id).sort((a, b) => a.relevance - b.relevance);
+    results
+      .sort((a, b) => a.tab.id - b.tab.id)
+      .sort((a, b) => a.relevance - b.relevance);
     // Provide both the relevance and the tab itself
     return results;
   };
-}());
+})();

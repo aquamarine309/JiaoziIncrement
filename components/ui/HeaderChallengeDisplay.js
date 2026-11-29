@@ -1,16 +1,16 @@
-import PrimaryButton from "../PrimaryButton.js";
+import PrimaryButton from '../PrimaryButton.js';
 
 export default {
-  name: "HeaderChallengeDisplay",
+  name: 'HeaderChallengeDisplay',
   components: {
-    PrimaryButton
+    PrimaryButton,
   },
   data() {
     return {
       activityTokens: [],
       infinityUnlocked: false,
       showExit: false,
-      exitText: "",
+      exitText: '',
       resetCelestial: false,
       inPelle: false,
     };
@@ -19,11 +19,11 @@ export default {
     parts() {
       return [
         {
-          name: token => `${$t("nc")} ${token}`,
-          isActive: token => token > 0,
-          activityToken: () => player.challenge.normal.current
-},
-];
+          name: (token) => `${$t('normalChallenge')} ${token}`,
+          isActive: (token) => token > 0,
+          activityToken: () => player.challenge.normal.current,
+        },
+      ];
     },
     activeChallengeNames() {
       const names = [];
@@ -40,15 +40,15 @@ export default {
     },
     challengeDisplay() {
       if (this.activeChallengeNames.length === 0) {
-        return `${$t("universe")} (${$t("noActiveChalls")})`;
+        return `${$t('universe')} (${$t('noActiveChalls')})`;
       }
-      return this.activeChallengeNames.join(" + ");
+      return this.activeChallengeNames.join(' + ');
     },
   },
   methods: {
     update() {
       this.steamerUnlocked = PlayerProgress.steamerUnlocked();
-      this.activityTokens = this.parts.map(part => part.activityToken());
+      this.activityTokens = this.parts.map((part) => part.activityToken());
       // Dilation in Pelle can't be left once entered, but we still want to allow leaving more nested challenges
       this.showExit = this.activeChallengeNames.length !== 0;
       this.exitText = this.exitDisplay();
@@ -61,21 +61,22 @@ export default {
       if (Player.isInAnyChallenge) {
         // Regex replacement is used to remove the "(X/Y)" which appears after ECs. The ternary statement is there
         // because this path gets called for NCs, ICs, and ECs
-        const toExit = this.activeChallengeNames[this.activeChallengeNames.length - 1].replace(/\W+\(.*\)/u, "");
-        names = { chall: toExit, normal: "" };
+        const toExit = this.activeChallengeNames[
+          this.activeChallengeNames.length - 1
+        ].replace(/\W+\(.*\)/u, '');
+        names = { chall: toExit, normal: '' };
         clickFn = () => {
           const oldChall = Player.anyChallenge;
           Player.anyChallenge.exit();
           if (player.options.retryChallenge) oldChall.requestStart();
-        }
+        };
 
         if (player.options.confirmations.exitChallenge) {
-          Modal.exitChallenge.show(
-          {
+          Modal.exitChallenge.show({
             challengeName: names.chall,
             normalName: names.normal,
             hasHigherLayers: this.activeChallengeNames.length > 1,
-            exitFn: clickFn
+            exitFn: clickFn,
           });
         } else {
           clickFn();
@@ -87,8 +88,8 @@ export default {
       if (this.activeChallengeNames.length === 0) return;
 
       // Iterating back-to-front and breaking ensures we get the innermost restriction
-      let fullName = "",
-        celestial = "";
+      let fullName = '',
+        celestial = '';
       for (let i = this.activityTokens.length - 1; i >= 0; i--) {
         const token = this.activityTokens[i];
         const part = this.parts[i];
@@ -99,17 +100,20 @@ export default {
       }
 
       // Normal challenges are matched with an end-of-string metacharacter
-      if (fullName.match(`^${$t("nc")}`)) Tab.challenges.normal.show(true);
+      if (fullName.match(`^${$t('normalChallenge')}`))
+        Tab.challenges.normal.show(true);
     },
     exitDisplay() {
-      if (Player.isInAnyChallenge) return player.options.retryChallenge ? $t("restart") : $t("exit");
+      if (Player.isInAnyChallenge)
+        return player.options.retryChallenge ? $t('restart') : $t('exit');
     },
     textClassObject() {
       return {
-        "l-challenge-display": true,
-        "l-challenge-display--clickable": this.activeChallengeNames.length !== 0,
+        'l-challenge-display': true,
+        'l-challenge-display--clickable':
+          this.activeChallengeNames.length !== 0,
       };
-    }
+    },
   },
   template: `<div
 v-if="isVisible"
@@ -128,5 +132,5 @@ v-if="showExit"
 >
 {{ exitText }}
 </PrimaryButton>
-</div>`
-}
+</div>`,
+};

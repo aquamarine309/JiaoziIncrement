@@ -1,10 +1,9 @@
-export
-default {
-  name: "OpenModalHotkeysButton",
+export default {
+  name: 'OpenModalHotkeysButton',
   methods: {
     handleClick() {
       Modal.hotkeys.show();
-    }
+    },
   },
   template: `
   <p
@@ -13,5 +12,5 @@ default {
   >
     {{ $t("press") }} <kbd>?</kbd> {{ $t("openHotkey") }}
   </p>
-  `
-}
+  `,
+};

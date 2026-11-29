@@ -1,9 +1,9 @@
 export default {
-  name: "SaveFileName",
+  name: 'SaveFileName',
   components: {},
   data() {
     return {
-      saveFileName: ""
+      saveFileName: '',
     };
   },
   methods: {
@@ -11,13 +11,15 @@ export default {
       this.saveFileName = player.options.saveFileName;
     },
     removeNotAvailableCharacters(input) {
-      return input.replace(/[^a-zA-Z0-9 -]/gu, "");
+      return input.replace(/[^a-zA-Z0-9 -]/gu, '');
     },
     handleChange(event) {
-      const newName = this.removeNotAvailableCharacters(event.target.value.trim());
+      const newName = this.removeNotAvailableCharacters(
+        event.target.value.trim(),
+      );
       player.options.saveFileName = newName;
       event.target.value = newName;
-    }
+    },
   },
   template: `<div class="o-primary-btn o-primary-btn--option o-primary-btn--input l-options-grid__button">
 <b>{{ $t("saveName") }}:</b>
@@ -31,5 +33,5 @@ maxlength="16"
 @change="handleChange"
 >
 </span>
-</div>`
-}
+</div>`,
+};

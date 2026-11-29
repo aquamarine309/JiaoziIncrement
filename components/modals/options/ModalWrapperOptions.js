@@ -1,14 +1,14 @@
-import ModalWrapper from "../ModalWrapper.js";
+import ModalWrapper from '../ModalWrapper.js';
 
 export default {
-  name: "ModalWrapperOptions",
+  name: 'ModalWrapperOptions',
   components: {
-    ModalWrapper
+    ModalWrapper,
   },
   template: `<ModalWrapper class="c-modal-options l-modal-options">
 <template #header>
 <slot name="header" />
 </template>
 <slot />
-</ModalWrapper>`
-}
+</ModalWrapper>`,
+};

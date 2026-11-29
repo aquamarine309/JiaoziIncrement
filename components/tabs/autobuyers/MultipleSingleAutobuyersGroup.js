@@ -1,10 +1,10 @@
-import SingleAutobuyerBox from "./SingleAutobuyerBox.js";
+import SingleAutobuyerBox from './SingleAutobuyerBox.js';
 
 // This component contains all of the "special" autobuyers which don't fit within existing groups (eg. RG, TT, etc.)
 export default {
-  name: "MultipleSingleAutobuyersGroup",
+  name: 'MultipleSingleAutobuyersGroup',
   components: {
-    SingleAutobuyerBox
+    SingleAutobuyerBox,
   },
   computed: {
     singles() {
@@ -23,7 +23,7 @@ export default {
       // The 2% reduced flex-basis is used to prevent wrapping due to the margins.
       // It would be 1%, but apparently the margins are larger here.
       return `flex: 1 0 ${100 / this.entryCountPerRow - 2}%`;
-    }
+    },
   },
   template: `
   <span class="l-autobuyer-singlet-group">
@@ -41,5 +41,5 @@ export default {
       >
     </template>
   </span>
-  `
-}
+  `,
+};

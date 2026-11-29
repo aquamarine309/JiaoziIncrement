@@ -1,16 +1,16 @@
-import VTooltip from "../modules/v-tooltip.js";
-import VueGtag from "../modules/vue-gtag.js";
+import VTooltip from '../modules/v-tooltip.js';
+import VueGtag from '../modules/vue-gtag.js';
 
-import { useLongPress, useRepeatingClick } from "./longpress.js";
-import { notify } from "./notify.js";
-import { state } from "./ui.init.js";
+import { useLongPress, useRepeatingClick } from './longpress.js';
+import { notify } from './notify.js';
+import { state } from './ui.init.js';
 
-import GameUIComponent from "../components/GameUIComponent.js";
+import GameUIComponent from '../components/GameUIComponent.js';
 Vue.mixin({
   computed: {
     $viewModel() {
       return state.view;
-    }
+    },
   },
   created() {
     if (this.update) {
@@ -27,9 +27,10 @@ Vue.mixin({
 
     if (!watchers) return;
 
-    for (const key in watchers) makeRecomputable(watchers[key], key, recomputed);
+    for (const key in watchers)
+      makeRecomputable(watchers[key], key, recomputed);
 
-    this.$recompute = key => recomputed[key] = !recomputed[key];
+    this.$recompute = (key) => (recomputed[key] = !recomputed[key]);
     Vue.observable(recomputed);
   },
   destroyed() {
@@ -37,13 +38,13 @@ Vue.mixin({
   },
   methods: {
     emitClick() {
-      this.$emit("click");
+      this.$emit('click');
     },
     emitInput(val) {
-      this.$emit("input", val);
+      this.$emit('input', val);
     },
     emitClose() {
-      this.$emit("close");
+      this.$emit('close');
     },
     on$(event, fn) {
       EventHub.ui.on(event, fn, this);
@@ -72,8 +73,8 @@ Vue.mixin({
     $t,
     pluralize,
     quantify,
-    quantifyInt
-  }
+    quantifyInt,
+  },
 });
 
 // This function is also from the fiddle above
@@ -82,12 +83,12 @@ function makeRecomputable(watcher, key, recomputed) {
   recomputed[key] = true;
 
   // eslint-disable-next-line no-sequences
-  watcher.getter = vm => (recomputed[key], original.call(vm, vm));
+  watcher.getter = (vm) => (recomputed[key], original.call(vm, vm));
 }
 
 const ReactivityComplainer = {
   complain() {
-    this.checkReactivity(player, "player");
+    this.checkReactivity(player, 'player');
   },
   checkReactivity(obj, path) {
     if (obj === undefined || obj === null) {
@@ -99,11 +100,11 @@ const ReactivityComplainer = {
     for (const key in obj) {
       if (!Object.prototype.hasOwnProperty.call(obj, key)) continue;
       const prop = obj[key];
-      if (typeof prop === "object") {
+      if (typeof prop === 'object') {
         this.checkReactivity(prop, `${path}.${key}`);
       }
     }
-  }
+  },
 };
 
 export const GameUI = {
@@ -112,9 +113,11 @@ export const GameUI = {
   flushPromise: undefined,
   initialized: false,
   globalClickListener: null,
-  touchDevice: ("ontouchstart" in window ||
-    window.navigator.maxTouchPoints > 0 || window.navigator.msMaxTouchPoints > 0 ||
-    (window.DocumentTouch && document instanceof DocumentTouch)),
+  touchDevice:
+    'ontouchstart' in window ||
+    window.navigator.maxTouchPoints > 0 ||
+    window.navigator.msMaxTouchPoints > 0 ||
+    (window.DocumentTouch && document instanceof DocumentTouch),
   dispatch(event, args) {
     const index = this.events.indexOf(event);
     if (index !== -1) {
@@ -124,8 +127,7 @@ export const GameUI = {
       this.events.push([event, args]);
     }
     if (this.flushPromise) return;
-    this.flushPromise = Promise.resolve()
-      .then(this.flushEvents.bind(this));
+    this.flushPromise = Promise.resolve().then(this.flushEvents.bind(this));
   },
   flushEvents() {
     this.flushPromise = undefined;
@@ -138,45 +140,45 @@ export const GameUI = {
   },
   update() {
     this.dispatch(GAME_EVENT.UPDATE);
-  }
+  },
 };
 
-export const UIID = (function() {
+export const UIID = (function () {
   let id = 0;
   return { next: () => id++ };
-}());
+})();
 
-VTooltip.options.defaultClass = "general-tooltip";
-VTooltip.options.popover.defaultBaseClass = "general-tooltip";
+VTooltip.options.defaultClass = 'general-tooltip';
+VTooltip.options.popover.defaultBaseClass = 'general-tooltip';
 VTooltip.options.defaultTemplate =
   '<div role="tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>';
 Vue.use(VTooltip);
 
-(function() {
+(function () {
   const methodStrategy = Vue.config.optionMergeStrategies.methods;
   // eslint-disable-next-line max-params
   Vue.config.optionMergeStrategies.methods = (parentVal, childVal, vm, key) => {
     const result = methodStrategy(parentVal, childVal, vm, key);
-    const hasUpdate = val => val && val.update;
+    const hasUpdate = (val) => val && val.update;
     if (!hasUpdate(parentVal) || !hasUpdate(childVal)) return result;
-    result.update = function() {
+    result.update = function () {
       parentVal.update.call(this);
       childVal.update.call(this);
     };
     return result;
   };
-}());
+})();
 
 useLongPress(Vue);
 useRepeatingClick(Vue);
 Vue.use(VueGtag, {
-  config: { id: "UA-77268961-1" }
+  config: { id: 'UA-77268961-1' },
 });
 
 export const ui = new Vue({
-  el: "#ui",
+  el: '#ui',
   components: {
-    GameUIComponent
+    GameUIComponent,
   },
   data: state,
   computed: {
@@ -188,18 +190,18 @@ export const ui = new Vue({
     },
     scrollWindow() {
       return this.view.scrollWindow;
-    }
+    },
   },
   watch: {
     currentGlyphTooltip(newVal) {
       if (newVal !== -1 && !GameUI.globalClickListener) {
         GameUI.globalClickListener = () => {
-          document.removeEventListener("click", GameUI.globalClickListener);
+          document.removeEventListener('click', GameUI.globalClickListener);
           GameUI.globalClickListener = null;
         };
-        document.addEventListener("click", GameUI.globalClickListener);
+        document.addEventListener('click', GameUI.globalClickListener);
       } else if (newVal === -1 && GameUI.globalClickListener) {
-        document.removeEventListener("click", GameUI.globalClickListener);
+        document.removeEventListener('click', GameUI.globalClickListener);
         GameUI.globalClickListener = null;
       }
     },
@@ -213,10 +215,10 @@ export const ui = new Vue({
     scroll(t) {
       const now = Date.now();
       if (this.view.scrollWindow) {
-        window.scrollBy(0, this.view.scrollWindow * (now - t) / 2);
+        window.scrollBy(0, (this.view.scrollWindow * (now - t)) / 2);
         setTimeout(() => this.scroll(now), 20);
       }
-    }
+    },
   },
-  render: h => h(GameUIComponent)
+  render: (h) => h(GameUIComponent),
 });

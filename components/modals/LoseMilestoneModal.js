@@ -1,28 +1,28 @@
-import ModalWrapperChoice from "./ModalWrapperChoice.js";
+import ModalWrapperChoice from './ModalWrapperChoice.js';
 
 export default {
-  name: "LoseMilestoneModal",
+  name: 'LoseMilestoneModal',
   props: {
     purchase: {
       type: Function,
-      required: true
-    }
+      required: true,
+    },
   },
   components: {
-    ModalWrapperChoice
+    ModalWrapperChoice,
   },
   methods: {
     buy() {
       this.purchase();
       this.emitClose();
-    }
+    },
   },
   template: `
     <ModalWrapperChoice :confirmFn="buy">
       <template #header>
-        你将购买模拟升级
+        {{ $t('ui_modal_lose_milestone_header') }}
       </template>
-      购买模拟升级后，你将会失去一些模拟里程碑，并会终止本次模拟。
+      {{ $t('ui_modal_lose_milestone_body') }}
     </ModalWrapperChoice>
-  `
-}
+  `,
+};

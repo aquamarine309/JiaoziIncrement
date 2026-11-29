@@ -4,7 +4,7 @@ export default {
     document.body.style.animation = `${name} ${duration}s 1`;
     this.isDisplaying = true;
     setTimeout(() => {
-      document.body.style.animation = "";
+      document.body.style.animation = '';
       this.isDisplaying = false;
     }, duration * 1000);
   },
@@ -12,5 +12,5 @@ export default {
     if (!this.isDisplaying) {
       this.displayForce(name, duration);
     }
-  }
+  },
 };

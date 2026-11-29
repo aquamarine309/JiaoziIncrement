@@ -1,65 +1,77 @@
-import ModalCloseButton from "./ModalCloseButton.js";
+import ModalCloseButton from './ModalCloseButton.js';
 
 export default {
-name: "H2PModal",
-components: {
-ModalCloseButton,
-},
-data() {
-return {
-tabId: 0,
-searchValue: "",
-};
-},
-computed: {
-activeTab: {
-get() {
-return GameDatabase.h2p.tabs[this.tabId];
-},
-set(tab) {
-this.tabId = tab.id;
-}
-},
-matchingTabs() {
-return GameDatabase.h2p.search(this.searchValue).filter(searchObj => searchObj.tab.isUnlocked());
-},
-topThreshold() {
-return Math.min(this.matchingTabs[Math.min(this.matchingTabs.length - 1, 4)].relevance + 0.01, 0.5);
-}
-},
-created() {
-const unlockedTabs = GameDatabase.h2p.tabs.filter(tab => tab.isUnlocked());
-const tab = this.$viewModel.tab;
-const subtab = `${tab}/${this.$viewModel.subtab}`;
-const matchedEntry = unlockedTabs.find(h2pTab => h2pTab.tab === subtab || h2pTab.tab === tab);
-this.activeTab = ui.view.h2pForcedTab || matchedEntry || unlockedTabs[0];
-ui.view.h2pForcedTab = undefined;
-// Force-show the H2P info initally regardless of tab while the tooltip for the H2P button is still active
-if (Tutorial.emphasizeH2P()) this.activeTab = GameDatabase.h2p.tabs[0];
-},
-mounted() {
-this.$refs.input.select();
-},
-methods: {
-setActiveTab(tab) {
-this.activeTab = tab;
-document.getElementById("h2p-body").scrollTop = 0;
-},
-isFirstIrrelevant(idx) {
-const matches = this.matchingTabs;
-const searchObjThis = matches[idx];
-const searchObjOther = matches[idx - 1];
+  name: 'H2PModal',
+  components: {
+    ModalCloseButton,
+  },
+  data() {
+    return {
+      tabId: 0,
+      searchValue: '',
+    };
+  },
+  computed: {
+    activeTab: {
+      get() {
+        return GameDatabase.h2p.tabs[this.tabId];
+      },
+      set(tab) {
+        this.tabId = tab.id;
+      },
+    },
+    matchingTabs() {
+      return GameDatabase.h2p
+        .search(this.searchValue)
+        .filter((searchObj) => searchObj.tab.isUnlocked());
+    },
+    topThreshold() {
+      return Math.min(
+        this.matchingTabs[Math.min(this.matchingTabs.length - 1, 4)].relevance +
+          0.01,
+        0.5,
+      );
+    },
+  },
+  created() {
+    const unlockedTabs = GameDatabase.h2p.tabs.filter((tab) =>
+      tab.isUnlocked(),
+    );
+    const tab = this.$viewModel.tab;
+    const subtab = `${tab}/${this.$viewModel.subtab}`;
+    const matchedEntry = unlockedTabs.find(
+      (h2pTab) => h2pTab.tab === subtab || h2pTab.tab === tab,
+    );
+    this.activeTab = ui.view.h2pForcedTab || matchedEntry || unlockedTabs[0];
+    ui.view.h2pForcedTab = undefined;
+    // Force-show the H2P info initally regardless of tab while the tooltip for the H2P button is still active
+    if (Tutorial.emphasizeH2P()) this.activeTab = GameDatabase.h2p.tabs[0];
+  },
+  mounted() {
+    this.$refs.input.select();
+  },
+  methods: {
+    setActiveTab(tab) {
+      this.activeTab = tab;
+      document.getElementById('h2p-body').scrollTop = 0;
+    },
+    isFirstIrrelevant(idx) {
+      const matches = this.matchingTabs;
+      const searchObjThis = matches[idx];
+      const searchObjOther = matches[idx - 1];
 
-return idx > 0 &&
-searchObjThis.relevance >= this.topThreshold &&
-searchObjOther.relevance < this.topThreshold;
-}
-},
-template: `<div class="l-h2p-modal">
+      return (
+        idx > 0 &&
+        searchObjThis.relevance >= this.topThreshold &&
+        searchObjOther.relevance < this.topThreshold
+      );
+    },
+  },
+  template: `<div class="l-h2p-modal">
 <ModalCloseButton @click="emitClose" />
 <div class="l-h2p-header">
 <div class="c-h2p-title">
-怎么玩
+{{ $t('ui_modal_h2p_title') }}
 </div>
 </div>
 <div class="l-h2p-container">
@@ -67,7 +79,7 @@ template: `<div class="l-h2p-modal">
 <input
 ref="input"
 v-model="searchValue"
-placeholder="搜索"
+:placeholder="$t('ui_modal_h2p_search')"
 class="c-h2p-search-bar"
 @keyup.esc="emitClose"
 >
@@ -83,13 +95,13 @@ class="o-h2p-tab-button"
 }"
 @click="setActiveTab(searchObj.tab)"
 >
-{{ searchObj.tab.alias }}
+{{ $t(searchObj.tab.nameKey) }}
 </div>
 </div>
 </div>
 <div class="l-h2p-info">
 <div class="c-h2p-body--title">
-{{ activeTab.name }}
+{{ $t(activeTab.nameKey) }}
 </div>
 <div
 id="h2p-body"
@@ -98,5 +110,5 @@ v-html="activeTab.info()"
 />
 </div>
 </div>
-</div>`
-}
+</div>`,
+};

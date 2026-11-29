@@ -1,21 +1,21 @@
-import { DC } from "./constants.js";
+import { DC } from './constants.js';
 import { deepmergeAll } from '../deepmerge.js';
-import { Languages } from "./languages.js";
+import { Languages } from './languages.js';
 
 window.player = {
   jiaozi: DC.E1,
   makers: Array.range(1, 9).map(() => {
     return {
       amount: DC.D0,
-      bought: 0
-    }
+      bought: 0,
+    };
   }),
   factories: Array.range(1, 9).map(() => {
     return {
       amount: DC.D0,
       bought: 0,
-      isUnlocked: false
-    }
+      isUnlocked: false,
+    };
   }),
   maxResetJiaozi: DC.D0,
   money: DC.D0,
@@ -35,24 +35,24 @@ window.player = {
   SCMultPurchases: 0,
   postC7Tier: 0,
   secretUnlocks: {
-    themes: new Set()
+    themes: new Set(),
   },
   isSimulationAnimationActive: false,
   simulationAnimationState: 0,
   advancedSimulation: {
     isRunning: false,
-    weakBits: 0
+    weakBits: 0,
   },
   shownRuns: {
     bigReset: true,
-    steamer: true
+    steamer: true,
   },
   achievementBits: Array.repeat(0, 17),
   secretAchievementBits: Array.repeat(0, 4),
   requirementChecks: {
     simulation: {
-      allRare: true
-    }
+      allRare: true,
+    },
   },
   records: {
     gameCreatedTime: Date.now(),
@@ -63,7 +63,7 @@ window.player = {
     totalJiaozi: DC.E1,
     thisSale: {
       time: 0,
-      realTime: 0
+      realTime: 0,
     },
     thisBigReset: {
       time: 0,
@@ -72,7 +72,7 @@ window.player = {
       maxJiaozi: DC.E1,
       maxMoney: DC.D0,
       bestColMin: 0,
-      bestColMinValue: 0
+      bestColMinValue: 0,
     },
 
     thisSteamer: {
@@ -83,7 +83,7 @@ window.player = {
       maxJiaozi: DC.E1,
       maxMoney: DC.D0,
       bestSCmin: DC.D0,
-      bestSCminValue: DC.D0
+      bestSCminValue: DC.D0,
     },
     thisSimulation: {
       time: 0,
@@ -93,38 +93,38 @@ window.player = {
       maxMoney: DC.D0,
       maxSC: DC.D0,
       bestCoresMin: DC.D0,
-      bestCoresMinValue: DC.D0
+      bestCoresMinValue: DC.D0,
     },
     bestBigReset: {
       time: Number.MAX_VALUE,
-      realTime: Number.MAX_VALUE
+      realTime: Number.MAX_VALUE,
     },
     bestSteamer: {
       time: Number.MAX_VALUE,
-      realTime: Number.MAX_VALUE
+      realTime: Number.MAX_VALUE,
     },
     bestSimulation: {
       time: Number.MAX_VALUE,
-      realTime: Number.MAX_VALUE
+      realTime: Number.MAX_VALUE,
     },
     recentBigReset: Array.range(0, 10).map(() => ({
       time: Number.MAX_VALUE,
       realTime: Number.MAX_VALUE,
       currency: 0,
-      count: DC.D0
+      count: DC.D0,
     })),
     recentSteamer: Array.range(0, 10).map(() => ({
       time: Number.MAX_VALUE,
       realTime: Number.MAX_VALUE,
       currency: DC.D0,
-      count: DC.D0
+      count: DC.D0,
     })),
     recentSimulation: Array.range(0, 10).map(() => ({
       time: Number.MAX_VALUE,
       realTime: Number.MAX_VALUE,
       currency: DC.D0,
-      count: DC.D0
-    }))
+      count: DC.D0,
+    })),
   },
   totalColls: 0,
   steamerCoins: DC.D0,
@@ -134,7 +134,7 @@ window.player = {
     mixtures: 0,
     wrapper: 0,
     steamer: 0,
-    collections: 0
+    collections: 0,
   },
   simulation: {
     upgrades: {
@@ -143,13 +143,13 @@ window.player = {
         1: 0,
         2: 0,
         3: 0,
-        4: 0
+        4: 0,
       },
       previewBits: 0,
-      unlockedBits: 0
+      unlockedBits: 0,
     },
     spentEnergy: DC.D0,
-    energy: DC.D0
+    energy: DC.D0,
   },
   cores: DC.D0,
   simulations: DC.D0,
@@ -157,12 +157,12 @@ window.player = {
   triggeredTabNotificationBits: 0,
   options: {
     theme: 'Normal',
-    notation: "Scientific",
+    notation: 'Scientific',
     language: Languages.base.name,
     updateCollectionSetAfterChallenge: true,
     notationDigits: {
       comma: 5,
-      notation: 9
+      notation: 9,
     },
     retryChallenge: false,
     showAllChallenges: false,
@@ -177,7 +177,7 @@ window.player = {
     statTabResources: 0,
     showTimeSinceSave: true,
     hideCompletedAchievementRows: false,
-    saveFileName: "",
+    saveFileName: '',
     exportedFileCount: 0,
     hiddenTabBits: 0,
     hiddenSubtabBits: Array.repeat(0, 11),
@@ -191,16 +191,16 @@ window.player = {
       showPercentage: true,
       achievements: true,
       achievementUnlockStates: true,
-      challenges: true
+      challenges: true,
     },
     animations: {
       concludeSimulation: true,
       steamer: true,
       background: false,
-      blobSnowflakes: 16
+      blobSnowflakes: 16,
     },
     confirmations: {
-      steamer: true
+      steamer: true,
     },
     awayProgress: {
       jiaozi: true,
@@ -212,7 +212,7 @@ window.player = {
       steamerCount: true,
       simulationCoins: true,
       simulations: true,
-      energy: true
+      energy: true,
     },
     multiplierTab: {
       currTab: 0,
@@ -225,7 +225,7 @@ window.player = {
       current: 0,
       bestTimes: Array.repeat(Number.MAX_VALUE, 8),
       completedBits: 0,
-      collectionSets: Array.repeat(0, 8)
+      collectionSets: Array.repeat(0, 8),
     },
   },
   lastUpdate: Date.now(),
@@ -238,7 +238,7 @@ window.player = {
   auto: {
     autobuyersOn: true,
     makers: {
-      all: Array.range(0, 9).map(tier => ({
+      all: Array.range(0, 9).map((tier) => ({
         isUnlocked: false,
         cost: 1e80,
         interval: [500, 600, 700, 800, 1000, 5000, 10000, 15000, 18000][tier],
@@ -246,7 +246,7 @@ window.player = {
         mode: AUTOBUYER_MODE.BUY_MAX,
         isActive: true,
         lastTick: 0,
-        isBought: false
+        isBought: false,
       })),
       isActive: false,
     },
@@ -266,7 +266,7 @@ window.player = {
       time: 1,
       xHighest: DC.D1,
       isActive: false,
-      lastTick: 0
+      lastTick: 0,
     },
     bigReset: {
       cost: 1e250,
@@ -277,7 +277,7 @@ window.player = {
       time: 1,
       xHighest: DC.D1,
       isActive: false,
-      lastTick: 0
+      lastTick: 0,
     },
     steamer: {
       interval: 100,
@@ -287,7 +287,7 @@ window.player = {
       time: 1,
       xHighest: DC.D1,
       isActive: false,
-      lastTick: 0
+      lastTick: 0,
     },
     simulation: {
       interval: 100,
@@ -297,7 +297,7 @@ window.player = {
       time: 1,
       xHighest: DC.D1,
       isActive: false,
-      lastTick: 0
+      lastTick: 0,
     },
     wrapper: {
       isUnlocked: false,
@@ -306,7 +306,7 @@ window.player = {
       mode: AUTOBUYER_MODE.BUY_SINGLE,
       isActive: false,
       lastTick: 0,
-      isBought: false
+      isBought: false,
     },
     stuffing: {
       isUnlocked: false,
@@ -315,7 +315,7 @@ window.player = {
       mode: AUTOBUYER_MODE.BUY_SINGLE,
       isActive: false,
       lastTick: 0,
-      isBought: false
+      isBought: false,
     },
     scMultBuyer: { isActive: false },
     tasks: {
@@ -323,16 +323,16 @@ window.player = {
         isActive: false,
         lastTick: 0,
       })),
-      isActive: false
-    }
-  }
-}
+      isActive: false,
+    },
+  },
+};
 
 export const Player = {
   defaultStart: deepmergeAll([{}, player]),
 
   get steamerGoal() {
-    const challenge = this.normalChallenge
+    const challenge = this.normalChallenge;
     return challenge === undefined ? Decimal.NUMBER_MAX_VALUE : challenge.goal;
   },
 
@@ -361,7 +361,7 @@ export const Player = {
   },
 
   get steamerLimit() {
-    const challenge = this.normalChallenge
+    const challenge = this.normalChallenge;
     return challenge === undefined ? Decimal.MAX_VALUE : challenge.goal;
   },
 
@@ -375,12 +375,12 @@ export const Player = {
 
   get makerMultDecrease() {
     return GameCache.makerMultDecrease.value;
-  }
-}
+  },
+};
 
 export function guardFromNaNValues(obj) {
   function isObject(ob) {
-    return ob !== null && typeof ob === "object" && !(ob instanceof Decimal);
+    return ob !== null && typeof ob === 'object' && !(ob instanceof Decimal);
   }
 
   for (const key in obj) {
@@ -392,23 +392,23 @@ export function guardFromNaNValues(obj) {
       continue;
     }
 
-    if (typeof value === "number") {
+    if (typeof value === 'number') {
       Object.defineProperty(obj, key, {
         enumerable: true,
         configurable: true,
         get: () => value,
         set: function guardedSetter(newValue) {
           if (newValue === null || newValue === undefined) {
-            throw new Error("null/undefined player property assignment");
+            throw new Error('null/undefined player property assignment');
           }
-          if (typeof newValue !== "number") {
-            throw new Error("Non-Number assignment to Number player property");
+          if (typeof newValue !== 'number') {
+            throw new Error('Non-Number assignment to Number player property');
           }
           if (!isFinite(newValue)) {
-            throw new Error("NaN player property assignment");
+            throw new Error('NaN player property assignment');
           }
           value = newValue;
-        }
+        },
       });
     }
 
@@ -419,16 +419,18 @@ export function guardFromNaNValues(obj) {
         get: () => value,
         set: function guardedSetter(newValue) {
           if (newValue === null || newValue === undefined) {
-            throw new Error("null/undefined player property assignment");
+            throw new Error('null/undefined player property assignment');
           }
           if (!(newValue instanceof Decimal)) {
-            throw new Error("Non-Decimal assignment to Decimal player property");
+            throw new Error(
+              'Non-Decimal assignment to Decimal player property',
+            );
           }
           if (!isFinite(newValue.mantissa) || !isFinite(newValue.exponent)) {
-            throw new Error("NaN player property assignment");
+            throw new Error('NaN player property assignment');
           }
           value = newValue;
-        }
+        },
       });
     }
   }

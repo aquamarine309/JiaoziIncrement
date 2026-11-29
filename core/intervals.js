@@ -1,4 +1,4 @@
-export const GameIntervals = (function() {
+export const GameIntervals = (function () {
   const interval = (handler, timeout) => {
     let id = -1;
     return {
@@ -6,9 +6,14 @@ export const GameIntervals = (function() {
         // This starts the interval if it isn't already started,
         // and throws an error if it is.
         if (this.isStarted) {
-          throw new Error("An already started interval cannot be started again.");
+          throw new Error(
+            'An already started interval cannot be started again.',
+          );
         } else {
-          id = setInterval(handler, typeof timeout === "function" ? timeout() : timeout);
+          id = setInterval(
+            handler,
+            typeof timeout === 'function' ? timeout() : timeout,
+          );
         }
       },
       get isStarted() {
@@ -23,17 +28,17 @@ export const GameIntervals = (function() {
       restart() {
         this.stop();
         this.start();
-      }
+      },
     };
   };
   return {
     // Not a getter because getter will cause stack overflow
     all() {
-      return Object.values(GameIntervals)
-        .filter(i =>
-          Object.prototype.hasOwnProperty.call(i, "start") &&
-          Object.prototype.hasOwnProperty.call(i, "stop")
-        );
+      return Object.values(GameIntervals).filter(
+        (i) =>
+          Object.prototype.hasOwnProperty.call(i, 'start') &&
+          Object.prototype.hasOwnProperty.call(i, 'stop'),
+      );
     },
     start() {
       // eslint-disable-next-line no-shadow
@@ -53,9 +58,15 @@ export const GameIntervals = (function() {
         interval.restart();
       }
     },
-    gameLoop: interval(() => gameLoop(), () => player.options.updateRate),
-    save: interval(() => GameStorage.save(), () =>
-      player.options.autosaveInterval - Math.clampMin(0, Date.now() - GameStorage.lastSaveTime)
-    )
+    gameLoop: interval(
+      () => gameLoop(),
+      () => player.options.updateRate,
+    ),
+    save: interval(
+      () => GameStorage.save(),
+      () =>
+        player.options.autosaveInterval -
+        Math.clampMin(0, Date.now() - GameStorage.lastSaveTime),
+    ),
   };
-}());
+})();

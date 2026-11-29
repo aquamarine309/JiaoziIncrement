@@ -1,11 +1,11 @@
-import AutobuyerGroupToggleLabel from "./AutobuyerGroupToggleLabel.js";
-import AutobuyerIntervalLabel from "./AutobuyerIntervalLabel.js";
-import SingleAutobuyerInRow from "./SingleAutobuyerInRow.js";
+import AutobuyerGroupToggleLabel from './AutobuyerGroupToggleLabel.js';
+import AutobuyerIntervalLabel from './AutobuyerIntervalLabel.js';
+import SingleAutobuyerInRow from './SingleAutobuyerInRow.js';
 
 // This component is the container for an individual group of autobuyers, such as all of the AD autobuyers in the
 // single-row layout once they're all maxed and have the same parameters
 export default {
-  name: "MultipleAutobuyersBox",
+  name: 'MultipleAutobuyersBox',
   components: {
     AutobuyerIntervalLabel,
     AutobuyerGroupToggleLabel,
@@ -57,12 +57,13 @@ export default {
     update() {
       const type = this.type;
       this.anyUnlocked = type.anyUnlocked;
-      this.displayLabelAsGroup = (type.allMaxedInterval ?? true) && (type.allUnlimitedBulk ?? true);
+      this.displayLabelAsGroup =
+        (type.allMaxedInterval ?? true) && (type.allUnlimitedBulk ?? true);
       this.parentActive = type.isActive;
     },
     toggleGroup() {
       this.type.toggle();
-    }
+    },
   },
   template: `
   <span
@@ -101,5 +102,5 @@ export default {
       </template>
     </div>
   </span>
-  `
-}
+  `,
+};

@@ -1,4 +1,4 @@
-import Mousetrap from "../modules/mousetrap.js";
+import Mousetrap from '../modules/mousetrap.js';
 
 // Add all numpad keys to Mousetrap (keycodes 97-105 correspond to numpad 1-9)
 const numpadKeys = {};
@@ -6,14 +6,14 @@ for (let num = 1; num <= 9; num++) numpadKeys[num + 96] = `num${num}`;
 Mousetrap.addKeycodes(numpadKeys);
 
 function getKeys(combination) {
-  return combination.split("+");
+  return combination.split('+');
 }
 
 // Extract "a" from "a", "shift+a", "shift+alt+a" and whatever else
 // Returns undefined for mod-only combos, like "shift+alt"
-const modifierKeys = ["ctrl", "shift", "alt", "mod"];
+const modifierKeys = ['ctrl', 'shift', 'alt', 'mod'];
 function getMainKey(keys) {
-  return keys.find(key => !modifierKeys.includes(key));
+  return keys.find((key) => !modifierKeys.includes(key));
 }
 
 class KeySpin {
@@ -22,7 +22,7 @@ class KeySpin {
   }
 
   setAction(keys, action) {
-    if (keys.includes("shift")) {
+    if (keys.includes('shift')) {
       this.shiftAction = action;
     } else {
       this.action = action;
@@ -96,17 +96,17 @@ export class GameKeyboard {
   static _bindSpin(combination, action) {
     const keys = getKeys(combination);
     const mainKey = getMainKey(keys);
-    let spin = spins.find(s => s.key === mainKey);
+    let spin = spins.find((s) => s.key === mainKey);
     if (spin === undefined) {
       spin = new KeySpin(mainKey);
       spins.push(spin);
-      Mousetrap.bind(mainKey, () => spin.start(), "keydown");
-      Mousetrap.bind(mainKey, () => spin.stop(), "keyup");
+      Mousetrap.bind(mainKey, () => spin.start(), 'keydown');
+      Mousetrap.bind(mainKey, () => spin.stop(), 'keyup');
     }
 
     if (combination !== mainKey) {
-      Mousetrap.bind(combination, () => spin.start(), "keydown");
-      Mousetrap.bind(combination, () => spin.probablyStop(), "keyup");
+      Mousetrap.bind(combination, () => spin.start(), 'keydown');
+      Mousetrap.bind(combination, () => spin.probablyStop(), 'keyup');
     }
 
     spin.setAction(keys, action);
@@ -128,9 +128,11 @@ function executeKey(action) {
 }
 
 function executeHotkey(action) {
-  if (!player.options.hotkeys ||
-    document.activeElement.type === "text" ||
-    document.activeElement.type === "textarea") {
+  if (
+    !player.options.hotkeys ||
+    document.activeElement.type === 'text' ||
+    document.activeElement.type === 'textarea'
+  ) {
     return undefined;
   }
   return executeKey(action);

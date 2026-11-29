@@ -1,27 +1,26 @@
-import ModalOptionsToggleButton from "../../ModalOptionsToggleButton.js";
-import ModalWrapperOptions from "./ModalWrapperOptions.js";
+import ModalOptionsToggleButton from '../../ModalOptionsToggleButton.js';
+import ModalWrapperOptions from './ModalWrapperOptions.js';
 
-export
-default {
-  name: "InfoDisplayOptionsModal",
+export default {
+  name: 'InfoDisplayOptionsModal',
   components: {
     ModalOptionsToggleButton,
     ModalWrapperOptions,
   },
   data() {
     return {
-      challenges: false
+      challenges: false,
     };
   },
   computed: {
     fullCompletion() {
       return player.records.fullGameCompletions > 0;
-    }
+    },
   },
   watch: {
     challenges(newValue) {
       player.options.showHintText.challenges = newValue;
-    }
+    },
   },
   methods: {
     update() {
@@ -29,7 +28,7 @@ default {
       this.hasBroken = this.fullCompletion || progress.hasBroken();
 
       this.challenges = player.options.showHintText.challenges;
-    }
+    },
   },
   template: `
   <ModalWrapperOptions class="c-modal-options__large">
@@ -45,5 +44,5 @@ default {
     </div>
     Note: All types of additional info above will always display when holding shift.
   </ModalWrapperOptions>
-  `
-}
+  `,
+};

@@ -1,4 +1,4 @@
-import { GameMechanicState } from "./game-mechanic.js";
+import { GameMechanicState } from './game-mechanic.js';
 
 /**
  * @abstract
@@ -7,7 +7,9 @@ export class RebuyableMechanicState extends GameMechanicState {
   /**
    * @abstract
    */
-  get currency() { throw new NotImplementedError(); }
+  get currency() {
+    throw new NotImplementedError();
+  }
 
   get isAffordable() {
     return this.currency.gte(this.cost);
@@ -32,12 +34,16 @@ export class RebuyableMechanicState extends GameMechanicState {
   /**
    * @abstract
    */
-  get boughtAmount() { throw new NotImplementedError(); }
+  get boughtAmount() {
+    throw new NotImplementedError();
+  }
 
   /**
    * @abstract
    */
-  set boughtAmount(value) { throw new NotImplementedError(); }
+  set boughtAmount(value) {
+    throw new NotImplementedError();
+  }
 
   get isEffectActive() {
     return this.boughtAmount > 0;
@@ -57,5 +63,5 @@ export class RebuyableMechanicState extends GameMechanicState {
   }
 
   // eslint-disable-next-line no-empty-function
-  onPurchased() { }
+  onPurchased() {}
 }

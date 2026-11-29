@@ -1,15 +1,15 @@
 export default {
-  name: "SelectSidebarDropdown",
+  name: 'SelectSidebarDropdown',
   computed: {
     resourceDB: () => GameDatabase.sidebarResources,
     resources() {
-      return this.resourceDB.filter(e => e.isAvailable());
-    }
+      return this.resourceDB.filter((e) => e.isAvailable());
+    },
   },
   methods: {
     setResource(id) {
       player.options.sidebarResourceID = id;
-    }
+    },
   },
   template: `
   <div class="l-select-theme">
@@ -19,7 +19,7 @@ export default {
         class="o-primary-btn l-select-theme__item c-select-theme__item"
         @click="setResource(0)"
       >
-        {{ $t("lastestResource") }}
+        {{ $t("latestResource") }}
       </div>
       <div
         v-for="res in resources"
@@ -31,5 +31,5 @@ export default {
       </div>
     </div>
   </div>
-  `
-}
+  `,
+};

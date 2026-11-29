@@ -1,14 +1,17 @@
-import SimulationMilestoneSingle from "./SimulationMilestoneSingle.js";
+/**
+ * Simulation milestone tab: lists every milestone card.
+ */
+import SimulationMilestoneSingle from './SimulationMilestoneSingle.js';
 
 export default {
-  name: "SimulationMilestonesTab",
+  name: 'SimulationMilestonesTab',
   components: {
-    SimulationMilestoneSingle
+    SimulationMilestoneSingle,
   },
   computed: {
     milestones() {
-      return SimulationMilestone.all
-    }
+      return SimulationMilestone.all;
+    },
   },
   template: `
     <div class="o-simulation-milestones-tab">
@@ -24,5 +27,5 @@ export default {
         />
       </div>
     </div>
-  `
-}
+  `,
+};

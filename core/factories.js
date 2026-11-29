@@ -1,4 +1,4 @@
-import { DC } from "./constants.js";
+import { DC } from './constants.js';
 
 export function toggleAllFactories() {
   const areEnabled = Autobuyer.factory(1).isActive;
@@ -11,7 +11,7 @@ export function factoryCommonMultiplier() {
   let multiplier = DC.D1;
   multiplier = multiplier.timesEffectsOf(
     Task.mixtures.reward,
-    SimulationRebuyable.factoryBoost
+    SimulationRebuyable.factoryBoost,
   );
   return multiplier;
 }
@@ -20,38 +20,95 @@ class FactoryState {
   constructor(tier) {
     this._tier = tier;
     this._getData = () => player.factories;
-    const DISPLAY_NAMES = [null, 'micro', 'small', 'mediumSmall', 'medium', 'mediumLarge', 'large', 'giant', 'infinity', 'eternity'];
+    const DISPLAY_NAMES = [
+      null,
+      'micro',
+      'small',
+      'mediumSmall',
+      'medium',
+      'mediumLarge',
+      'large',
+      'giant',
+      'infinity',
+      'eternity',
+    ];
     this._displayName = DISPLAY_NAMES[tier];
-    this._unlockRequirement = [DC.E20000, DC.E30000, DC.E32000, DC.E36000, DC.E52000, DC.E80000, DC.E100000, DC.E120000, DC.E150000][tier - 1];
-    const COST_MULTS = [null, 1e3, 1e4, 1e7, 1e10, 1e14, 1e20, 1e25, 1e30, 1e45];
+    this._unlockRequirement = [
+      DC.E20000,
+      DC.E30000,
+      DC.E32000,
+      DC.E36000,
+      DC.E52000,
+      DC.E80000,
+      DC.E100000,
+      DC.E120000,
+      DC.E150000,
+    ][tier - 1];
+    const COST_MULTS = [
+      null,
+      1e3,
+      1e4,
+      1e7,
+      1e10,
+      1e14,
+      1e20,
+      1e25,
+      1e30,
+      1e45,
+    ];
     this._costMultiplier = COST_MULTS[tier];
     const POWER_MULTS = [null, 10, 8, 6, 3, 3, 2, 2, 50, 50];
     this._powerMultiplier = POWER_MULTS[tier];
-    const BASE_COSTS = [null, DC.E80, DC.E110, DC.E125, DC.E150, DC.E220, DC.E280, DC.E385, DC.E465, DC.E550];
+    const BASE_COSTS = [
+      null,
+      DC.E80,
+      DC.E110,
+      DC.E125,
+      DC.E150,
+      DC.E220,
+      DC.E280,
+      DC.E385,
+      DC.E465,
+      DC.E550,
+    ];
     this._baseCost = BASE_COSTS[tier];
   }
-  get tier() { return this._tier; }
+  get tier() {
+    return this._tier;
+  }
 
-  get displayName() { return $t(this._displayName); }
+  get displayName() {
+    return $t(this._displayName);
+  }
   /** @returns {Decimal} */
   get cost() {
     return this.baseCost.times(Decimal.pow(this.costMultiplier, this.bought));
   }
 
   get name() {
-    return `${this.displayName}${$t("scape")}${$t("factory_min")}`;
+    return `${this.displayName}${$t('scape')}${$t('factory_min')}`;
   }
 
-   get data() { return this._getData()[this.tier - 1]; }
-    /** @returns {Decimal} */
-  get amount() { return this.data.amount; }
+  get data() {
+    return this._getData()[this.tier - 1];
+  }
+  /** @returns {Decimal} */
+  get amount() {
+    return this.data.amount;
+  }
   /** @param {Decimal} value */
-  set amount(value) { this.data.amount = value; }
+  set amount(value) {
+    this.data.amount = value;
+  }
 
   /** @returns {number} */
-  get bought() { return this.data.bought; }
+  get bought() {
+    return this.data.bought;
+  }
   /** @param {number} value */
-  set bought(value) { this.data.bought = value; }
+  set bought(value) {
+    this.data.bought = value;
+  }
 
   get productionPerRealSecond() {
     return this.productionPerSecond;
@@ -69,12 +126,16 @@ class FactoryState {
     factory.amount = factory.amount.plus(this.productionForDiff(diff));
   }
 
-  static get factoryCount() { return 9; }
+  static get factoryCount() {
+    return 9;
+  }
 
   static createAccessor() {
-    const index = Array.range(1, this.factoryCount).map(tier => new this(tier));
+    const index = Array.range(1, this.factoryCount).map(
+      (tier) => new this(tier),
+    );
     index.unshift(null);
-    const accessor = tier => index[tier];
+    const accessor = (tier) => index[tier];
     accessor.index = index;
     return accessor;
   }
@@ -100,7 +161,12 @@ class FactoryState {
   }
 
   get isAvailableForPurchase() {
-    return Factories.canBuy() && this.isUnlocked && this.isAffordable && !this.isCapped;
+    return (
+      Factories.canBuy() &&
+      this.isUnlocked &&
+      this.isAffordable &&
+      !this.isCapped
+    );
   }
 
   get isAffordable() {
@@ -109,7 +175,7 @@ class FactoryState {
 
   get rate() {
     const tier = this.tier;
-    if (tier === 9) return DC.D0
+    if (tier === 9) return DC.D0;
     let toGain = DC.D0;
     toGain = Factory(tier + 1).productionPerSecond;
     const current = Decimal.max(this.amount, 1);
@@ -123,7 +189,7 @@ class FactoryState {
 
   get multiplier() {
     const tier = this.tier;
-    let mult = GameCache.factoryCommonMultiplier.value
+    let mult = GameCache.factoryCommonMultiplier.value;
     mult = mult.times(Decimal.pow(this.powerMultiplier, this.bought));
     if (this.tier <= 4) {
       mult = mult.timesEffectOf(SimulationMilestone.wrapperBoostFactories);
@@ -147,7 +213,9 @@ class FactoryState {
   }
 
   get powerMultiplier() {
-    return new Decimal(this._powerMultiplier).timesEffectOf(SimulationMilestone.buyingMakerBoost)
+    return new Decimal(this._powerMultiplier).timesEffectOf(
+      SimulationMilestone.buyingMakerBoost,
+    );
   }
 
   get purchases() {
@@ -155,9 +223,10 @@ class FactoryState {
   }
 
   get purchaseCap() {
-    return Factories.capIncrease + (this.tier === 9
-      ? Number.MAX_SAFE_INTEGER
-      : Factories.HARDCAP_PURCHASES);
+    return (
+      Factories.capIncrease +
+      (this.tier === 9 ? Number.MAX_SAFE_INTEGER : Factories.HARDCAP_PURCHASES)
+    );
   }
 
   get isCapped() {
@@ -165,7 +234,9 @@ class FactoryState {
   }
 
   get hardcapIPAmount() {
-    return this._baseCost.times(Decimal.pow(this.costMultiplier, this.purchaseCap));
+    return this._baseCost.times(
+      Decimal.pow(this.costMultiplier, this.purchaseCap),
+    );
   }
 
   resetAmount() {
@@ -187,7 +258,7 @@ class FactoryState {
       Tab.main.factory.show();
     }
     if (this.tier === 4 && !simulationUnlocked) {
-      Modal.message.show("你收到了几个外卖订单。请前往蒸笼界面查看。");
+      Modal.message.show($t('factory_orders_unlocked'));
     }
     EventHub.dispatch(GAME_EVENT.FACTORY_UNLOCKED, this.tier);
     return true;
@@ -214,7 +285,7 @@ class FactoryState {
       Currency.steamerCoins.value,
       this.cost,
       this.costMultiplier,
-      purchasesUntilHardcap
+      purchasesUntilHardcap,
     );
 
     if (costScaling.purchases <= 0) return false;
@@ -247,9 +318,8 @@ export const Factories = {
   },
 
   next() {
-    if (Factory(9).isUnlocked)
-      throw "All Factories are unlocked";
-    return this.all.first(fac => !fac.isUnlocked);
+    if (Factory(9).isUnlocked) throw 'All Factories are unlocked';
+    return this.all.first((fac) => !fac.isUnlocked);
   },
 
   resetAmount() {
@@ -266,7 +336,7 @@ export const Factories = {
   },
 
   get capIncrease() {
-    return 0
+    return 0;
   },
 
   get totalFacCap() {
@@ -274,7 +344,7 @@ export const Factories = {
   },
 
   canBuy() {
-    return true
+    return true;
   },
 
   canAutobuy() {
@@ -286,7 +356,9 @@ export const Factories = {
       Factory(tier).produceFactories(Factory(tier - 1), diff / 2);
     }
     Factory(1).produceCurrency(Currency.mixtures, diff);
-    Makers.maxTierMaker.add(SimulationMilestone.factoryMaker.effectOrDefault(0));
+    Makers.maxTierMaker.add(
+      SimulationMilestone.factoryMaker.effectOrDefault(0),
+    );
   },
 
   tryAutoUnlock() {
@@ -300,14 +372,17 @@ export const Factories = {
   // Called from "Max All" UI buttons and nowhere else
   buyMax() {
     // Try to unlock factories
-    const unlockedFactories = this.all.filter(factory => factory.unlock());
+    const unlockedFactories = this.all.filter((factory) => factory.unlock());
 
     // Try to buy single from the highest affordable new factories
-    unlockedFactories.slice().reverse().forEach(factory => {
-      if (factory.purchases === 0) factory.buySingle();
-    });
+    unlockedFactories
+      .slice()
+      .reverse()
+      .forEach((factory) => {
+        if (factory.purchases === 0) factory.buySingle();
+      });
 
     // Try to buy max from the lowest factory (since lower factories have bigger multiplier per purchase)
-    unlockedFactories.forEach(factory => factory.buyMax(false));
-  }
+    unlockedFactories.forEach((factory) => factory.buyMax(false));
+  },
 };

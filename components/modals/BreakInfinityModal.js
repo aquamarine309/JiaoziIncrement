@@ -1,23 +1,22 @@
-import ModalWrapperChoice from "./ModalWrapperChoice.js";
+import ModalWrapperChoice from './ModalWrapperChoice.js';
 
-export
-default {
-  name: "BreakInfinityModal",
+export default {
+  name: 'BreakInfinityModal',
   components: {
-    ModalWrapperChoice
+    ModalWrapperChoice,
   },
   computed: {
     message() {
-      return `你可以拥有超过${format(Number.MAX_VALUE)}个饺子。`
+      return $t('ui_modal_break_infinity_message', [format(Number.MAX_VALUE)]);
     },
     extend() {
-      return $t("extend");
-    }
+      return $t('extend');
+    },
   },
   methods: {
     handleYesClick() {
       breakInfinity();
-    }
+    },
   },
   template: `
   <ModalWrapperChoice
@@ -25,7 +24,7 @@ default {
     @confirm="handleYesClick"
   >
     <template #header>
-      你正在扩展蒸笼
+      {{ $t('ui_modal_break_infinity_header') }}
     </template>
     <div class="c-modal-message__text">
       <span>
@@ -36,5 +35,5 @@ default {
       {{ extend }}
     </template>
   </ModalWrapperChoice>
-  `
-}
+  `,
+};

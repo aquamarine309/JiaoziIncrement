@@ -1,9 +1,9 @@
-import ModalWrapper from "../ModalWrapper.js";
+import ModalWrapper from '../ModalWrapper.js';
 
 export default {
-  name: "HotkeysModal",
+  name: 'HotkeysModal',
   components: {
-    ModalWrapper
+    ModalWrapper,
   },
   data() {
     return {
@@ -11,31 +11,31 @@ export default {
       visible: [],
       timeStudyUnlocked: false,
       glyphSacUnlocked: false,
-      isElectron: false
+      isElectron: false,
     };
   },
   computed: {
     moreShiftKeyInfo() {
       const shiftKeyFunctions = [];
       const shiftKeyInfo = makeEnumeration(shiftKeyFunctions);
-      return (shiftKeyInfo === "") ?
-        "" :
-        `你可以按着${shiftKeyInfo}.`;
+      return shiftKeyInfo === ''
+        ? ''
+        : $t('ui_modal_hotkeys_shift_info', [shiftKeyInfo]);
     },
     hotkeyCount() {
       return shortcuts.length;
     },
     shortcutNames() {
-      return shortcuts.map(x => x.name);
+      return shortcuts.map((x) => $t(x.name));
     },
     shortcutKeys() {
-      return shortcuts.map(x => x.keys.map(key => this.format(key)));
-    }
+      return shortcuts.map((x) => x.keys.map((key) => this.format(key)));
+    },
   },
   created() {
     for (let i = 0; i < this.hotkeyCount; i++) {
       const visible = shortcuts[i].visible;
-      if (typeof visible === "function") {
+      if (typeof visible === 'function') {
         this.updateIndicies.push(i);
       } else {
         this.visible[i] = visible;
@@ -50,12 +50,12 @@ export default {
     },
     format(x) {
       switch (x) {
-        case "mod":
-          return "CTRL/⌘";
+        case 'mod':
+          return 'CTRL/⌘';
         default:
           return x.toUpperCase();
       }
-    }
+    },
   },
   template: `
   <ModalWrapper>
@@ -96,29 +96,25 @@ export default {
           <kbd>SHIFT</kbd>
         </div>
         <span class="c-modal-hotkeys__shift-description">
-          Shift是一个修饰键，用于显示某些东西的附加信息
-          并改变某些按钮的功能。
+          {{ $t('ui_modal_hotkeys_shift_desc') }}
           <br>
           {{ moreShiftKeyInfo }}
         </span>
         <br>
         <span class="c-modal-hotkeys__shift-description">
-          Alt是一个修饰键，当它与自动购买器的快捷键一起按下时，
-          将切换该自动购买器的状态。
+          {{ $t('ui_modal_hotkeys_alt_desc') }}
           <br>
-          同时按下Alt和Shift时，可以切换制造器的购买方式
+          {{ $t('ui_modal_hotkeys_alt_shift_desc') }}
         </span>
         <br>
         <div class="l-modal-hotkeys-row">
-          <span class="c-modal-hotkeys-row__name l-modal-hotkeys-row__name">标签页移动快捷键</span>
+          <span class="c-modal-hotkeys-row__name l-modal-hotkeys-row__name">{{ $t('ui_modal_hotkeys_tab_navigation') }}</span>
           <div>
             <kbd>←</kbd><kbd>↓</kbd><kbd>↑</kbd><kbd>→</kbd>
           </div>
         </div>
         <span class="c-modal-hotkeys__shift-description">
-          使用箭头键可以循环浏览游戏页面。
-          上箭头和下箭头可以循环浏览标签页，
-          左箭头和右箭头可以循环显示该标签页的子标签页。
+          {{ $t('ui_modal_hotkeys_arrow_desc') }}
         </span>
         <br>
         <template v-if="isElectron">
@@ -143,5 +139,5 @@ export default {
       </div>
     </span>
   </ModalWrapper>
-  `
-}
+  `,
+};

@@ -1,5 +1,5 @@
-import { normalChallenges } from "./normal-challenges.js"
+import { normalChallenges } from './normal-challenges.js';
 
 export const challenges = {
-  normal: normalChallenges
-}
+  normal: normalChallenges,
+};

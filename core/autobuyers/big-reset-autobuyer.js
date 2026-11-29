@@ -1,4 +1,4 @@
-import { UpgradeableAutobuyerState } from "./autobuyer.js";
+import { UpgradeableAutobuyerState } from './autobuyer.js';
 
 export class BigResetAutobuyerState extends UpgradeableAutobuyerState {
   get data() {
@@ -6,7 +6,7 @@ export class BigResetAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   get name() {
-    return "collection";
+    return 'collection';
   }
 
   get isUnlocked() {
@@ -14,7 +14,7 @@ export class BigResetAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   get canBeUpgraded() {
-    return PlayerProgress.steamerUnlocked()
+    return PlayerProgress.steamerUnlocked();
   }
 
   get baseInterval() {
@@ -30,7 +30,7 @@ export class BigResetAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   get hasAdditionalModes() {
-    return true
+    return true;
   }
 
   get increaseWithMult() {

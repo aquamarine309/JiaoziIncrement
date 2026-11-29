@@ -1,7 +1,7 @@
-import OfflineSpeedupButton from "../OfflineSpeedupButton.js";
+import OfflineSpeedupButton from '../OfflineSpeedupButton.js';
 
 export default {
-  name: "ModalProgressBar",
+  name: 'ModalProgressBar',
   components: {
     OfflineSpeedupButton,
   },
@@ -11,12 +11,14 @@ export default {
     },
     foregroundStyle() {
       return {
-        width: `${this.progress.current / this.progress.max * 100}%`,
+        width: `${(this.progress.current / this.progress.max) * 100}%`,
       };
     },
     remainingTime() {
       const timeSinceStart = Date.now() - this.progress.startTime;
-      const ms = timeSinceStart * (this.progress.max - this.progress.current) / this.progress.current;
+      const ms =
+        (timeSinceStart * (this.progress.max - this.progress.current)) /
+        this.progress.current;
       return TimeSpan.fromMilliseconds(ms).toStringShort();
     },
     buttons() {
@@ -24,10 +26,10 @@ export default {
     },
     classObj() {
       return {
-        "c-modal": true,
-        "c-modal--simulation": PlayerProgress.simulationUnlocked()
-      }
-    }
+        'c-modal': true,
+        'c-modal--simulation': PlayerProgress.simulationUnlocked(),
+      };
+    },
   },
   template: `
   <div
@@ -68,5 +70,5 @@ export default {
       </div>
     </div>
   </div>
-  `
-}
+  `,
+};

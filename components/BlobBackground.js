@@ -1,10 +1,10 @@
 export default {
-  name: "BlobBackground",
+  name: 'BlobBackground',
   props: {
     bounds: {
       type: Object,
       required: true,
-    }
+    },
   },
   mounted() {
     this.drop();
@@ -16,16 +16,16 @@ export default {
       const bounds = this.bounds;
       const snowPos = {
         x: Math.random() * (bounds.x - windowBorderOffset),
-        y: windowBorderOffset + Math.random() * (bounds.y - windowBorderOffset)
+        y: windowBorderOffset + Math.random() * (bounds.y - windowBorderOffset),
       };
       this.$el.textContent = snowText();
-      this.$el.setAttribute("x", snowPos.x);
-      this.$el.setAttribute("y", snowPos.y);
-      this.$el.setAttribute("font-size", `${snowSize}em`);
+      this.$el.setAttribute('x', snowPos.x);
+      this.$el.setAttribute('y', snowPos.y);
+      this.$el.setAttribute('font-size', `${snowSize}em`);
 
       function snowText() {
         const LEN = 23;
-        const START = "\uE010";
+        const START = '\uE010';
         const START_HEX = START.codePointAt(0) || 65;
         const SNOW = [];
         for (let i = 0; i < LEN; i++) {
@@ -35,5 +35,5 @@ export default {
       }
     },
   },
-  template: `  <text class="o-blob-background" />`
-}
+  template: `  <text class="o-blob-background" />`,
+};

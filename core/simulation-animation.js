@@ -1,3 +1,11 @@
+/**
+ * State machine for the full-screen "concluding simulation" animation.
+ *
+ * `state` is a progress value: `tick()` grows it exponentially up to 100, and
+ * `reverse()` shrinks it back to 0 once the reset is confirmed. The overlay
+ * component uses `errors` (the names of everything about to be deleted) and
+ * shows them one by one as the animation progresses.
+ */
 export const SimulationAnimation = {
   get state() {
     return player.simulationAnimationState;
@@ -23,6 +31,10 @@ export const SimulationAnimation = {
     player.isSimulationAnimationReverse = value;
   },
 
+  /**
+   * Advances or reverses the animation by `diff` milliseconds.
+   * @param {number} diff elapsed milliseconds
+   */
   tick(diff) {
     if (!this.isActive) return false;
     if (this.isReverse) {
@@ -54,15 +66,40 @@ export const SimulationAnimation = {
     this.isReverse = true;
   },
 
+  /**
+   * Human-readable names of the systems that a conclusion will wipe, used by
+   * the animation overlay.
+   * @returns {string[]}
+   */
   get errors() {
-    const currency = ["饺子", "饺子币", "饺子皮", "饺子馅"]
-    const base = ["售出", "收集重置", "蒸笼重置"];
-    const makers = Makers.all.filter(m => m.tier <= Makers.maxTier).map(m => m.name);
-    const colls = Collections.all.filter(c => c.isUnlocked).map(c => c.name);
-    const ach = Achievements.all.filter(a => a.isUnlocked).map(a => `成就${a.id}`);
-    const steamerUpgrades = SteamerUpgrade.all.filter(u => u.isBought).map((u, i) => `蒸笼升级[${i + 1}]`);
-    const factories = Factories.all.filter(f => f.isUnlocked).map(f => f.name);
-    const tasks = Task.all.filter(t => t.count > 0).map(t => `任务${t.id}`);
-    return currency.concat(makers, colls, ach, steamerUpgrades, factories, tasks, base);
-  }
-}
+    const currency = [$t('jiaozi'), $t('money'), $t('wrapper'), $t('stuffing')];
+    const base = [$t('label_sale'), $t('collectionReset'), $t('steamerReset')];
+    const makers = Makers.all
+      .filter((m) => m.tier <= Makers.maxTier)
+      .map((m) => m.name);
+    const colls = Collections.all
+      .filter((c) => c.isUnlocked)
+      .map((c) => c.name);
+    const ach = Achievements.all
+      .filter((a) => a.isUnlocked)
+      .map((a) => $t('achievement_with_id', [a.id]));
+    const steamerUpgrades = SteamerUpgrade.all
+      .filter((u) => u.isBought)
+      .map((u, i) => $t('steamer_upgrade_with_index', [i + 1]));
+    const factories = Factories.all
+      .filter((f) => f.isUnlocked)
+      .map((f) => f.name);
+    const tasks = Task.all
+      .filter((t) => t.count > 0)
+      .map((t) => $t('task_with_id', [t.id]));
+    return currency.concat(
+      makers,
+      colls,
+      ach,
+      steamerUpgrades,
+      factories,
+      tasks,
+      base,
+    );
+  },
+};

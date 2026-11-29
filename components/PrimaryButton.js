@@ -1,18 +1,18 @@
 export default {
-  name: "PrimaryButton",
+  name: 'PrimaryButton',
   props: {
     enabled: {
       type: Boolean,
       required: false,
-      default: true
-    }
+      default: true,
+    },
   },
   computed: {
     classObject() {
       return {
-        "o-primary-btn--disabled": !this.enabled,
+        'o-primary-btn--disabled': !this.enabled,
       };
-    }
+    },
   },
   template: `
     <button
@@ -22,5 +22,5 @@ export default {
     >
     <slot />
     </button>
-  `
-}
+  `,
+};

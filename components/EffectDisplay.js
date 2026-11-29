@@ -1,27 +1,27 @@
-import { isDecimal, isFunction, isNumber } from "../type-check.js";
+import { isDecimal, isFunction, isNumber } from '../type-check.js';
 
 /* eslint-disable no-empty-function */
 export default {
-  name: "EffectDisplay",
+  name: 'EffectDisplay',
   props: {
     config: {
       type: Object,
       required: false,
-      default: undefined
+      default: undefined,
     },
     br: {
       type: Boolean,
-      required: false
+      required: false,
     },
     label: {
       type: String,
-      default: "current",
-      required: false
+      default: 'current',
+      required: false,
     },
     ignoreCapped: {
       type: Boolean,
       required: false,
-      default: false
+      default: false,
     },
   },
   data() {
@@ -31,7 +31,7 @@ export default {
       // Number.MAX_VALUE doesn't really matter here, but we need it because
       // undefined values are not allowed for data properties
       cap: Number.MAX_VALUE,
-      hasCap: false
+      hasCap: false,
     };
   },
   computed: {
@@ -40,13 +40,13 @@ export default {
     },
     labelDisplay() {
       if (this.config.noLabel) {
-        return "";
+        return '';
       }
-      return `${this.reachedCap && !this.ignoreCapped ? $t("capped") : $t(this.label)}: `;
+      return `${this.reachedCap && !this.ignoreCapped ? $t('capped') : $t(this.label)}: `;
     },
     effectDisplay() {
       return this.formatEffect(this.reachedCap ? this.cap : this.effectValue);
-    }
+    },
   },
   watch: {
     config: {
@@ -71,21 +71,25 @@ export default {
         }
 
         if (!isFunction(effect)) {
-          throw new Error(`EffectDisplay config.effect has ` +
-            ` unsupported type "${typeof effect}"`);
+          throw new Error(
+            `EffectDisplay config.effect has ` +
+              ` unsupported type "${typeof effect}"`,
+          );
         }
 
         const value = effect();
 
         if (isNumber(value)) {
           this.effectValue = value;
-          this.updateEffect = () => this.effectValue = effect();
+          this.updateEffect = () => (this.effectValue = effect());
         } else if (isDecimal(value)) {
           this.effectValue = Decimal.fromDecimal(value);
           this.updateEffect = () => this.effectValue.copyFrom(effect());
         } else {
-          throw new Error(`EffectDisplay config.effect is a function which returns` +
-            ` unsupported type "${typeof effect}"`);
+          throw new Error(
+            `EffectDisplay config.effect is a function which returns` +
+              ` unsupported type "${typeof effect}"`,
+          );
         }
 
         let cap = config.cap;
@@ -98,9 +102,9 @@ export default {
 
         if (cap !== undefined) {
           if (config.reachedCap === undefined) {
-            this.reachedCapFunction = isNumber(value) ?
-              () => this.effectValue >= this.cap :
-              () => this.effectValue.gte(this.cap);
+            this.reachedCapFunction = isNumber(value)
+              ? () => this.effectValue >= this.cap
+              : () => this.effectValue.gte(this.cap);
           }
 
           if (isNumber(cap)) {
@@ -124,10 +128,12 @@ export default {
             return;
           }
 
-          throw new Error(`EffectDisplay config.cap is a function which returns` +
-            ` unsupported type "${typeof effect}"`);
+          throw new Error(
+            `EffectDisplay config.cap is a function which returns` +
+              ` unsupported type "${typeof effect}"`,
+          );
         }
-      }
+      },
     },
   },
   beforeCreate() {
@@ -138,10 +144,10 @@ export default {
     update() {
       this.updateEffect();
       this.updateCap();
-    }
+    },
   },
   template: `<span v-if="isVisible && effectDisplay !== undefined">
 <br v-if="br">
 {{ labelDisplay }}{{ effectDisplay }}
-</span>`
-}
+</span>`,
+};

@@ -6,10 +6,10 @@ class LanguageState {
     this.formattedName = config.formattedName;
     this._resources = config.resources;
     this._cache = new Map();
-    
+
     const resources = {};
     for (let key in this._resources) {
-      resources[key] = values => {
+      resources[key] = (values) => {
         if (!values || values.length === 0) {
           return this._resources[key];
         }
@@ -17,7 +17,7 @@ class LanguageState {
         if (this._cache.has(cacheKey)) {
           return this._cache.get(cacheKey);
         }
-        
+
         const result = this.format(key, values);
         this._cache.set(cacheKey, result);
         return result;
@@ -41,11 +41,14 @@ class LanguageState {
   }
 }
 
-export const Language = mapGameDataToObject(GameDatabase.languages, config => new LanguageState(config));
+export const Language = mapGameDataToObject(
+  GameDatabase.languages,
+  (config) => new LanguageState(config),
+);
 
 export const Languages = {
   all: Language.all,
-  base: navigator.language === "zh-CN" ? Language["zh-CN"] : Language["en"],
+  base: navigator.language === 'zh-CN' ? Language['zh-CN'] : Language['en'],
   _currentCache: null,
   _currentName: null,
 
@@ -53,28 +56,28 @@ export const Languages = {
     if (this._currentCache && this._currentName === name) {
       return this._currentCache;
     }
-    
-    const language = this.all.find(l => l.name === name);
+
+    const language = this.all.find((l) => l.name === name);
     const result = language === undefined ? this.base : language;
     this._currentCache = result;
     this._currentName = name;
-    
+
     return result;
   },
-  
+
   get current() {
     if (!GameUI.initialized) return this.base;
-    
+
     return ui.language;
   },
-  
+
   toggle() {
-    const index = this.all.findIndex(l => l === this.current);
+    const index = this.all.findIndex((l) => l === this.current);
     this.all[(index + 1) % this.all.length].setAsCurrent();
     this._currentCache = null;
     this._currentName = null;
     GameUI.update();
-    
+
     GameStorage.save();
-  }
+  },
 };

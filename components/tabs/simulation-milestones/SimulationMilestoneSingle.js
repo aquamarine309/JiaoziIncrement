@@ -1,39 +1,46 @@
-import DescriptionDisplay from "../../DescriptionDisplay.js";
-import EffectDisplay from "../../EffectDisplay.js";
+/**
+ * One simulation milestone card: requirement, progress bar and reward.
+ */
+import DescriptionDisplay from '../../DescriptionDisplay.js';
+import EffectDisplay from '../../EffectDisplay.js';
 
 export default {
-  name: "SimulationMilestoneSingle",
+  name: 'SimulationMilestoneSingle',
   components: {
     DescriptionDisplay,
-    EffectDisplay
+    EffectDisplay,
   },
   props: {
     milestone: {
       type: Object,
-      required: true
+      required: true,
     },
     index: {
       type: Number,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
       cores: new Decimal(0),
       isReached: false,
       percents: 0,
-      isUnlocked: false
-    }
+      isUnlocked: false,
+    };
   },
   methods: {
+    /** Refreshes core progress; locked milestones show only their requirement. */
     update() {
       const milestone = this.milestone;
       this.isUnlocked = milestone.isUnlocked;
       if (!this.isUnlocked) return;
       this.cores = Decimal.min(Currency.cores.value, this.requirement);
       this.isReached = milestone.isReached;
-      this.percents = Decimal.min(this.cores.div(this.requirement), 1).toNumber();
-    }
+      this.percents = Decimal.min(
+        this.cores.div(this.requirement),
+        1,
+      ).toNumber();
+    },
   },
   computed: {
     requirement() {
@@ -41,30 +48,30 @@ export default {
     },
     progressBarClass() {
       return {
-        "o-milestone-progress-bar": true,
-        "o-milestone-progress-bar--reached": this.isReached
-      }
+        'o-milestone-progress-bar': true,
+        'o-milestone-progress-bar--reached': this.isReached,
+      };
     },
     progressBarStyle() {
       return {
-        width: `${this.percents * 100}%`
-      }
+        width: `${this.percents * 100}%`,
+      };
     },
     config() {
       return this.milestone.config;
     },
     descriptionTitle() {
-      return $t("reward_");
+      return $t('rewardTitle');
     },
     info() {
       if (this.isReached) {
-        return $t("reached");
+        return $t('reached');
       }
       return formatPercents(this.percents, 3);
     },
     key() {
-      return this.milestone.config.key;
-    }
+      return $t(this.milestone.config.key);
+    },
   },
   template: `
     <div
@@ -87,5 +94,5 @@ export default {
       />
       <EffectDisplay :config="config" />
     </div>
-  `
-}
+  `,
+};

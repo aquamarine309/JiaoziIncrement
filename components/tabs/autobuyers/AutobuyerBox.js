@@ -1,31 +1,31 @@
-import AutobuyerIntervalLabel from "./AutobuyerIntervalLabel.js";
+import AutobuyerIntervalLabel from './AutobuyerIntervalLabel.js';
 
 // This component is used for autobuyer entries which take up an entire row and may (AD/tickspeed) or may not
 // (prestige) have an associated slow version unlockable pre-infinity
 export default {
-  name: "AutobuyerBox",
+  name: 'AutobuyerBox',
   components: {
-    AutobuyerIntervalLabel
+    AutobuyerIntervalLabel,
   },
   props: {
     autobuyer: {
       type: Object,
-      required: true
+      required: true,
     },
     name: {
       type: String,
-      required: true
+      required: true,
     },
     showInterval: {
       type: Boolean,
       required: false,
-      default: false
+      default: false,
     },
     isModal: {
       type: Boolean,
       required: false,
-      default: false
-    }
+      default: false,
+    },
   },
   data() {
     return {
@@ -45,46 +45,46 @@ export default {
   computed: {
     autobuyerBuyBoxClass() {
       return {
-        "c-autobuyer-buy-box": true,
-        "o-primary-btn": true,
-        "o-primary-btn--enabled": this.isUnlockable,
-        "o-primary-btn--disabled": !this.isUnlockable
+        'c-autobuyer-buy-box': true,
+        'o-primary-btn': true,
+        'o-primary-btn--enabled': this.isUnlockable,
+        'o-primary-btn--disabled': !this.isUnlockable,
       };
     },
     autobuyerBoxRowClass() {
       return {
-        "c-autobuyer-box-row": true,
-        "c-autobuyer-box-row__modal": this.isModal
+        'c-autobuyer-box-row': true,
+        'c-autobuyer-box-row__modal': this.isModal,
       };
     },
     autobuyerToggleClass() {
       if (!this.globalToggle) {
-        return this.isActive ? "fas fa-pause" : "fas fa-times";
+        return this.isActive ? 'fas fa-pause' : 'fas fa-times';
       }
-      return this.isActive ? "fas fa-check" : "fas fa-times";
+      return this.isActive ? 'fas fa-check' : 'fas fa-times';
     },
     autobuyerStateClass() {
       if (!this.globalToggle) {
         return {
-          "o-autobuyer-toggle-checkbox__label": true,
-          "o-autobuyer-toggle-checkbox__label-modal": this.isModal,
-          "o-autobuyer-toggle-checkbox__label--active-paused": this.isActive,
-          "o-autobuyer-toggle-checkbox__label--deactive-paused": !this.isActive,
-          "o-autobuyer-toggle-checkbox__label--disabled": !this.globalToggle
+          'o-autobuyer-toggle-checkbox__label': true,
+          'o-autobuyer-toggle-checkbox__label-modal': this.isModal,
+          'o-autobuyer-toggle-checkbox__label--active-paused': this.isActive,
+          'o-autobuyer-toggle-checkbox__label--deactive-paused': !this.isActive,
+          'o-autobuyer-toggle-checkbox__label--disabled': !this.globalToggle,
         };
       }
       return {
-        "o-autobuyer-toggle-checkbox__label": true,
-        "o-autobuyer-toggle-checkbox__label-modal": this.isModal,
-        "o-autobuyer-toggle-checkbox__label--active": this.isActive,
-        "o-autobuyer-toggle-checkbox__label--disabled": !this.globalToggle
+        'o-autobuyer-toggle-checkbox__label': true,
+        'o-autobuyer-toggle-checkbox__label-modal': this.isModal,
+        'o-autobuyer-toggle-checkbox__label--active': this.isActive,
+        'o-autobuyer-toggle-checkbox__label--disabled': !this.globalToggle,
       };
-    }
+    },
   },
   watch: {
     isActive(newValue) {
       this.autobuyer.isActive = newValue;
-    }
+    },
   },
   methods: {
     update() {
@@ -96,11 +96,13 @@ export default {
       this.isUnlockable = autobuyer.canUnlockSlowVersion;
       this.moneyCost = autobuyer.moneyCost;
       this.isBought = autobuyer.isBought;
-      this.money = player.records.thisBigReset.maxMoney
+      this.money = player.records.thisBigReset.maxMoney;
 
       this.currMode = autobuyer.mode;
       if (this.isShowingStateInfo) {
-        this.nextValue = new Decimal(autobuyer.highestPrevPrestige).times(autobuyer.xHighest);
+        this.nextValue = new Decimal(autobuyer.highestPrevPrestige).times(
+          autobuyer.xHighest,
+        );
         this.nextTime = autobuyer.timeToNextTick;
       }
     },
@@ -111,7 +113,7 @@ export default {
       this.autobuyer.purchase();
       //TabNotification.newAutobuyer.clearTrigger();
       GameCache.cheapestMakerAutobuyer.invalidate();
-    }
+    },
   },
   template: `
   <div
@@ -161,5 +163,5 @@ export default {
     <br>
     {{ $t("unlockAutobuyer", [format(moneyCost)]) }}
   </div>
-  `
-}
+  `,
+};

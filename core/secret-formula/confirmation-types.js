@@ -1,7 +1,7 @@
 export const confirmationTypes = [
   {
-    name: "蒸笼",
-    option: "steamer",
+    name: 'confirmation_steamer',
+    option: 'steamer',
     isUnlocked: () => PlayerProgress.steamerUnlocked(),
-  }
+  },
 ];

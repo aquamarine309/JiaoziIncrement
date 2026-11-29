@@ -1,4 +1,4 @@
-import { AutobuyerState } from "./autobuyer.js";
+import { AutobuyerState } from './autobuyer.js';
 
 export class SimulationAutobuyerState extends AutobuyerState {
   get data() {
@@ -6,7 +6,7 @@ export class SimulationAutobuyerState extends AutobuyerState {
   }
 
   get name() {
-    return $t("simulation");
+    return $t('simulation');
   }
 
   maxIntervalForFree() {}
@@ -87,7 +87,10 @@ export class SimulationAutobuyerState extends AutobuyerState {
   }
 
   get timeToNextTick() {
-    return Math.clampMin(this.time - Time.thisSimulationRealTime.totalSeconds, 0);
+    return Math.clampMin(
+      this.time - Time.thisSimulationRealTime.totalSeconds,
+      0,
+    );
   }
 
   get willReset() {
@@ -98,7 +101,9 @@ export class SimulationAutobuyerState extends AutobuyerState {
         return Time.thisSimulationRealTime.totalSeconds > this.time;
       case AUTO_SIMULATION_MODE.X_HIGHEST:
       default:
-        return gainedSteamerCoins().gte(this.highestPrevPrestige.times(this.xHighest));
+        return gainedSteamerCoins().gte(
+          this.highestPrevPrestige.times(this.xHighest),
+        );
     }
   }
 

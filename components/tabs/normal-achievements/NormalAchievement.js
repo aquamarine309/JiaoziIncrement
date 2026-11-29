@@ -1,16 +1,16 @@
-import wordShift from "../../../core/word-shift.js";
+import wordShift from '../../../core/word-shift.js';
 
-import EffectDisplay from "../../EffectDisplay.js";
+import EffectDisplay from '../../EffectDisplay.js';
 
 export default {
-  name: "NormalAchievement",
+  name: 'NormalAchievement',
   components: {
-    EffectDisplay
+    EffectDisplay,
   },
   props: {
     achievement: {
       type: Object,
-      required: true
+      required: true,
     },
   },
   data() {
@@ -40,44 +40,45 @@ export default {
     },
     classObject() {
       return {
-        "o-achievement": true,
-        "o-achievement--disabled": this.isDisabled,
-        "o-achievement--locked": !this.isUnlocked && !this.isDisabled,
-        "o-achievement--unlocked": this.isUnlocked,
-        "o-achievement--waiting": !this.isUnlocked && !this.isDisabled && false,
-        "o-achievement--normal": !this.isCancer,
-        "o-achievement--cancer": this.isCancer
+        'o-achievement': true,
+        'o-achievement--disabled': this.isDisabled,
+        'o-achievement--locked': !this.isUnlocked && !this.isDisabled,
+        'o-achievement--unlocked': this.isUnlocked,
+        'o-achievement--waiting': !this.isUnlocked && !this.isDisabled && false,
+        'o-achievement--normal': !this.isCancer,
+        'o-achievement--cancer': this.isCancer,
       };
     },
     indicatorIconClass() {
-      if (this.isUnlocked) return "fas fa-check";
-      if (!this.isDisabled) return "far fa-clock";
-      return "fas fa-times";
+      if (this.isUnlocked) return 'fas fa-check';
+      if (!this.isDisabled) return 'far fa-clock';
+      return 'fas fa-times';
     },
     indicatorClassObject() {
       return {
-        "o-achievement__indicator": true,
-        "o-achievement__indicator--disabled": this.isDisabled,
-        "o-achievement__indicator--locked": !this.isUnlocked && !this.isDisabled
+        'o-achievement__indicator': true,
+        'o-achievement__indicator--disabled': this.isDisabled,
+        'o-achievement__indicator--locked':
+          !this.isUnlocked && !this.isDisabled,
       };
     },
     rewardClassObject() {
       return {
-        "o-achievement__reward": true,
-        "o-achievement__reward--disabled": this.isDisabled,
-        "o-achievement__reward--locked": !this.isUnlocked && !this.isDisabled
+        'o-achievement__reward': true,
+        'o-achievement__reward--disabled': this.isDisabled,
+        'o-achievement__reward--locked': !this.isUnlocked && !this.isDisabled,
       };
     },
     hasReward() {
       return this.config.reward !== undefined;
     },
     achievedTime() {
-      return null
-      if (this.achievementTime === undefined) return "Not Achieved yet";
-      return this.achievementTime === 0 ?
-        "Given at Speedrun start" :
-        `Achieved after ${TimeSpan.fromMilliseconds(this.achievementTime).toStringShort()}`;
-    }
+      return null;
+      if (this.achievementTime === undefined) return 'Not Achieved yet';
+      return this.achievementTime === 0
+        ? 'Given at Speedrun start'
+        : `Achieved after ${TimeSpan.fromMilliseconds(this.achievementTime).toStringShort()}`;
+    },
   },
   beforeDestroy() {
     clearTimeout(this.mouseOverInterval);
@@ -91,8 +92,11 @@ export default {
       this.isMouseOver = true;
     },
     onMouseLeave() {
-      this.mouseOverInterval = setTimeout(() => this.isMouseOver = false, 300);
-    }
+      this.mouseOverInterval = setTimeout(
+        () => (this.isMouseOver = false),
+        300,
+      );
+    },
   },
   template: `
   <div
@@ -143,5 +147,5 @@ export default {
     </div>
     </div>
   </div>
-  `
-}
+  `,
+};

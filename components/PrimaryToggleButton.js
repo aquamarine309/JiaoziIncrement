@@ -1,40 +1,40 @@
-import PrimaryButton from "./PrimaryButton.js";
+import PrimaryButton from './PrimaryButton.js';
 
 export default {
-  name: "PrimaryToggleButton",
+  name: 'PrimaryToggleButton',
   components: {
-    PrimaryButton
+    PrimaryButton,
   },
   props: {
     label: {
       type: String,
       required: false,
-      default: ""
+      default: '',
     },
     on: {
       type: String,
       required: false,
-      default: "on"
+      default: 'on',
     },
     off: {
       type: String,
       required: false,
-      default: "off"
+      default: 'off',
     },
     value: {
       type: Boolean,
-      required: true
+      required: true,
     },
   },
   computed: {
     displayText() {
       return `${this.label} ${this.value ? $t(this.on) : $t(this.off)}`.trim();
-    }
+    },
   },
   template: `<PrimaryButton
 v-bind="$attrs"
 @click="emitInput(!value)"
 >
 {{ displayText }}
-</PrimaryButton>`
-}
+</PrimaryButton>`,
+};

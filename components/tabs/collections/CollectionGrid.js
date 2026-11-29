@@ -1,13 +1,13 @@
-import DescriptionDisplay from "../../DescriptionDisplay.js";
-import EffectDisplay from "../../EffectDisplay.js";
+import DescriptionDisplay from '../../DescriptionDisplay.js';
+import EffectDisplay from '../../EffectDisplay.js';
 
 export default {
   name: 'CollectionGrid',
   props: {
     collection: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -19,12 +19,12 @@ export default {
       amplificationUnlocked: false,
       isAmplified: false,
       amplificationPoints: 0,
-      canAmplify: false
-    }
+      canAmplify: false,
+    };
   },
   components: {
     DescriptionDisplay,
-    EffectDisplay
+    EffectDisplay,
   },
   methods: {
     update() {
@@ -44,28 +44,31 @@ export default {
     },
     amplify() {
       this.collection.amplify();
-    }
+    },
   },
   computed: {
     gridClass() {
       return {
         'o-collection-grid': true,
         'o-collection-grid--inactive': !this.isActive,
-        'o-collection-grid--locked': !this.isUnlocked
-      }
+        'o-collection-grid--locked': !this.isUnlocked,
+      };
     },
     gridStyle() {
       const unknownUrl = './images/collections/unknown.png';
       return {
-        backgroundImage: `url(${this.isUnlocked ? (this.collection.url || unknownUrl) : unknownUrl})`
-      }
+        backgroundImage: `url(${this.isUnlocked ? this.collection.url || unknownUrl : unknownUrl})`,
+      };
     },
     textStyle() {
       return {
-        color: this.collection.rarity === "common" ? "var(--color-text)" : `var(--color-rarity-${this.collection.rarity})`
-      }
+        color:
+          this.collection.rarity === 'common'
+            ? 'var(--color-text)'
+            : `var(--color-rarity-${this.collection.rarity})`,
+      };
     },
-    config() {  
+    config() {
       return this.collection.config;
     },
     isUnlocked() {
@@ -75,14 +78,14 @@ export default {
       return {
         'o-activate-btn': true,
         'o-activate-btn--disabled': !this.canActivate,
-        "tutorial--glow": this.canActivate && this.hasTutorial,
-      }
+        'tutorial--glow': this.canActivate && this.hasTutorial,
+      };
     },
     amplifyBtn() {
       return {
-        "o-amplify-btn": true,
-        "o-amplify-btn--disabled": !this.canAmplify
-      }
+        'o-amplify-btn': true,
+        'o-amplify-btn--disabled': !this.canAmplify,
+      };
     },
     amountText() {
       const under1000 = player.break ? 2 : 0;
@@ -90,11 +93,13 @@ export default {
       if (Number.isFinite(this.cap)) {
         return `${base}/${format(this.cap, 2, under1000)}`;
       }
-      return `${base}/${$t("infinity")}`;
+      return `${base}/${$t('infinity')}`;
     },
     label() {
-      return this.config.softcap && this.amount >= this.config.softcap ? "softCapped" : "current" ;
-    }
+      return this.config.softcap && this.amount >= this.config.softcap
+        ? 'softCapped'
+        : 'current';
+    },
   },
   template: `
     <div
@@ -141,7 +146,7 @@ export default {
           >
             {{ $t("amplify") }}
             <br>
-            {{ formatInt(amplificationPoints)}} 增幅点数
+            {{ formatInt(amplificationPoints) }} {{ $t('ui_tab_amplification_points_label') }}
           </div>
         </div>
       </div>
@@ -152,5 +157,5 @@ export default {
         {{ $t("questions") }}
       </div>
     </div>
-  `
-}
+  `,
+};

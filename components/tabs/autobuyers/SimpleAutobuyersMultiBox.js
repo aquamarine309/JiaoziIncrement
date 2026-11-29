@@ -1,12 +1,12 @@
-import MultipleAutobuyersBox from "./MultipleAutobuyersBox.js";
-import MultipleSingleAutobuyersGroup from "./MultipleSingleAutobuyersGroup.js";
+import MultipleAutobuyersBox from './MultipleAutobuyersBox.js';
+import MultipleSingleAutobuyersGroup from './MultipleSingleAutobuyersGroup.js';
 
 // This component, for some reason, contains every single autobuyer except for tickspeed and prestiges
 export default {
-  name: "SimpleAutobuyersMultiBox",
+  name: 'SimpleAutobuyersMultiBox',
   components: {
     MultipleAutobuyersBox,
-    MultipleSingleAutobuyersGroup
+    MultipleSingleAutobuyersGroup,
   },
   computed: {
     multiple() {
@@ -22,5 +22,5 @@ export default {
     />
     <MultipleSingleAutobuyersGroup />
   </span>
-  `
-}
+  `,
+};

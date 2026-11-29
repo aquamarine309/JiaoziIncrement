@@ -1,35 +1,36 @@
-import NormalAchievement from "./NormalAchievement.js";
+import NormalAchievement from './NormalAchievement.js';
 
 export default {
-  name: "NormalAchievementRow",
+  name: 'NormalAchievementRow',
   components: {
-    NormalAchievement
+    NormalAchievement,
   },
   props: {
     row: {
       type: Array,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
       isCompleted: false,
-      isHidden: false
+      isHidden: false,
     };
   },
   computed: {
     classObject() {
       return {
-        "l-achievement-grid__row": true,
-        "c-achievement-grid__row--completed": this.isCompleted
+        'l-achievement-grid__row': true,
+        'c-achievement-grid__row--completed': this.isCompleted,
       };
-    }
+    },
   },
   methods: {
     update() {
-      this.isCompleted = this.row.every(a => a.isUnlocked);
-      this.isHidden = this.isCompleted && player.options.hideCompletedAchievementRows;
-    }
+      this.isCompleted = this.row.every((a) => a.isUnlocked);
+      this.isHidden =
+        this.isCompleted && player.options.hideCompletedAchievementRows;
+    },
   },
   template: `<div
 v-if="!isHidden"
@@ -41,5 +42,5 @@ v-for="(achievement, i) in row"
 :achievement="achievement"
 class="l-achievement-grid__cell"
 />
-</div>`
-}
+</div>`,
+};

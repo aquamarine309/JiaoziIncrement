@@ -1,17 +1,17 @@
-import PrimaryButton from '../../PrimaryButton.js'
-import PrimaryToggleButton from '../../PrimaryToggleButton.js'
+import PrimaryButton from '../../PrimaryButton.js';
+import PrimaryToggleButton from '../../PrimaryToggleButton.js';
 
 export default {
   name: 'FactoryRow',
   components: {
     PrimaryButton,
-    PrimaryToggleButton
+    PrimaryToggleButton,
   },
   props: {
     tier: {
       type: Number,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -23,8 +23,8 @@ export default {
       name: '',
       isUnlocked: false,
       isAutobuyerUnlocked: false,
-      isAutobuyerOn: false
-    }
+      isAutobuyerOn: false,
+    };
   },
   methods: {
     update() {
@@ -33,7 +33,9 @@ export default {
       this.multiplier = factory.multiplier;
       this.isUnlocked = factory.isUnlocked;
       this.cost = this.isUnlocked ? factory.cost : factory.moneyRequirement;
-      this.isAvailableForPurchase = this.isUnlocked ? factory.isAvailableForPurchase : factory.canUnlock;
+      this.isAvailableForPurchase = this.isUnlocked
+        ? factory.isAvailableForPurchase
+        : factory.canUnlock;
       this.rate = factory.rate;
       this.name = factory.name;
       this.isAutobuyerUnlocked = SimulationMilestone.autoFactory.isReached;
@@ -44,29 +46,29 @@ export default {
     },
     buyMaxFactory() {
       Factory(this.tier).buyMax();
-    }
+    },
   },
   computed: {
     rowClass() {
       return {
         'o-factory-row': true,
-        "o-factory-row--locked": !this.isUnlocked
-      }
+        'o-factory-row--locked': !this.isUnlocked,
+      };
     },
     btnClass() {
       return {
         'o-btn-buy-factory': true,
-        'o-btn-buy-factory--affordable': this.isAvailableForPurchase
-      }
+        'o-btn-buy-factory--affordable': this.isAvailableForPurchase,
+      };
     },
     showRate() {
-      return this.rate.neq(0)
-    }
+      return this.rate.neq(0);
+    },
   },
   watch: {
     isAutobuyerOn(newValue) {
       Autobuyer.factory(this.tier).isActive = newValue;
-    }
+    },
   },
   template: `
   <div :class='rowClass'>
@@ -94,7 +96,7 @@ export default {
       >
         {{ format(cost, 2, 2) }}
         <span v-if="isUnlocked">
-          {{ pluralize($t("sc"), cost) }}
+          {{ pluralize($t("steamerCoin"), cost) }}
         </span>
         <span v-else>
           {{ pluralize($t("money"), cost) }}
@@ -105,7 +107,7 @@ export default {
         v-if="isAutobuyerUnlocked"
         v-model="isAutobuyerOn"
         class="o-primary-btn--factory-auto"
-        :label="$t('auto_')"
+        :label="$t('autoLabel')"
       />
       <PrimaryButton
         v-else
@@ -117,5 +119,5 @@ export default {
       </PrimaryButton>
     </div>
   </div>
-  `
-}
+  `,
+};

@@ -1,27 +1,27 @@
-import CollectionSetPreview from "../../CollectionSetPreview.js";
-import PrimaryButton from "../../PrimaryButton.js";
+import CollectionSetPreview from '../../CollectionSetPreview.js';
+import PrimaryButton from '../../PrimaryButton.js';
 
 export default {
-  name: "CollectionPresetSingle",
+  name: 'CollectionPresetSingle',
   components: {
     CollectionSetPreview,
-    PrimaryButton
+    PrimaryButton,
   },
   props: {
     preset: {
       type: Object,
-      required: false
-    }
+      required: false,
+    },
   },
   data() {
     return {
-      displayName: "",
-      actualName: "",
+      displayName: '',
+      actualName: '',
       isSet: false,
       activeBits: 0,
       isFocused: false,
-      isValid: false
-    }
+      isValid: false,
+    };
   },
   methods: {
     update() {
@@ -48,13 +48,13 @@ export default {
       this.actualName = input;
     },
     handleFocus() {
-      this.isFocused = true
+      this.isFocused = true;
     },
     handleChange(event) {
       if (this.isValid) {
         this.preset.rename(this.actualName);
       } else {
-        this.updateActualValue()
+        this.updateActualValue();
       }
       this.displayName = this.actualName;
       this.isValid = true;
@@ -78,15 +78,15 @@ export default {
     },
     updatePresets() {
       this.isSet = this.preset !== undefined;
-    }
+    },
   },
   computed: {
     classObject() {
       return {
-        "c-collection-preset-container": true,
-        "c-collection-preset-container--add": !this.isSet
-      }
-    }
+        'c-collection-preset-container': true,
+        'c-collection-preset-container--add': !this.isSet,
+      };
+    },
   },
   template: `
     <div
@@ -132,5 +132,5 @@ export default {
         <i class="fas fa-square-plus" />
       </template>
     </div>
-  `
-}
+  `,
+};

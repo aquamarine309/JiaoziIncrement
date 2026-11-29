@@ -1,61 +1,65 @@
-import TWEEN from './modules/Tween.js'
-import { DC } from "./core/constants.js";
-import { deepmergeAll } from "./deepmerge.js";
-import { supportedBrowsers } from "./supported-browsers.js";
+import TWEEN from './modules/Tween.js';
+import { DC } from './core/constants.js';
+import { deepmergeAll } from './deepmerge.js';
+import { supportedBrowsers } from './supported-browsers.js';
 
 if (GlobalErrorHandler.handled) {
-  throw new Error("Initialization failed");
+  throw new Error('Initialization failed');
 }
 GlobalErrorHandler.cleanStart = true;
 
-let times = 0
+let times = 0;
 
 export function checkUpdate() {
-  fetch("./version.txt")
-  .then(response => response.text())
-  .then(text => {
-    if (text === `${Player.defaultStart.version}`) {
-      Modal.message.show("当前版本为最新版本！")
-    } else {
-      Modal.message.show(`发现新版本: r${text}，请刷新网页哦！`)
-    }
-  })
+  fetch('./version.txt')
+    .then((response) => response.text())
+    .then((text) => {
+      if (text === `${Player.defaultStart.version}`) {
+        Modal.message.show('当前版本为最新版本！');
+      } else {
+        Modal.message.show(`发现新版本: r${text}，请刷新网页哦！`);
+      }
+    });
 }
 
 export function gameLoop(passDiff, options = {}) {
-  PerformanceStats.start("Frame Time");
-  PerformanceStats.start("Game Update");
-  
+  PerformanceStats.start('Frame Time');
+  PerformanceStats.start('Game Update');
+
   EventHub.dispatch(GAME_EVENT.GAME_TICK_BEFORE);
-  
-  let diff = passDiff
-  const thisUpdate = Date.now()
-  
-  const realDiff = diff === undefined
-    ? Math.clamp(thisUpdate - player.lastUpdate, 1, 8.64e7)
-    : diff;
-    
-  diff = realDiff
+
+  let diff = passDiff;
+  const thisUpdate = Date.now();
+
+  const realDiff =
+    diff === undefined
+      ? Math.clamp(thisUpdate - player.lastUpdate, 1, 8.64e7)
+      : diff;
+
+  diff = realDiff;
   // For single ticks longer than a minute from the GameInterval loop, we assume that the device has gone to sleep or
   // hibernation - in those cases we stop the interval and simulate time instead. The gameLoop interval automatically
   // restarts itself at the end of the simulateTime call. This will not trigger for an unfocused game, as this seems to
   // result in a ~1 second tick rate for browsers.
   // Note that we have to explicitly call all the real-time mechanics with the existing value of realDiff, because
   // simply letting it run through simulateTime seems to result in it using zero
-  if (player.options.hibernationCatchup && passDiff === undefined && realDiff > 6e4) {
+  if (
+    player.options.hibernationCatchup &&
+    passDiff === undefined &&
+    realDiff > 6e4
+  ) {
     GameIntervals.gameLoop.stop();
     simulateTime(realDiff / 1000, true);
     return;
   }
-  
-    
+
   GameCache.makerCommonMultiplier.invalidate();
   GameCache.makerFinalMultipliers.invalidate();
   GameCache.factoryCommonMultiplier.invalidate();
   GameCache.totalSCMult.invalidate();
   GameCache.totalCoresMult.invalidate();
   GameCache.totalEnergyMult.invalidate();
-  
+
   player.records.realTimePlayed += realDiff;
   player.records.totalTimePlayed += diff;
   player.records.thisSale.realTime += realDiff;
@@ -66,43 +70,43 @@ export function gameLoop(passDiff, options = {}) {
   player.records.thisSteamer.time += diff;
   player.records.thisSimulation.realTime += realDiff;
   player.records.thisSimulation.time += diff;
-   
+
   DeltaTimeState.update(realDiff, diff);
-  
+
   preProductionGenerateSC(diff);
   Autobuyers.tick();
   Tutorial.tutorialLoop();
-  
+
   SimulationAnimation.tick(realDiff);
   Factories.tick(diff);
   Makers.tick(diff);
-  
+
   if (SimulationMilestone.upgrades.isReached) {
     Currency.energy.add(energyPerSecond().times(diff / 1000));
   }
-  
+
   Factories.tryAutoUnlock();
-  
+
   updatePrestigeRates();
   applyAutoprestige(diff);
-  
+
   EventHub.dispatch(GAME_EVENT.GAME_TICK_AFTER);
   GameUI.update();
   player.lastUpdate = thisUpdate;
-  PerformanceStats.end("Game Update");
+  PerformanceStats.end('Game Update');
 }
 
-window.onload = function() {
+window.onload = function () {
   const supportedBrowser = browserCheck();
   GameUI.initialized = supportedBrowser;
   ui.view.initialized = supportedBrowser;
   setTimeout(() => {
-    document.getElementById("loading").style.display = "none";
+    document.getElementById('loading').style.display = 'none';
   }, 500);
   if (!supportedBrowser) {
     GameIntervals.stop();
-    document.getElementById("loading").style.display = "none";
-    document.getElementById("browser-warning").style.display = "flex";
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('browser-warning').style.display = 'flex';
   }
 };
 
@@ -111,8 +115,8 @@ export function browserCheck() {
 }
 
 export function init() {
-  GameStorage.load()
-  Tabs.all.find(t => t.config.id === player.options.lastOpenTab).show(true);
+  GameStorage.load();
+  Tabs.all.find((t) => t.config.id === player.options.lastOpenTab).show(true);
   console.log('游戏加载成功（⌒▽⌒）');
 }
 
@@ -132,7 +136,6 @@ function animateTweens(time) {
 
 animateTweens();
 
-
 export function simulateTime(seconds, real, fast) {
   // The game is simulated at a base 50ms update rate, with a maximum tick count based on the values of real and fast
   // - Calling with real === true will always simulate at full accuracy with no tick count reduction unless it would
@@ -144,7 +147,10 @@ export function simulateTime(seconds, real, fast) {
   let ticks = Math.floor(seconds * 20);
 
   // Limit the tick count (this also applies if the black hole is unlocked)
-  const maxTicks = GameStorage.maxOfflineTicks(1000 * seconds, GameStorage.offlineTicks ?? player.options.offlineTicks);
+  const maxTicks = GameStorage.maxOfflineTicks(
+    1000 * seconds,
+    GameStorage.offlineTicks ?? player.options.offlineTicks,
+  );
   if (ticks > maxTicks && !fast) {
     ticks = maxTicks;
   } else if (ticks > 50 && !real && fast) {
@@ -166,7 +172,7 @@ export function simulateTime(seconds, real, fast) {
   // (1000 of 2000 ticks). Short of some sort of magic user prediction to figure out
   // whether the user *will* press "Speed up" at some point, dividing remaining time
   // by remaining ticks seems like the best thing to do.
-  let loopFn = i => {
+  let loopFn = (i) => {
     const diff = remainingRealSeconds / i;
     gameLoop(1000 * diff);
     remainingRealSeconds -= diff;
@@ -189,26 +195,29 @@ export function simulateTime(seconds, real, fast) {
   } else {
     const progress = {};
     ui.view.modal.progressBar = {};
-    Async.run(loopFn,
-      ticks,
-      {
-        batchSize: 1,
-        maxTime: 60,
-        sleepTime: 1,
-        asyncEntry: doneSoFar => {
-          GameIntervals.stop();
-          ui.$viewModel.modal.progressBar = {
-            label: "offlineSimulation",
-            info: () => $t("offlineProgressInfo", [formatInt(500), formatInt(10)]),
-            progressName: "tick",
-            current: doneSoFar,
-            max: ticks,
-            startTime: Date.now(),
-            buttons: [{
-              text: "speedUp",
+    Async.run(loopFn, ticks, {
+      batchSize: 1,
+      maxTime: 60,
+      sleepTime: 1,
+      asyncEntry: (doneSoFar) => {
+        GameIntervals.stop();
+        ui.$viewModel.modal.progressBar = {
+          label: 'offlineSimulation',
+          info: () =>
+            $t('offlineProgressInfo', [formatInt(500), formatInt(10)]),
+          progressName: 'tick',
+          current: doneSoFar,
+          max: ticks,
+          startTime: Date.now(),
+          buttons: [
+            {
+              text: 'speedUp',
               condition: (current, max) => max - current > 500,
               click: () => {
-                const newRemaining = Math.clampMin(Math.floor(progress.remaining / 2), 500);
+                const newRemaining = Math.clampMin(
+                  Math.floor(progress.remaining / 2),
+                  500,
+                );
                 // We subtract the number of ticks we skipped, which is progress.remaining - newRemaining.
                 // This, and the below similar code in "SKIP", are needed or the progress bar to be accurate
                 // (both with respect to the number of ticks it shows and with respect to how full it is).
@@ -216,33 +225,34 @@ export function simulateTime(seconds, real, fast) {
                 progress.remaining = newRemaining;
                 // We update the progress bar max data (remaining will update automatically).
                 ui.$viewModel.modal.progressBar.max = progress.maxIter;
-              }
+              },
             },
             {
-              text: "skip",
+              text: 'skip',
               condition: (current, max) => max - current > 10,
               click: () => {
                 // We jump to 10 from the end (condition guarantees there are at least 10 left).
                 // We subtract the number of ticks we skipped, which is progress.remaining - 10.
                 progress.maxIter -= progress.remaining - 10;
                 progress.remaining = 10;
-              }
-            }]
-          };
-        },
-        asyncProgress: doneSoFar => {
-          ui.$viewModel.modal.progressBar.current = doneSoFar;
-        },
-        asyncExit: () => {
-          ui.$viewModel.modal.progressBar = undefined;
-          // .postLoadStuff will restart GameIntervals
-          GameStorage.postLoadStuff();
-        },
-        then: () => {
-          afterSimulation(seconds, playerStart);
-        },
-        progress
-      });
+              },
+            },
+          ],
+        };
+      },
+      asyncProgress: (doneSoFar) => {
+        ui.$viewModel.modal.progressBar.current = doneSoFar;
+      },
+      asyncExit: () => {
+        ui.$viewModel.modal.progressBar = undefined;
+        // .postLoadStuff will restart GameIntervals
+        GameStorage.postLoadStuff();
+      },
+      then: () => {
+        afterSimulation(seconds, playerStart);
+      },
+      progress,
+    });
   }
 }
 
@@ -263,20 +273,28 @@ export function breakInfinity() {
     if (autobuyer.data.interval !== undefined) autobuyer.maxIntervalForFree();
   }
   player.break = !player.break;
-  EventHub.dispatch(player.break ? GAME_EVENT.BREAK_INFINITY : GAME_EVENT.FIX_INFINITY);
+  EventHub.dispatch(
+    player.break ? GAME_EVENT.BREAK_INFINITY : GAME_EVENT.FIX_INFINITY,
+  );
   GameUI.update();
 }
 
 function updatePrestigeRates() {
-  const colMin = gainedCols() / Math.clampMin(0.005, Time.thisBigResetRealTime.totalMinutes)
-  if (colMin > player.records.thisBigReset.bestColMin && Stuffing.bigResetCheck) {
-    player.records.thisBigReset.bestColMin = colMin
-    player.records.thisBigReset.bestColMinValue = gainedCols()
+  const colMin =
+    gainedCols() / Math.clampMin(0.005, Time.thisBigResetRealTime.totalMinutes);
+  if (
+    colMin > player.records.thisBigReset.bestColMin &&
+    Stuffing.bigResetCheck
+  ) {
+    player.records.thisBigReset.bestColMin = colMin;
+    player.records.thisBigReset.bestColMinValue = gainedCols();
   }
-  const scMin = gainedSteamerCoins().div(Math.clampMin(0.005, Time.thisSteamerRealTime.totalMinutes))
+  const scMin = gainedSteamerCoins().div(
+    Math.clampMin(0.005, Time.thisSteamerRealTime.totalMinutes),
+  );
   if (scMin.gt(player.records.thisSteamer.bestSCmin) && Player.canFixSteamer) {
-    player.records.thisSteamer.bestSCmin = scMin
-    player.records.thisSteamer.bestSCminValue = gainedSteamerCoins()
+    player.records.thisSteamer.bestSCmin = scMin;
+    player.records.thisSteamer.bestSCminValue = gainedSteamerCoins();
   }
 }
 
@@ -288,7 +306,7 @@ export function resetChallengeStuff() {
   player.postC7Tier = 1;
 }
 
-window.onblur = function() {
+window.onblur = function () {
   GameKeyboard.stopSpins();
 };
 
@@ -298,18 +316,15 @@ export function addSimulationTime(time, realTime, currency, count) {
     time,
     realTime,
     currency,
-    count
+    count,
   });
 }
 
 export function resetSimulationRuns() {
-  player.records.recentSimulation = Array.from(
-    { length: 10 },
-    () => ({
-      time: Number.MAX_VALUE,
-      realTime: Number.MAX_VALUE,
-      currency: name === PRESTIGE_NAME.BIG_RESET ? 0 : DC.D0,
-      count: DC.D0
-    })
-  );
+  player.records.recentSimulation = Array.from({ length: 10 }, () => ({
+    time: Number.MAX_VALUE,
+    realTime: Number.MAX_VALUE,
+    currency: name === PRESTIGE_NAME.BIG_RESET ? 0 : DC.D0,
+    count: DC.D0,
+  }));
 }

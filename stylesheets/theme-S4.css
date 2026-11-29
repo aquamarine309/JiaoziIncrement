@@ -1,13 +1,7 @@
 * {
   font-family:
-    "Comic Sans MS",
-    cursive,
-    sans-serif,
-    Typewriter,
-    fas,
-    fab,
-    "Font Awesome 6 Brands",
-    "Font Awesome 6 Free" !important;
+    'Comic Sans MS', cursive, sans-serif, Typewriter, fas, fab,
+    'Font Awesome 6 Brands', 'Font Awesome 6 Free' !important;
   border-radius: 40% !important;
   box-shadow: 1px 1px 1px 0 #9e9e9e;
 }
@@ -21,7 +15,7 @@ html {
 }
 
 #container {
-  cursor: url("cursor.cur"), auto !important;
+  cursor: url('cursor.cur'), auto !important;
 }
 
 body {

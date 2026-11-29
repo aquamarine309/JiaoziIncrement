@@ -1,31 +1,33 @@
-import NormalChallengeBox from "./NormalChallengeBox.js"
-import ChallengeGrid from "../../ChallengeGrid.js";
-import ChallengeTabHeader from "../../ChallengeTabHeader.js";
+import NormalChallengeBox from './NormalChallengeBox.js';
+import ChallengeGrid from '../../ChallengeGrid.js';
+import ChallengeTabHeader from '../../ChallengeTabHeader.js';
 
 export default {
-  name: "NormalChallengesTab",
+  name: 'NormalChallengesTab',
   components: {
     NormalChallengeBox,
     ChallengeGrid,
-    ChallengeTabHeader
+    ChallengeTabHeader,
   },
   data() {
     return {
-      isUnlocked: false
-    }
+      isUnlocked: false,
+    };
   },
   methods: {
     update() {
-      this.isUnlocked = player.records.thisSimulation.maxJiaozi.gte(this.unlockRequirement) || SimulationMilestone.qols.isReached;
-    }
+      this.isUnlocked =
+        player.records.thisSimulation.maxJiaozi.gte(this.unlockRequirement) ||
+        SimulationMilestone.qols.isReached;
+    },
   },
   computed: {
     challenges() {
-      return NormalChallenges.all
+      return NormalChallenges.all;
     },
     unlockRequirement() {
       return NormalChallenges.requirement;
-    }
+    },
   },
   template: `
   <div class="l-challenges-tab">
@@ -46,5 +48,5 @@ export default {
       </ChallengeGrid>
     </div>
   </div>
-  `
-}
+  `,
+};

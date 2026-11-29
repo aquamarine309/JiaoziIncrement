@@ -1,10 +1,10 @@
-import Sidebar from './ui/Sidebar.js'
-import PopupModal from "./modals/PopupModal.js";
-import SaveTimer from "./SaveTimer.js"
-import ModalProgressBar from './modals/ModalProgressBar.js'
-import HowToPlay from "./HowToPlay.js";
-import VersionButton from "./VersionButton.js"
-import SimulationAnimationBackgroundOverlay from "./SimulationAnimationBackgroundOverlay.js"
+import Sidebar from './ui/Sidebar.js';
+import PopupModal from './modals/PopupModal.js';
+import SaveTimer from './SaveTimer.js';
+import ModalProgressBar from './modals/ModalProgressBar.js';
+import HowToPlay from './HowToPlay.js';
+import VersionButton from './VersionButton.js';
+import SimulationAnimationBackgroundOverlay from './SimulationAnimationBackgroundOverlay.js';
 
 export default {
   name: 'GameUiComponentFixed',
@@ -15,22 +15,22 @@ export default {
     ModalProgressBar,
     HowToPlay,
     VersionButton,
-    SimulationAnimationBackgroundOverlay
+    SimulationAnimationBackgroundOverlay,
   },
   data() {
     return {
-      showBgOverlay: false
-    }
+      showBgOverlay: false,
+    };
   },
   methods: {
     update() {
-      this.showBgOverlay = player.isSimulationAnimationActive
-    }
+      this.showBgOverlay = player.isSimulationAnimationActive;
+    },
   },
   computed: {
     view() {
-      return this.$viewModel
-    }
+      return this.$viewModel;
+    },
   },
   template: `
     <div
@@ -52,5 +52,5 @@ export default {
     <ModalProgressBar v-if="view.modal.progressBar" />
     <SimulationAnimationBackgroundOverlay v-if="showBgOverlay" />
   </div>
-  `
-}
+  `,
+};

@@ -1,24 +1,24 @@
-import AutobuyerBox from "./AutobuyerBox.js";
-import AutobuyerDropdownEntry from "./AutobuyerDropdownEntry.js";
-import AutobuyerInput from "./AutobuyerInput.js";
-import AutobuyerIntervalButton from "./AutobuyerIntervalButton.js";
-import ExpandingControlBox from "../../ExpandingControlBox.js";
+import AutobuyerBox from './AutobuyerBox.js';
+import AutobuyerDropdownEntry from './AutobuyerDropdownEntry.js';
+import AutobuyerInput from './AutobuyerInput.js';
+import AutobuyerIntervalButton from './AutobuyerIntervalButton.js';
+import ExpandingControlBox from '../../ExpandingControlBox.js';
 
 export default {
-  name: "SaleAutobuyerBox",
+  name: 'SaleAutobuyerBox',
   components: {
     AutobuyerBox,
     AutobuyerIntervalButton,
     AutobuyerInput,
     ExpandingControlBox,
-    AutobuyerDropdownEntry
+    AutobuyerDropdownEntry,
   },
   props: {
     isModal: {
       type: Boolean,
       required: false,
-      default: false
-    }
+      default: false,
+    },
   },
   data() {
     return {
@@ -35,12 +35,12 @@ export default {
       AUTO_SALE_MODE.AMOUNT,
       AUTO_SALE_MODE.TIME,
       AUTO_SALE_MODE.X_HIGHEST,
-    ]
+    ],
   },
   watch: {
     increaseWithMult(newValue) {
       this.autobuyer.increaseWithMult = newValue;
-    }
+    },
   },
   methods: {
     update() {
@@ -54,30 +54,30 @@ export default {
       switch (mode) {
         case AUTO_BIG_RESET_MODE.AMOUNT:
           return {
-            title: $t("sale_amount"),
-              input: {
-                property: "amount",
-                type: "decimal"
-              },
+            title: $t('sale_amount'),
+            input: {
+              property: 'amount',
+              type: 'decimal',
+            },
           };
         case AUTO_BIG_RESET_MODE.TIME:
           return {
-            title: $t("sale_time"),
-              input: {
-                property: "time",
-                type: "float"
-              },
+            title: $t('sale_time'),
+            input: {
+              property: 'time',
+              type: 'float',
+            },
           };
         case AUTO_BIG_RESET_MODE.X_HIGHEST:
           return {
-            title: $t("sale_x_highest"),
-              input: {
-                property: "xHighest",
-                type: "decimal"
-              },
+            title: $t('sale_x_highest'),
+            input: {
+              property: 'xHighest',
+              type: 'decimal',
+            },
           };
       }
-      throw new Error("Unknown Auto Sell mode");
+      throw new Error('Unknown Auto Sell mode');
     },
     modeName(mode) {
       return this.modeProps(mode).title;
@@ -149,5 +149,5 @@ export default {
       </label>
     </template>
   </AutobuyerBox>
-  `
-}
+  `,
+};

@@ -1,57 +1,57 @@
-import ModalWrapperChoice from "../ModalWrapperChoice.js";
+import ModalWrapperChoice from '../ModalWrapperChoice.js';
 
 export default {
-name: "ExitChallengeModal",
-components: {
-ModalWrapperChoice
-},
-props: {
-challengeName: {
-type: String,
-required: true,
-},
-normalName: {
-type: String,
-required: true,
-},
-hasHigherLayers: {
-type: Boolean,
-required: true,
-},
-exitFn: {
-type: Function,
-required: true,
-}
-},
-computed: {
-isRestarting() {
-return player.options.retryChallenge;
-}
-},
-methods: {
-handleYesClick() {
-this.exitFn();
-EventHub.ui.offAll(this);
-}
-},
-template: `<ModalWrapperChoice
+  name: 'ExitChallengeModal',
+  components: {
+    ModalWrapperChoice,
+  },
+  props: {
+    challengeName: {
+      type: String,
+      required: true,
+    },
+    normalName: {
+      type: String,
+      required: true,
+    },
+    hasHigherLayers: {
+      type: Boolean,
+      required: true,
+    },
+    exitFn: {
+      type: Function,
+      required: true,
+    },
+  },
+  computed: {
+    isRestarting() {
+      return player.options.retryChallenge;
+    },
+  },
+  methods: {
+    handleYesClick() {
+      this.exitFn();
+      EventHub.ui.offAll(this);
+    },
+  },
+  template: `<ModalWrapperChoice
 option="exitChallenge"
 @confirm="handleYesClick"
 >
 <template #header>
-你正在{{ isRestarting ? "重试" : "退出" }}{{ challengeName }}
+{{ isRestarting ? $t('ui_modal_exit_challenge_restart_header', [challengeName]) : $t('ui_modal_exit_challenge_exit_header', [challengeName]) }}
 </template>
 
 <div class="c-modal-message__text">
 <span v-if="isRestarting">
-当你确认后，你将立刻重新开始{{ challengeName }}。
+{{ $t('ui_modal_exit_challenge_restart_body', [challengeName]) }}
 </span>
 <span v-else>
-你将回到正常的游戏中{{ normalName }}。
+{{ $t('ui_modal_exit_challenge_exit_body', [normalName]) }}
 </span>
 </div>
 <template #confirm-text>
-{{ isRestarting ? "重试" : "退出" }}
+{{ isRestarting ? $t('ui_modal_exit_challenge_restart') : $t('ui_modal_exit_challenge_exit') }}
 </template>
-</ModalWrapperChoice>`
-}
+</ModalWrapperChoice>`,
+};

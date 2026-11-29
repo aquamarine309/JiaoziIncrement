@@ -1,6 +1,6 @@
-import { ADNotations } from "../../modules/notations.js";
-import { deepmergeAll } from "../../deepmerge.js";
-import { migrations } from "./migrations.js";
+import { ADNotations } from '../../modules/notations.js';
+import { deepmergeAll } from '../../deepmerge.js';
+import { migrations } from './migrations.js';
 
 export const BACKUP_SLOT_TYPE = {
   ONLINE: 0,
@@ -64,7 +64,7 @@ export const GameStorage = {
   saves: {
     0: undefined,
     1: undefined,
-    2: undefined
+    2: undefined,
   },
   saved: 0,
   lastSaveTime: Date.now(),
@@ -85,7 +85,7 @@ export const GameStorage = {
   },
 
   get localStorageKey() {
-    return "jiaoziSave";
+    return 'jiaoziSave';
   },
 
   backupDataKey(saveSlot, backupSlot) {
@@ -115,7 +115,7 @@ export const GameStorage = {
       this.saves = {
         0: root,
         1: undefined,
-        2: undefined
+        2: undefined,
       };
       this.currentSlot = 0;
       this.loadPlayerObject(root);
@@ -139,9 +139,9 @@ export const GameStorage = {
     this.loadPlayerObject(this.saves[slot] ?? Player.defaultStart);
     this.loadBackupTimes();
     this.backupOfflineSlots();
-    Tabs.all.find(t => t.id === player.options.lastOpenTab).show(false);
+    Tabs.all.find((t) => t.id === player.options.lastOpenTab).show(false);
     Modal.hideAll();
-    GameUI.notify.info("游戏加载成功");
+    GameUI.notify.info($t('save_loaded'));
   },
 
   import(saveData) {
@@ -149,8 +149,8 @@ export const GameStorage = {
       return;
     }
     const newPlayer = GameSaveSerializer.deserialize(saveData);
-    if (this.checkPlayerObject(newPlayer) !== "") {
-      Modal.message.show("存档加载失败(格式无法识别或无效)。");
+    if (this.checkPlayerObject(newPlayer) !== '') {
+      Modal.message.show($t('save_load_failed'));
       return;
     }
     this.oldBackupTimer = player.backupTimer;
@@ -164,7 +164,7 @@ export const GameStorage = {
     // You can doom your reality even if you haven't unlocked infinity yet if you import while the Pelle tab
     // is showing
     Tab.options.subtabs[0].show();
-    GameUI.notify.info("存档已成功导入");
+    GameUI.notify.info($t('save_imported'));
   },
 
   importAsFile() {
@@ -189,10 +189,10 @@ export const GameStorage = {
   checkPlayerObject(save) {
     // Sometimes save is the output of GameSaveSerializer.deserialize, and if that function fails then it will result
     // in the input parameter here being undefined
-    if (save === undefined || save === null) return "存档解析失败(格式无效)";
+    if (save === undefined || save === null) return $t('save_parse_failed');
     // Right now all we do is check for the existence of an jiaozi prop, but if we wanted to do further save
     // verification then here's where we'd do it
-    if (save.jiaozi === undefined) return "存档中没有饺子";
+    if (save.jiaozi === undefined) return $t('save_no_jiaozi');
 
     // Recursively check for any NaN props and add any we find to an array
     const invalidProps = [];
@@ -202,18 +202,18 @@ export const GameStorage = {
         const prop = obj[key];
         let thisNaN;
         switch (typeof prop) {
-          case "object":
+          case 'object':
             thisNaN = checkNaN(prop, `${path}.${key}`);
             hasNaN = hasNaN || thisNaN;
             break;
-          case "number":
+          case 'number':
             thisNaN = Number.isNaN(prop);
             hasNaN = hasNaN || thisNaN;
             if (thisNaN) invalidProps.push(`${path}.${key}`);
             break;
-          case "string":
+          case 'string':
             // If we're attempting to import, all NaN entries will still be strings
-            thisNaN = prop === "NaN";
+            thisNaN = prop === 'NaN';
             hasNaN = hasNaN || thisNaN;
             if (thisNaN) invalidProps.push(`${path}.${key}`);
             break;
@@ -221,17 +221,20 @@ export const GameStorage = {
       }
       return hasNaN;
     }
-    checkNaN(save, "player");
+    checkNaN(save, 'player');
 
-    if (invalidProps.length === 0) return "";
-    return `${quantify("NaN 属性", invalidProps.length)} 已找到:
-      ${invalidProps.join(", ")}`;
+    if (invalidProps.length === 0) return '';
+    return $t('save_nan_properties', [
+      quantify($t('nan_properties'), invalidProps.length),
+      invalidProps.join(', '),
+    ]);
   },
 
   // A few things in the current game state can prevent saving, which we want to do for all forms of saving
   canSave(ignoreSimulation = false) {
-    const isSimulating = ui.$viewModel.modal.progressBar !== undefined && !ignoreSimulation;
-    const isSimulationAnimationActive = player.isSimulationAnimationActive
+    const isSimulating =
+      ui.$viewModel.modal.progressBar !== undefined && !ignoreSimulation;
+    const isSimulationAnimationActive = player.isSimulationAnimationActive;
     return !isSimulating && !isSimulationAnimationActive;
   },
 
@@ -241,10 +244,13 @@ export const GameStorage = {
     GameIntervals.save.restart();
     const root = {
       current: this.currentSlot,
-      saves: this.saves
+      saves: this.saves,
     };
-    localStorage.setItem(this.localStorageKey, GameSaveSerializer.serialize(root));
-    if (!silent) GameUI.notify.info("游戏已保存");
+    localStorage.setItem(
+      this.localStorageKey,
+      GameSaveSerializer.serialize(root),
+    );
+    if (!silent) GameUI.notify.info($t('save_saved'));
   },
 
   // Saves a backup, updates save timers (this is called before nextBackup is updated), and then saves the timers too.
@@ -253,17 +259,25 @@ export const GameStorage = {
   // to the player if we instead defer the call until after simulation
   saveToBackup(backupSlot, backupTimer) {
     if (!this.canSave(true)) return;
-    localStorage.setItem(this.backupDataKey(this.currentSlot, backupSlot), GameSaveSerializer.serialize(player));
+    localStorage.setItem(
+      this.backupDataKey(this.currentSlot, backupSlot),
+      GameSaveSerializer.serialize(player),
+    );
     this.lastBackupTimes[backupSlot] = {
       backupTimer,
       date: Date.now(),
     };
-    localStorage.setItem(this.backupTimeKey(this.currentSlot), GameSaveSerializer.serialize(this.lastBackupTimes));
+    localStorage.setItem(
+      this.backupTimeKey(this.currentSlot),
+      GameSaveSerializer.serialize(this.lastBackupTimes),
+    );
   },
 
   // Does not actually load, but returns an object which is meant to be passed on to loadPlayerObject()
   loadFromBackup(backupSlot) {
-    const data = localStorage.getItem(this.backupDataKey(this.currentSlot, backupSlot));
+    const data = localStorage.getItem(
+      this.backupDataKey(this.currentSlot, backupSlot),
+    );
     return GameSaveSerializer.deserialize(data);
   },
 
@@ -272,9 +286,9 @@ export const GameStorage = {
   backupOfflineSlots() {
     const currentTime = Date.now();
     const offlineTimeMs = currentTime - this.lastUpdateOnLoad;
-    const offlineSlots = AutoBackupSlots
-      .filter(slot => slot.type === BACKUP_SLOT_TYPE.OFFLINE)
-      .sort((a, b) => b.interval - a.interval);
+    const offlineSlots = AutoBackupSlots.filter(
+      (slot) => slot.type === BACKUP_SLOT_TYPE.OFFLINE,
+    ).sort((a, b) => b.interval - a.interval);
     for (const backupInfo of offlineSlots) {
       if (offlineTimeMs > 1000 * backupInfo.interval) {
         this.saveToBackup(backupInfo.id, player.backupTimer);
@@ -290,7 +304,9 @@ export const GameStorage = {
 
   // Loads in all the data from previous backup times in localStorage
   loadBackupTimes() {
-    this.lastBackupTimes = GameSaveSerializer.deserialize(localStorage.getItem(this.backupTimeKey(this.currentSlot)));
+    this.lastBackupTimes = GameSaveSerializer.deserialize(
+      localStorage.getItem(this.backupTimeKey(this.currentSlot)),
+    );
     if (!this.lastBackupTimes) this.lastBackupTimes = {};
     for (const backupInfo of AutoBackupSlots) {
       const key = backupInfo.id;
@@ -308,9 +324,12 @@ export const GameStorage = {
   // every time it saves
   tryOnlineBackups() {
     const toBackup = [];
-    for (const backupInfo of AutoBackupSlots.filter(slot => slot.type === BACKUP_SLOT_TYPE.ONLINE)) {
+    for (const backupInfo of AutoBackupSlots.filter(
+      (slot) => slot.type === BACKUP_SLOT_TYPE.ONLINE,
+    )) {
       const id = backupInfo.id;
-      const timeSinceLast = player.backupTimer - (this.lastBackupTimes[id]?.backupTimer ?? 0);
+      const timeSinceLast =
+        player.backupTimer - (this.lastBackupTimes[id]?.backupTimer ?? 0);
       if (1000 * backupInfo.interval - timeSinceLast <= 800) toBackup.push(id);
     }
     this.backupOnlineSlots(toBackup);
@@ -319,19 +338,27 @@ export const GameStorage = {
   // Set the next backup time, but make sure to skip forward an appropriate amount if a load or import happened,
   // since these may cause the backup timer to be significantly behind
   resetBackupTimer() {
-    const latestBackupTime = Object.values(this.lastBackupTimes).map(t => t && t.backupTimer).max();
-    player.backupTimer = Math.max(this.oldBackupTimer, player.backupTimer, latestBackupTime);
+    const latestBackupTime = Object.values(this.lastBackupTimes)
+      .map((t) => t && t.backupTimer)
+      .max();
+    player.backupTimer = Math.max(
+      this.oldBackupTimer,
+      player.backupTimer,
+      latestBackupTime,
+    );
   },
 
   // Saves the current game state to the first reserve slot it finds
   saveToReserveSlot() {
-    const targetSlot = AutoBackupSlots.find(slot => slot.type === BACKUP_SLOT_TYPE.RESERVE).id;
+    const targetSlot = AutoBackupSlots.find(
+      (slot) => slot.type === BACKUP_SLOT_TYPE.RESERVE,
+    ).id;
     this.saveToBackup(targetSlot, player.backupTimer);
   },
 
   export() {
     copyToClipboard(this.exportModifiedSave());
-    GameUI.notify.info("存档已导入粘贴板");
+    GameUI.notify.info($t('save_copied'));
   },
 
   get exportDateString() {
@@ -346,48 +373,63 @@ export const GameStorage = {
     if (!this.canSave()) return;
     player.options.exportedFileCount++;
     this.save(true);
-    const saveFileName = player.options.saveFileName ? ` - ${player.options.saveFileName},` : "";
+    const saveFileName = player.options.saveFileName
+      ? ` - ${player.options.saveFileName},`
+      : '';
     const save = this.exportModifiedSave();
     download(
       `JI Save, Slot ${GameStorage.currentSlot + 1}${saveFileName} #${player.options.exportedFileCount} \
-(${this.exportDateString}).txt`, save);
-    GameUI.notify.info("成功下载当前存档");
+(${this.exportDateString}).txt`,
+      save,
+    );
+    GameUI.notify.info($t('save_downloaded'));
   },
 
   exportBackupsAsFile() {
     player.options.exportedFileCount++;
     const backupData = {};
-    for (const id of AutoBackupSlots.map(slot => slot.id)) {
+    for (const id of AutoBackupSlots.map((slot) => slot.id)) {
       const backup = this.loadFromBackup(id);
       if (backup) backupData[id] = backup;
     }
-    backupData.time = GameSaveSerializer.deserialize(localStorage.getItem(this.backupTimeKey(this.currentSlot)));
+    backupData.time = GameSaveSerializer.deserialize(
+      localStorage.getItem(this.backupTimeKey(this.currentSlot)),
+    );
     download(
       `JI Save Backups, Slot ${GameStorage.currentSlot + 1} #${player.options.exportedFileCount} \
-(${this.exportDateString}).txt`, GameSaveSerializer.serialize(backupData));
-    GameUI.notify.info("Successfully downloaded save file backups to your computer");
+(${this.exportDateString}).txt`,
+      GameSaveSerializer.serialize(backupData),
+    );
+    GameUI.notify.info(
+      'Successfully downloaded save file backups to your computer',
+    );
   },
 
   importBackupsFromFile(importText) {
     const backupData = GameSaveSerializer.deserialize(importText);
-    localStorage.setItem(this.backupTimeKey(this.currentSlot), GameSaveSerializer.serialize(backupData.time));
+    localStorage.setItem(
+      this.backupTimeKey(this.currentSlot),
+      GameSaveSerializer.serialize(backupData.time),
+    );
     for (const backupKey of Object.keys(backupData)) {
-      if (backupKey === "time") continue;
+      if (backupKey === 'time') continue;
       const id = Number(backupKey);
       const storageKey = this.backupDataKey(this.currentSlot, id);
-      localStorage.setItem(storageKey, GameSaveSerializer.serialize(backupData[backupKey]));
+      localStorage.setItem(
+        storageKey,
+        GameSaveSerializer.serialize(backupData[backupKey]),
+      );
       this.backupTimeData[id] = {
         backupTimer: backupData.time[id].backupTimer,
         date: backupData.time[id].date,
       };
     }
     this.resetBackupTimer();
-    GameUI.notify.info("Successfully imported save file backups from file");
+    GameUI.notify.info('Successfully imported save file backups from file');
   },
 
   // There are a couple props which may need to export with different values, so we handle that here
   exportModifiedSave() {
-
     // Serialize the altered data, then restore the old prop values afterwards and return
     const save = GameSaveSerializer.serialize(player);
     return save;
@@ -402,7 +444,7 @@ export const GameStorage = {
     this.saved = 0;
 
     const checkString = this.checkPlayerObject(playerObject);
-    if (playerObject === Player.defaultStart || checkString !== "") {
+    if (playerObject === Player.defaultStart || checkString !== '') {
       player = deepmergeAll([{}, Player.defaultStart]);
       player.records.gameCreatedTime = Date.now();
       player.lastUpdate = Date.now();
@@ -419,7 +461,7 @@ export const GameStorage = {
       // migrations in a dev environment, this means that test saves may fail to migrate on the live version
       // Post-reality migrations are separated from pre-reality because they need to happen after any dev migrations,
       // which themselves must happen after the deepmerge
-      player = migrations.patchPlayer(playerObject)
+      player = migrations.patchPlayer(playerObject);
     }
 
     this.saves[this.currentSlot] = player;
@@ -429,15 +471,18 @@ export const GameStorage = {
     Theme.set(Theme.currentName());
     Notations.find(player.options.notation).setAsCurrent(true);
     Languages.find(player.options.language).setAsCurrent(true);
-    ADNotations.Settings.exponentCommas.min = 10 ** player.options.notationDigits.comma;
-    ADNotations.Settings.exponentCommas.max = 10 ** player.options.notationDigits.notation;
+    ADNotations.Settings.exponentCommas.min =
+      10 ** player.options.notationDigits.comma;
+    ADNotations.Settings.exponentCommas.max =
+      10 ** player.options.notationDigits.notation;
 
     EventHub.dispatch(GAME_EVENT.GAME_LOAD);
     Lazy.invalidateAll();
 
     const rawDiff = Date.now() - player.lastUpdate;
     // We set offlineEnabled externally on importing or loading a backup; otherwise this is just a local load
-    const simulateOffline = this.offlineEnabled ?? player.options.offlineProgress;
+    const simulateOffline =
+      this.offlineEnabled ?? player.options.offlineProgress;
     if (simulateOffline) {
       let diff = rawDiff;
       if (diff > 10000) {
@@ -463,10 +508,11 @@ export const GameStorage = {
     // actively hidden by Modal.hideAll(), so delaying it asynchronously gets past whatever is causing it to not appear.
     // Delay time is relatively long to make it more likely to work on much slower computers.
     if (rawDiff > 1000 * 86400 * 14) {
-      if (["S4", "S9"].includes(Theme.current().name)) Theme.set("Normal");
+      if (['S4', 'S9'].includes(Theme.current().name)) Theme.set('Normal');
       // Looks like the game takes too long to load so we need to setTimeout else it doesn't check for the notation.
       setTimeout(() => {
-        if (Notations.current.isPainful) Notation.mixedScientific.setAsCurrent();
+        if (Notations.current.isPainful)
+          Notation.mixedScientific.setAsCurrent();
       }, 2500);
       //setTimeout(() => Modal.catchup.show(rawDiff), 5000);
     }
@@ -480,17 +526,20 @@ export const GameStorage = {
     // when online or simulating time. When only storing offline, the condition is never actually entered in the
     // gameLoop due to the option technically being false, so we need to check it on-load too.
     GameUI.update();
-  }
+  },
 };
 
 function download(filename, text) {
-  const pom = document.createElement("a");
-  pom.setAttribute("href", `data:text/plain;charset=utf-8,${encodeURIComponent(text)}`);
-  pom.setAttribute("download", filename);
+  const pom = document.createElement('a');
+  pom.setAttribute(
+    'href',
+    `data:text/plain;charset=utf-8,${encodeURIComponent(text)}`,
+  );
+  pom.setAttribute('download', filename);
 
   if (document.createEvent) {
-    const event = document.createEvent("MouseEvents");
-    event.initEvent("click", true, true);
+    const event = document.createEvent('MouseEvents');
+    event.initEvent('click', true, true);
     pom.dispatchEvent(event);
   } else {
     pom.click();

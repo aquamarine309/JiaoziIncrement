@@ -1,18 +1,18 @@
 export default {
-  name: "AutobuyerDropdownEntry",
+  name: 'AutobuyerDropdownEntry',
   props: {
     autobuyer: {
       type: Object,
-      required: true
+      required: true,
     },
     modes: {
       type: Array,
-      required: true
+      required: true,
     },
     modeNameFn: {
       type: Function,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -28,7 +28,7 @@ export default {
       this.autobuyer.mode = mode;
       this.mode = mode;
       this.$parent.openRequest = false;
-    }
+    },
   },
   template: `
   <div>
@@ -42,5 +42,5 @@ export default {
       {{ modeNameFn(optionMode) }}
     </div>
   </div>
-  `
-}
+  `,
+};

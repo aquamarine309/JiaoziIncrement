@@ -3,12 +3,12 @@ export default {
   props: {
     tab: {
       type: Object,
-      required: true
+      required: true,
     },
     tabPosition: {
       type: Number,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -17,34 +17,35 @@ export default {
       subtabVisibilities: [],
       showSubtabs: false,
       hasNotification: false,
-      tabName: ""
+      tabName: '',
     };
   },
   computed: {
     classObject() {
       return {
-        "o-tab-btn": true,
-        "o-tab-btn--modern-tabs": true,
-        "o-tab-btn--subtabs": this.showSubtabs,
-        "o-tab-btn--active": this.isCurrentTab
+        'o-tab-btn': true,
+        'o-tab-btn--modern-tabs': true,
+        'o-tab-btn--subtabs': this.showSubtabs,
+        'o-tab-btn--active': this.isCurrentTab,
       };
     },
     isCurrentTab() {
       return this.tab.isOpen;
-    }
+    },
   },
   methods: {
     update() {
       this.isAvailable = this.tab.isAvailable;
       this.isHidden = this.tab.isHidden;
-      this.subtabVisibilities = this.tab.subtabs.map(x => x.isAvailable);
-      this.showSubtabs = this.isAvailable && this.subtabVisibilities.length >= 1;
+      this.subtabVisibilities = this.tab.subtabs.map((x) => x.isAvailable);
+      this.showSubtabs =
+        this.isAvailable && this.subtabVisibilities.length >= 1;
       this.hasNotification = this.tab.hasNotification;
       this.tabName = this.tab.name;
     },
     isCurrentSubtab(id) {
-      return player.options.lastOpenSubtab[this.tab.id] === id
-    }
+      return player.options.lastOpenSubtab[this.tab.id] === id;
+    },
   },
   template: `
     <div
@@ -90,5 +91,5 @@ export default {
       </template>
     </div>
   </div>
-  `
-}
+  `,
+};

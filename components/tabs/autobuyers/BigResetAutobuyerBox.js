@@ -1,24 +1,24 @@
-import AutobuyerBox from "./AutobuyerBox.js";
-import AutobuyerDropdownEntry from "./AutobuyerDropdownEntry.js";
-import AutobuyerInput from "./AutobuyerInput.js";
-import AutobuyerIntervalButton from "./AutobuyerIntervalButton.js";
-import ExpandingControlBox from "../../ExpandingControlBox.js";
+import AutobuyerBox from './AutobuyerBox.js';
+import AutobuyerDropdownEntry from './AutobuyerDropdownEntry.js';
+import AutobuyerInput from './AutobuyerInput.js';
+import AutobuyerIntervalButton from './AutobuyerIntervalButton.js';
+import ExpandingControlBox from '../../ExpandingControlBox.js';
 
 export default {
-  name: "BigResetAutobuyerBox",
+  name: 'BigResetAutobuyerBox',
   components: {
     AutobuyerBox,
     AutobuyerIntervalButton,
     AutobuyerInput,
     ExpandingControlBox,
-    AutobuyerDropdownEntry
+    AutobuyerDropdownEntry,
   },
   props: {
     isModal: {
       type: Boolean,
       required: false,
-      default: false
-    }
+      default: false,
+    },
   },
   data() {
     return {
@@ -32,15 +32,15 @@ export default {
   computed: {
     autobuyer: () => Autobuyer.bigReset,
     modes: () => [
-AUTO_BIG_RESET_MODE.AMOUNT,
-AUTO_BIG_RESET_MODE.TIME,
-AUTO_BIG_RESET_MODE.X_HIGHEST,
-]
+      AUTO_BIG_RESET_MODE.AMOUNT,
+      AUTO_BIG_RESET_MODE.TIME,
+      AUTO_BIG_RESET_MODE.X_HIGHEST,
+    ],
   },
   watch: {
     increaseWithMult(newValue) {
       this.autobuyer.increaseWithMult = newValue;
-    }
+    },
   },
   methods: {
     update() {
@@ -54,30 +54,30 @@ AUTO_BIG_RESET_MODE.X_HIGHEST,
       switch (mode) {
         case AUTO_BIG_RESET_MODE.AMOUNT:
           return {
-            title: $t("collection_amount"),
-              input: {
-                property: "amount",
-                type: "float"
-              },
+            title: $t('collection_amount'),
+            input: {
+              property: 'amount',
+              type: 'float',
+            },
           };
         case AUTO_BIG_RESET_MODE.TIME:
           return {
-            title: $t("collection_time"),
-              input: {
-                property: "time",
-                type: "float"
-              },
+            title: $t('collection_time'),
+            input: {
+              property: 'time',
+              type: 'float',
+            },
           };
         case AUTO_BIG_RESET_MODE.X_HIGHEST:
           return {
-            title: $t("collection_x_highest"),
-              input: {
-                property: "xHighest",
-                type: "decimal"
-              },
+            title: $t('collection_x_highest'),
+            input: {
+              property: 'xHighest',
+              type: 'decimal',
+            },
           };
       }
-      throw new Error("Unknown Auto Crunch mode");
+      throw new Error('Unknown Auto Crunch mode');
     },
     modeName(mode) {
       return this.modeProps(mode).title;
@@ -149,5 +149,5 @@ AUTO_BIG_RESET_MODE.X_HIGHEST,
       </label>
     </template>
   </AutobuyerBox>
-  `
-}
+  `,
+};

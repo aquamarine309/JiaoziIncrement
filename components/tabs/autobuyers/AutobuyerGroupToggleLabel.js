@@ -1,16 +1,16 @@
-import AutobuyerToggleLabel from "./AutobuyerToggleLabel.js";
+import AutobuyerToggleLabel from './AutobuyerToggleLabel.js';
 
 export default {
-  name: "AutobuyerGroupToggleLabel",
+  name: 'AutobuyerGroupToggleLabel',
   components: {
-    AutobuyerToggleLabel
+    AutobuyerToggleLabel,
   },
   props: {
     isActive: Boolean,
     name: {
       type: String,
       required: true,
-    }
+    },
   },
   data() {
     return {
@@ -29,5 +29,5 @@ export default {
     :name="name"
     @click="emitClick"
   />
-  `
-}
+  `,
+};

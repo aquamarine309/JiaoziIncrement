@@ -196,7 +196,7 @@ window.TimeSpan = class TimeSpan {
    */
   toString() {
     if (this.years > 1e6) {
-      return `${format(this.totalYears, 3, 0)}年`;
+      return `${format(this.totalYears, 3, 0)}${$t('yearsSuffix')}`;
     }
     if (this.totalSeconds >= 10) {
       return this.toStringNoDecimals();
@@ -211,14 +211,14 @@ window.TimeSpan = class TimeSpan {
     }
     const totalMinutes = this.totalMinutes;
     if (totalMinutes < 60) {
-      return `${formatHMS(this.minutes)}:${formatHMS(this.seconds)}`
+      return `${formatHMS(this.minutes)}:${formatHMS(this.seconds)}`;
     }
     const totalHours = this.totalHours;
     if (totalHours < 24) {
-      return `${formatHMS(this.hours)}${formatHMS(this.minutes)}:${formatHMS(this.seconds)}`
+      return `${formatHMS(this.hours)}${formatHMS(this.minutes)}:${formatHMS(this.seconds)}`;
     }
 
-    return `${this.totalDays.toFixed(2)}${$t("day_short")}`
+    return `${this.totalDays.toFixed(2)}${$t('day_short')}`;
 
     function formatHMS(value) {
       const s = value.toString();
@@ -244,19 +244,23 @@ window.TimeSpan = class TimeSpan {
     }
     function addComponent(value, name) {
       let displayName = name;
-      if (Languages.current.name === "en" && value !== 1) displayName = `${name}s`;
+      if (Languages.current.name === 'en' && value !== 1)
+        displayName = `${name}s`;
       parts.push(`${formatInt(value)} ${displayName}`);
     }
-    addCheckedComponent(this.years, $t("year"));
-    addCheckedComponent(this.days, $t("day"));
-    addCheckedComponent(this.hours, $t("hour"));
-    addCheckedComponent(this.minutes, $t("minute"));
-    addCheckedComponent(this.seconds, $t("second"));
-    if (parts.length === 0) return `${formatInt(0)} ${$t("second", null, true)}`;
-    if (Languages.current.name === "en") {
-      return [parts.slice(0, -1).join(", "), parts.last()].join(parts.length < 2 ? "" : " and ");
+    addCheckedComponent(this.years, $t('year'));
+    addCheckedComponent(this.days, $t('day'));
+    addCheckedComponent(this.hours, $t('hour'));
+    addCheckedComponent(this.minutes, $t('minute'));
+    addCheckedComponent(this.seconds, $t('second'));
+    if (parts.length === 0)
+      return `${formatInt(0)} ${$t('second', null, true)}`;
+    if (Languages.current.name === 'en') {
+      return [parts.slice(0, -1).join(', '), parts.last()].join(
+        parts.length < 2 ? '' : ' and ',
+      );
     }
-    return parts.join(" ");
+    return parts.join(' ');
   }
 
   /**
@@ -266,13 +270,12 @@ window.TimeSpan = class TimeSpan {
    * @returns {String}
    */
   toStringShort(useHMS = true, isSpeedrun = false) {
-
     const totalSeconds = this.totalSeconds;
     if (totalSeconds > 5e-7 && totalSeconds < 1e-3) {
       // This conditional happens when when the time is less than 1 millisecond
       // but big enough not to round to 0 with 3 decimal places (so showing decimal places
       // won't just show 0 and waste space).
-      return `${format(1000 * totalSeconds, 0, 3)} ${$t("ms")}`;
+      return `${format(1000 * totalSeconds, 0, 3)} ${$t('ms')}`;
     }
     if (totalSeconds < 1) {
       // This catches all the cases when totalSeconds is less than 1 but not
@@ -281,31 +284,32 @@ window.TimeSpan = class TimeSpan {
       // (the most notable case of this kind is 0 itself).
       // (2) those greater than or equal to 1e-3, which will be formatted with default settings
       // (for most notations, rounding to the nearest integer number of milliseconds)
-      return `${format(1000 * totalSeconds)} ${$t("ms")}`;
+      return `${format(1000 * totalSeconds)} ${$t('ms')}`;
     }
     if (totalSeconds < 10) {
-      return `${format(totalSeconds, 0, 3)} ${$t("second", null, true)}`;
+      return `${format(totalSeconds, 0, 3)} ${$t('second', null, true)}`;
     }
     if (totalSeconds < 60) {
-      return `${format(totalSeconds, 0, 2)} ${$t("second", null, true)}`;
+      return `${format(totalSeconds, 0, 2)} ${$t('second', null, true)}`;
     }
     if (this.totalHours < 100 || (isSpeedrun && this.totalHours < 1000)) {
       if (useHMS && !Notations.current.isPainful) {
         const sec = seconds(this.seconds, this.milliseconds);
-        if (Math.floor(this.totalHours) === 0) return `${formatHMS(this.minutes)}:${sec}`;
+        if (Math.floor(this.totalHours) === 0)
+          return `${formatHMS(this.minutes)}:${sec}`;
         return `${formatHMS(Math.floor(this.totalHours))}:${formatHMS(this.minutes)}:${sec}`;
       }
       if (this.totalMinutes < 60) {
-        return `${format(this.totalMinutes, 0, 2)} ${$t("minute", null, true)}`;
+        return `${format(this.totalMinutes, 0, 2)} ${$t('minute', null, true)}`;
       }
       if (this.totalHours < 24) {
-        return `${format(this.totalHours, 0, 2)} ${$t("hour", null, true)}`;
+        return `${format(this.totalHours, 0, 2)} ${$t('hour', null, true)}`;
       }
     }
     if (this.totalDays < 500) {
-      return `${isSpeedrun ? this.totalDays.toFixed(2) : format(this.totalDays, 0, 2)} ${$t("day", null, true)}`;
+      return `${isSpeedrun ? this.totalDays.toFixed(2) : format(this.totalDays, 0, 2)} ${$t('day', null, true)}`;
     }
-    return `${isSpeedrun ? this.totalYears.toFixed(3) : format(this.totalYears, 3, 2)} ${$t("year", null, true)}`;
+    return `${isSpeedrun ? this.totalYears.toFixed(3) : format(this.totalYears, 3, 2)} ${$t('year', null, true)}`;
 
     function formatHMS(value) {
       const s = value.toString();
@@ -320,8 +324,8 @@ window.TimeSpan = class TimeSpan {
 
   toTimeEstimate() {
     const seconds = this.totalSeconds;
-    if (seconds < 1) return `< ${formatInt(1)} ${$t("second")}`;
-    if (seconds > 86400 * 365.25) return `> ${formatInt(1)} ${$t("year")}`;
+    if (seconds < 1) return `< ${formatInt(1)} ${$t('second')}`;
+    if (seconds > 86400 * 365.25) return `> ${formatInt(1)} ${$t('year')}`;
     return this.toStringShort();
   }
 
@@ -342,16 +346,16 @@ const Guard = {
   isDefined(value, message) {
     if (value !== undefined) return;
     if (message) throw message;
-    throw "Value is defined";
+    throw 'Value is defined';
   },
   isNumber(value, message) {
-    if (typeof value === "number") return;
+    if (typeof value === 'number') return;
     if (message) throw message;
-    throw "Value is not a number";
+    throw 'Value is not a number';
   },
   isTimeSpan(value, message) {
     if (value instanceof TimeSpan) return;
     if (message) throw message;
-    throw "Value is not a TimeSpan";
-  }
+    throw 'Value is not a TimeSpan';
+  },
 };

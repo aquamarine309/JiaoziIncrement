@@ -1,15 +1,16 @@
-import Vue from "../../../../modules/vue.js";
+import Vue from '../../../../modules/vue.js';
 
-import { DC } from "../../../core/constants.js";
+import { DC } from '../../../core/constants.js';
 
 export class BreakdownEntryInfo {
   constructor(key) {
     this.key = key;
-    const keyArgs = this.key.split("_");
+    const keyArgs = this.key.split('_');
     const dbEntry = GameDatabase.multiplierTabValues[keyArgs[0]][keyArgs[1]];
-    const args = keyArgs.length >= 3
-      ? keyArgs.slice(2).map(a => (a.match("^\\d+$") ? Number(a) : a))
-      : [];
+    const args =
+      keyArgs.length >= 3
+        ? keyArgs.slice(2).map((a) => (a.match('^\\d+$') ? Number(a) : a))
+        : [];
     this._name = createGetter(dbEntry.name, args);
     this._multValue = createGetter(dbEntry.multValue, args);
     this._powValue = createGetter(dbEntry.powValue, args);
@@ -25,7 +26,7 @@ export class BreakdownEntryInfo {
       mult: new Decimal(0),
       pow: 0,
       isVisible: false,
-      lastVisibleAt: 0
+      lastVisibleAt: 0,
     });
   }
 
@@ -89,7 +90,7 @@ export class BreakdownEntryInfo {
 }
 
 function createGetter(property, args) {
-  if (typeof property === "function") {
+  if (typeof property === 'function') {
     return () => property(...args);
   }
 

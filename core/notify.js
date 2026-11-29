@@ -1,8 +1,8 @@
-export const notify = (function() {
-  const template = document.createElement("div");
-  template.classList.add("o-notification");
-  const enterAnimation = "a-notification--enter";
-  const leaveAnimation = "a-notification--leave";
+export const notify = (function () {
+  const template = document.createElement('div');
+  template.classList.add('o-notification');
+  const enterAnimation = 'a-notification--enter';
+  const leaveAnimation = 'a-notification--leave';
   function showNotification(text, elClass, duration = 2000) {
     if (!GameUI.initialized) {
       setTimeout(showNotification, 500, text, elClass, duration);
@@ -11,7 +11,7 @@ export const notify = (function() {
     const el = template.cloneNode();
     el.textContent = text;
     el.classList.add(elClass, enterAnimation);
-    const container = document.getElementById("notification-container");
+    const container = document.getElementById('notification-container');
     container.appendChild(el);
     let entered = false;
     function stopEnter() {
@@ -32,8 +32,11 @@ export const notify = (function() {
     el.onclick = () => leave();
   }
   return {
-    success: (text, duration) => showNotification(text, "o-notification--success", duration),
-    error: (text, duration) => showNotification(text, "o-notification--error", duration),
-    info: (text, duration) => showNotification(text, "o-notification--info", duration)
+    success: (text, duration) =>
+      showNotification(text, 'o-notification--success', duration),
+    error: (text, duration) =>
+      showNotification(text, 'o-notification--error', duration),
+    info: (text, duration) =>
+      showNotification(text, 'o-notification--info', duration),
   };
-}());
+})();

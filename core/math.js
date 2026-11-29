@@ -1,6 +1,6 @@
-import { log as lngamma } from "../modules/gamma.js";
+import { log as lngamma } from '../modules/gamma.js';
 
-import { DC } from "./constants.js";
+import { DC } from './constants.js';
 
 /* eslint-disable no-use-before-define */
 /* eslint-disable max-params */
@@ -43,10 +43,18 @@ Math.PI_2 = Math.PI * 2;
  * @param {number} alreadyBought amount already purchased
  * @returns {bulkBuyBinarySearch_result | null}
  */
-window.bulkBuyBinarySearch = function bulkBuyBinarySearch(money, costInfo, alreadyBought) {
+window.bulkBuyBinarySearch = function bulkBuyBinarySearch(
+  money,
+  costInfo,
+  alreadyBought,
+) {
   const costFunction = costInfo.costFunction;
-  const firstCost = costInfo.firstCost === undefined ? costFunction(alreadyBought) : costInfo.firstCost;
-  const isCumulative = costInfo.cumulative === undefined ? true : costInfo.cumulative;
+  const firstCost =
+    costInfo.firstCost === undefined
+      ? costFunction(alreadyBought)
+      : costInfo.firstCost;
+  const isCumulative =
+    costInfo.cumulative === undefined ? true : costInfo.cumulative;
   if (money.lt(firstCost)) return null;
   // Attempt to find the max we can purchase. We know we can buy 1, so we try 2, 4, 8, etc
   // to figure out the upper limit
@@ -63,7 +71,8 @@ window.bulkBuyBinarySearch = function bulkBuyBinarySearch(money, costInfo, alrea
   // The amount we can actually buy is in the interval [canBuy/2, canBuy), we do a binary search
   // to find the exact value:
   let canBuy = cantBuy / 2;
-  if (cantBuy > Number.MAX_SAFE_INTEGER) throw new Error("Overflow in binary search");
+  if (cantBuy > Number.MAX_SAFE_INTEGER)
+    throw new Error('Overflow in binary search');
   while (cantBuy - canBuy > 1) {
     const middle = Math.floor((canBuy + cantBuy) / 2);
     if (money.gte(costFunction(alreadyBought + middle - 1))) {
@@ -84,7 +93,8 @@ window.bulkBuyBinarySearch = function bulkBuyBinarySearch(money, costInfo, alrea
     const newCost = otherCost.plus(costFunction(alreadyBought + i - 1));
     if (newCost.eq(otherCost)) break;
     otherCost = newCost;
-    if (++count > 1000) throw new Error("unexpected long loop (buggy cost function?)");
+    if (++count > 1000)
+      throw new Error('unexpected long loop (buggy cost function?)');
   }
   let totalCost = baseCost.plus(otherCost);
   // Check the purchase price again
@@ -156,7 +166,11 @@ window.LinearMultiplierScaling = class LinearMultiplierScaling {
     if (count === 0) return 0;
     const k = this.growth / this.baseRatio;
     const u = k * count;
-    return (1 / k + count - 0.5) * Math.log1p(u) + count * (Math.log(this.baseRatio) - 1) - k * u / (12 * (1 + u));
+    return (
+      (1 / k + count - 0.5) * Math.log1p(u) +
+      count * (Math.log(this.baseRatio) - 1) -
+      (k * u) / (12 * (1 + u))
+    );
   }
 
   /**
@@ -165,20 +179,24 @@ window.LinearMultiplierScaling = class LinearMultiplierScaling {
    * @param {number} logMult natural logarithm of combined multiplier
    */
   purchasesForLogTotalMultiplier(logMult) {
-    if (this.baseRatio < 1.01) throw new Error("Ratio is too small for good calculations");
+    if (this.baseRatio < 1.01)
+      throw new Error('Ratio is too small for good calculations');
     const Lb = Math.log(this.baseRatio);
     const k = this.growth / this.baseRatio;
     // Final refinement step, applying 2nd order iteration directly to the formula of
     // logTotalMultiplierAfterPurchases
-    const refineFinal = g => {
+    const refineFinal = (g) => {
       const u = k * g;
       const Lg = Math.log1p(u);
-      const v = 0.5 * k / (1 + u);
-      const fVal = (1 / k + g - 0.5) * Lg + g * (Lb - 1) - (logMult + v * u / 6);
+      const v = (0.5 * k) / (1 + u);
+      const fVal =
+        (1 / k + g - 0.5) * Lg + g * (Lb - 1) - (logMult + (v * u) / 6);
       const fDeriv = Lg + Lb - v * (v / 3 + 1);
       const fD2 = v * (2 + v * (2 + v / 3));
       const delta1 = fVal / fDeriv;
-      return g - 2 * delta1 / (1 + Math.sqrt(1 - 2 * delta1 * fD2 / fDeriv));
+      return (
+        g - (2 * delta1) / (1 + Math.sqrt(1 - (2 * delta1 * fD2) / fDeriv))
+      );
     };
     // We calculate an initial estimate, assuming that the price doesn't increase:
     const g0 = logMult / Lb;
@@ -194,7 +212,7 @@ window.LinearMultiplierScaling = class LinearMultiplierScaling {
     const K2 = 0.693791942633232;
     const K3 = 0.049293492810849;
     const y = Math.sqrt(2 * (rhs + 1));
-    const h0 = y * (1 + K1 * y) / (1 + K2 * Math.log1p(K3 * y));
+    const h0 = (y * (1 + K1 * y)) / (1 + K2 * Math.log1p(K3 * y));
 
     // Apply a refinement step; this also shifts the answer by 1
     const h1 = (1 + h0 + rhs) / Math.log1p(h0);
@@ -218,30 +236,61 @@ window.LinearMultiplierScaling = class LinearMultiplierScaling {
 };
 
 window.getCostWithLinearCostScaling = function getCostWithLinearCostScaling(
-  amountOfPurchases, costScalingStart, initialCost, costMult, costMultGrowth
+  amountOfPurchases,
+  costScalingStart,
+  initialCost,
+  costMult,
+  costMultGrowth,
 ) {
-  const preScalingPurchases = Math.max(0, Math.floor(Math.log(costScalingStart / initialCost) / Math.log(costMult)));
-  const preScalingCost = Math.ceil(Math.pow(costMult, Math.min(preScalingPurchases, amountOfPurchases)) * initialCost);
+  const preScalingPurchases = Math.max(
+    0,
+    Math.floor(Math.log(costScalingStart / initialCost) / Math.log(costMult)),
+  );
+  const preScalingCost = Math.ceil(
+    Math.pow(costMult, Math.min(preScalingPurchases, amountOfPurchases)) *
+      initialCost,
+  );
   const scaling = new LinearMultiplierScaling(costMult, costMultGrowth);
-  const postScalingCost = Math.exp(scaling.logTotalMultiplierAfterPurchases(
-    Math.max(0, amountOfPurchases - preScalingPurchases)));
+  const postScalingCost = Math.exp(
+    scaling.logTotalMultiplierAfterPurchases(
+      Math.max(0, amountOfPurchases - preScalingPurchases),
+    ),
+  );
   return preScalingCost * postScalingCost;
 };
 
 // Using the same arguments as getCostWithLinearCostScaling() above, do a binary search for the first purchase with a
 // cost of Infinity.
 window.findFirstInfiniteCostPurchase = function findFirstInfiniteCostPurchase(
-  costScalingStart, initialCost, costMult, costMultGrowth
+  costScalingStart,
+  initialCost,
+  costMult,
+  costMultGrowth,
 ) {
   let upper = 1;
-  while (Number.isFinite(getCostWithLinearCostScaling(upper,
-    costScalingStart, initialCost, costMult, costMultGrowth))) {
+  while (
+    Number.isFinite(
+      getCostWithLinearCostScaling(
+        upper,
+        costScalingStart,
+        initialCost,
+        costMult,
+        costMultGrowth,
+      ),
+    )
+  ) {
     upper *= 2;
   }
   let lower = upper / 2;
   while (lower < upper) {
     const mid = Math.floor((lower + upper) / 2);
-    const value = getCostWithLinearCostScaling(mid, costScalingStart, initialCost, costMult, costMultGrowth);
+    const value = getCostWithLinearCostScaling(
+      mid,
+      costScalingStart,
+      initialCost,
+      costMult,
+      costMultGrowth,
+    );
     if (Number.isFinite(value)) {
       lower = mid + 1;
     } else {
@@ -273,21 +322,43 @@ window.LinearCostScaling = class LinearCostScaling {
    * @param {Number} maxPurchases max amount of purchases
    * @param {Boolean} free signifies if the purchase is free -> if we only need to consider the last cost
    */
-  constructor(resourcesAvailable, initialCost, costMultiplier, maxPurchases = Number.MAX_SAFE_INTEGER, free = false) {
+  constructor(
+    resourcesAvailable,
+    initialCost,
+    costMultiplier,
+    maxPurchases = Number.MAX_SAFE_INTEGER,
+    free = false,
+  ) {
     if (free) {
-      this._purchases = Math.clampMax(Math.floor(
-        resourcesAvailable.div(initialCost).log10() /
-        Math.log10(costMultiplier) + 1), maxPurchases);
+      this._purchases = Math.clampMax(
+        Math.floor(
+          resourcesAvailable.div(initialCost).log10() /
+            Math.log10(costMultiplier) +
+            1,
+        ),
+        maxPurchases,
+      );
     } else {
-      this._purchases = Math.clampMax(Math.floor(
-        resourcesAvailable.mul(costMultiplier - 1).div(initialCost).add(1).log10() /
-        Math.log10(costMultiplier)), maxPurchases);
+      this._purchases = Math.clampMax(
+        Math.floor(
+          resourcesAvailable
+            .mul(costMultiplier - 1)
+            .div(initialCost)
+            .add(1)
+            .log10() / Math.log10(costMultiplier),
+        ),
+        maxPurchases,
+      );
     }
     this._totalCostMultiplier = Decimal.pow(costMultiplier, this._purchases);
     if (free) {
-      this._totalCost = initialCost.mul(Decimal.pow(costMultiplier, this._purchases - 1));
+      this._totalCost = initialCost.mul(
+        Decimal.pow(costMultiplier, this._purchases - 1),
+      );
     } else {
-      this._totalCost = initialCost.mul(Decimal.sub(1, this._totalCostMultiplier)).div(1 - costMultiplier);
+      this._totalCost = initialCost
+        .mul(Decimal.sub(1, this._totalCostMultiplier))
+        .div(1 - costMultiplier);
     }
   }
 
@@ -335,19 +406,27 @@ window.ExponentialCostScaling = class ExponentialCostScaling {
   constructor(param) {
     this._baseCost = new Decimal(param.baseCost);
     this._baseIncrease = param.baseIncrease;
-    if (typeof this._baseIncrease !== "number") throw new Error("baseIncrease must be a number");
+    if (typeof this._baseIncrease !== 'number')
+      throw new Error('baseIncrease must be a number');
     this._costScale = param.costScale;
-    if (typeof this._costScale !== "number") throw new Error("costScale must be a number");
+    if (typeof this._costScale !== 'number')
+      throw new Error('costScale must be a number');
     this._logBaseCost = ExponentialCostScaling.log10(param.baseCost);
     this._logBaseIncrease = ExponentialCostScaling.log10(param.baseIncrease);
     this._logCostScale = ExponentialCostScaling.log10(param.costScale);
     if (param.purchasesBeforeScaling !== undefined) {
       this._purchasesBeforeScaling = param.purchasesBeforeScaling;
-    // eslint-disable-next-line no-negated-condition
+      // eslint-disable-next-line no-negated-condition
     } else if (param.scalingCostThreshold !== undefined) {
       this._purchasesBeforeScaling = Math.ceil(
-        (ExponentialCostScaling.log10(param.scalingCostThreshold) - this._logBaseCost) / this._logBaseIncrease);
-    } else throw new Error("Must specify either scalingCostThreshold or purchasesBeforeScaling");
+        (ExponentialCostScaling.log10(param.scalingCostThreshold) -
+          this._logBaseCost) /
+          this._logBaseIncrease,
+      );
+    } else
+      throw new Error(
+        'Must specify either scalingCostThreshold or purchasesBeforeScaling',
+      );
     this.updateCostScale();
   }
 
@@ -365,9 +444,16 @@ window.ExponentialCostScaling = class ExponentialCostScaling {
   }
 
   updateCostScale() {
-    this._precalcDiscriminant = Math.pow((2 * this._logBaseIncrease + this._logCostScale), 2) -
-      8 * this._logCostScale * (this._purchasesBeforeScaling * this._logBaseIncrease + this._logBaseCost);
-    this._precalcCenter = -this._logBaseIncrease / this._logCostScale + this._purchasesBeforeScaling + 0.5;
+    this._precalcDiscriminant =
+      Math.pow(2 * this._logBaseIncrease + this._logCostScale, 2) -
+      8 *
+        this._logCostScale *
+        (this._purchasesBeforeScaling * this._logBaseIncrease +
+          this._logBaseCost);
+    this._precalcCenter =
+      -this._logBaseIncrease / this._logCostScale +
+      this._purchasesBeforeScaling +
+      0.5;
   }
 
   /**
@@ -378,9 +464,12 @@ window.ExponentialCostScaling = class ExponentialCostScaling {
     const logMult = this._logBaseIncrease;
     const logBase = this._logBaseCost;
     const excess = currentPurchases - this._purchasesBeforeScaling;
-    const logCost = excess > 0
-      ? currentPurchases * logMult + logBase + 0.5 * excess * (excess + 1) * this._logCostScale
-      : currentPurchases * logMult + logBase;
+    const logCost =
+      excess > 0
+        ? currentPurchases * logMult +
+          logBase +
+          0.5 * excess * (excess + 1) * this._logCostScale
+        : currentPurchases * logMult + logBase;
     return DC.E1.pow(logCost);
   }
 
@@ -408,11 +497,14 @@ window.ExponentialCostScaling = class ExponentialCostScaling {
     // We can use the linear method up to one purchase past the threshold, because the first purchase
     // past the threshold doesn't have cost scaling in it yet.
     if (newPurchases > this._purchasesBeforeScaling) {
-      const discrim = this._precalcDiscriminant + 8 * this._logCostScale * logMoney;
+      const discrim =
+        this._precalcDiscriminant + 8 * this._logCostScale * logMoney;
       if (discrim < 0) {
         return null;
       }
-      newPurchases = Math.floor(this._precalcCenter + Math.sqrt(discrim) / (2 * this._logCostScale));
+      newPurchases = Math.floor(
+        this._precalcCenter + Math.sqrt(discrim) / (2 * this._logCostScale),
+      );
     }
     if (newPurchases <= currentPurchases) return null;
     // There's a narrow edge case where the linear method returns > this._purchasesBeforeScaling + 1
@@ -423,9 +515,15 @@ window.ExponentialCostScaling = class ExponentialCostScaling {
       logPrice = (newPurchases - 1) * logMult + logBase;
     } else {
       const pExcess = newPurchases - this._purchasesBeforeScaling;
-      logPrice = (newPurchases - 1) * logMult + logBase + 0.5 * pExcess * (pExcess - 1) * this._logCostScale;
+      logPrice =
+        (newPurchases - 1) * logMult +
+        logBase +
+        0.5 * pExcess * (pExcess - 1) * this._logCostScale;
     }
-    return { quantity: newPurchases - currentPurchases, logPrice: logPrice + Math.log10(numberPerSet) };
+    return {
+      quantity: newPurchases - currentPurchases,
+      logPrice: logPrice + Math.log10(numberPerSet),
+    };
   }
 
   /**
@@ -450,11 +548,13 @@ window.ExponentialCostScaling = class ExponentialCostScaling {
     // We can use the linear method up to one purchase past the threshold, because the first purchase
     // past the threshold doesn't have cost scaling in it yet.
     if (contValue > this._purchasesBeforeScaling) {
-      const discrim = this._precalcDiscriminant + 8 * this._logCostScale * logMoney;
+      const discrim =
+        this._precalcDiscriminant + 8 * this._logCostScale * logMoney;
       if (discrim < 0) {
         return 0;
       }
-      contValue = this._precalcCenter + Math.sqrt(discrim) / (2 * this._logCostScale);
+      contValue =
+        this._precalcCenter + Math.sqrt(discrim) / (2 * this._logCostScale);
     }
     return Math.clampMin(contValue, 0);
   }
@@ -470,7 +570,8 @@ window.ExponentialCostScaling = class ExponentialCostScaling {
 // this should never be turned down to 0 as there can be oscillatory behavior due to floating point quantization
 // that never converges to a fixed point. It also seems to take much longer to converge at higher values.
 window.productLog = function productLog(x) {
-  let curr = x, prev = 0;
+  let curr = x,
+    prev = 0;
   do {
     prev = curr;
     curr -= 1 - (1 + x * Math.exp(-curr)) / (1 + curr);
@@ -503,46 +604,67 @@ window.permutationIndex = function permutationIndex(len, lexIndex) {
 // starts accelerated ExponentialCostScaling above Infinity.  Yes this is a fuckton of arguments, sorry.  It sort of
 // needs to inherit all arguments from both cost scaling functions.
 window.getHybridCostScaling = function getHybridCostScaling(
-  amountOfPurchases, linCostScalingStart, linInitialCost, linCostMult, linCostMultGrowth,
-  expInitialCost, expCostMult, expCostMultGrowth
+  amountOfPurchases,
+  linCostScalingStart,
+  linInitialCost,
+  linCostMult,
+  linCostMultGrowth,
+  expInitialCost,
+  expCostMult,
+  expCostMultGrowth,
 ) {
-  const normalCost = getCostWithLinearCostScaling(amountOfPurchases, linCostScalingStart, linInitialCost,
-    linCostMult, linCostMultGrowth);
+  const normalCost = getCostWithLinearCostScaling(
+    amountOfPurchases,
+    linCostScalingStart,
+    linInitialCost,
+    linCostMult,
+    linCostMultGrowth,
+  );
   if (Number.isFinite(normalCost)) {
     return new Decimal(normalCost);
   }
-  const postInfinityAmount = amountOfPurchases - findFirstInfiniteCostPurchase(linCostScalingStart, linInitialCost,
-    linCostMult, linCostMultGrowth);
+  const postInfinityAmount =
+    amountOfPurchases -
+    findFirstInfiniteCostPurchase(
+      linCostScalingStart,
+      linInitialCost,
+      linCostMult,
+      linCostMultGrowth,
+    );
   const costScale = new ExponentialCostScaling({
     baseCost: expInitialCost,
     baseIncrease: expCostMult,
     costScale: expCostMultGrowth,
-    scalingCostThreshold: Number.MAX_VALUE
+    scalingCostThreshold: Number.MAX_VALUE,
   });
   return costScale.calculateCost(postInfinityAmount);
 };
 
-window.logFactorial = (function() {
+window.logFactorial = (function () {
   const LOGS = Array.range(1, 11).map(Math.log);
   const TABLE = [0];
   for (const x of LOGS) {
     TABLE.push(TABLE[TABLE.length - 1] + x);
   }
-  return x => {
-    if (typeof x !== "number" || x < 0) return NaN;
+  return (x) => {
+    if (typeof x !== 'number' || x < 0) return NaN;
     if (x < TABLE.length) return TABLE[x];
     return lngamma(x + 1);
   };
-}());
+})();
 
-window.exp1m = function(x) {
+window.exp1m = function (x) {
   if (x.abs().gte(0.001)) {
     return x.exp().minus(1);
   }
   // This sum contains all the terms that are relevant for |x| < 0.001. We could do some sort of loop
   // (add terms as long as they matter) but that probably has a greater fixed overhead, and we don't
   // call this enough for efficiency to be very worrying anyway.
-  return x.plus(x.pow(2).div(2)).plus(x.pow(3).div(6)).plus(x.pow(4).div(24)).plus(x.pow(5).div(120));
+  return x
+    .plus(x.pow(2).div(2))
+    .plus(x.pow(3).div(6))
+    .plus(x.pow(4).div(24))
+    .plus(x.pow(5).div(120));
 };
 
 /** 32 bit XORSHIFT generator */
@@ -555,21 +677,21 @@ window.xorshift32Update = function xorshift32Update(state) {
   return state;
 };
 
-window.fastRandom = (function() {
+window.fastRandom = (function () {
   let state = Math.floor(Date.now()) % Math.pow(2, 32);
-  const scale = 1 / (Math.pow(2, 32));
+  const scale = 1 / Math.pow(2, 32);
   return () => {
     state = xorshift32Update(state);
     return state * scale + 0.5;
   };
-}());
+})();
 
 // Normal distribution with specified mean and standard deviation
-window.normalDistribution = (function() {
+window.normalDistribution = (function () {
   let haveSpare = false;
   let spare = 0;
   return (mean, stdDev) => {
-    if (typeof mean !== "number" || typeof stdDev !== "number") return NaN;
+    if (typeof mean !== 'number' || typeof stdDev !== 'number') return NaN;
     if (haveSpare) {
       haveSpare = false;
       return mean + stdDev * spare;
@@ -580,24 +702,27 @@ window.normalDistribution = (function() {
       v = fastRandom() * 2 - 1;
       mag = u * u + v * v;
     } while (mag >= 1 || mag === 0);
-    const t = Math.sqrt(-2 * Math.log(mag) / mag);
+    const t = Math.sqrt((-2 * Math.log(mag)) / mag);
     haveSpare = true;
     spare = v * t;
     return mean + stdDev * u * t;
   };
-}());
+})();
 
 // Helper function for BTRD
-window.binomialGeneratorFC = (function() {
-  const stirlingBase = x => -8.10614667953272582e-2 + (x + 0.5) * Math.log1p(x) - x;
-  const TABLE = Array.range(0, 20).map(x => logFactorial(x) - stirlingBase(x));
-  return x => {
-    if (typeof x !== "number" || x < 0) return NaN;
+window.binomialGeneratorFC = (function () {
+  const stirlingBase = (x) =>
+    -8.10614667953272582e-2 + (x + 0.5) * Math.log1p(x) - x;
+  const TABLE = Array.range(0, 20).map(
+    (x) => logFactorial(x) - stirlingBase(x),
+  );
+  return (x) => {
+    if (typeof x !== 'number' || x < 0) return NaN;
     if (x < TABLE.length) return TABLE[x];
     const xr = 1 / (x + 1);
     return (1 / 12 - (1 / 360 - (xr * xr) / 1260) * (xr * xr)) * xr;
   };
-}());
+})();
 
 /**
  * This manually inverts the cumulative probability distribution
@@ -605,28 +730,29 @@ window.binomialGeneratorFC = (function() {
  * @param {number} p probability
  * @returns {number} number of samples that satisfied p
  */
-window.binomialDistributionSmallExpected = function binomialDistributionSmallExpected(numSamples, p) {
-  const R = p / (1 - p);
-  const NxR = (numSamples + 1) * R;
-  // Calculate (1-p)^n without rounding error at 1 - p
-  let pdf = Math.exp(Math.log1p(-p) * numSamples);
-  const u = fastRandom();
-  let cdf = pdf;
-  let output = 0;
-  while (u > cdf) {
-    ++output;
-    pdf *= (NxR / output - R);
-    if (cdf + pdf === cdf) break;
-    cdf += pdf;
-  }
-  return output;
-};
+window.binomialDistributionSmallExpected =
+  function binomialDistributionSmallExpected(numSamples, p) {
+    const R = p / (1 - p);
+    const NxR = (numSamples + 1) * R;
+    // Calculate (1-p)^n without rounding error at 1 - p
+    let pdf = Math.exp(Math.log1p(-p) * numSamples);
+    const u = fastRandom();
+    let cdf = pdf;
+    let output = 0;
+    while (u > cdf) {
+      ++output;
+      pdf *= NxR / output - R;
+      if (cdf + pdf === cdf) break;
+      cdf += pdf;
+    }
+    return output;
+  };
 
 window.binomialDistribution = function binomialDistribution(numSamples, p) {
   if (p === 0) return 0;
   if (numSamples instanceof Decimal) {
     if (numSamples.e < 308) {
-      const pNumber = typeof p === "number" ? p : p.toNumber();
+      const pNumber = typeof p === 'number' ? p : p.toNumber();
       return new Decimal(binomialDistribution(numSamples.toNumber(), pNumber));
     }
     const expected = numSamples.times(p);
@@ -642,7 +768,10 @@ window.binomialDistribution = function binomialDistribution(numSamples, p) {
   if (expected > 1e32) return expected;
   const approximateVariance = expected * (1 - p);
   // Normal approximation is good enough for larger distributions
-  if (approximateVariance > 1e4) return Math.round(normalDistribution(expected, Math.sqrt(approximateVariance)));
+  if (approximateVariance > 1e4)
+    return Math.round(
+      normalDistribution(expected, Math.sqrt(approximateVariance)),
+    );
   return binomialDistributionBTRD(numSamples, p);
 };
 
@@ -666,7 +795,9 @@ window.poissonDistribution = function poissonDistribution(expected) {
 /**
  * Uses a normal approximation to sqrt(x)
  */
-window.poissonDistributionViaNormal = function poissonDistributionViaNormal(expected) {
+window.poissonDistributionViaNormal = function poissonDistributionViaNormal(
+  expected,
+) {
   const x = normalDistribution(Math.sqrt(expected), 0.5);
   return Math.floor(x * x);
 };
@@ -674,24 +805,28 @@ window.poissonDistributionViaNormal = function poissonDistributionViaNormal(expe
 /**
  * This manually inverts the cumulative probability distribution
  */
-window.poissonDistributionSmallExpected = function poissonDistributionSmallExpected(expected) {
-  let pdf = Math.exp(-expected);
-  let cdf = pdf;
-  const u = fastRandom();
-  let output = 0;
-  while (u > cdf) {
-    ++output;
-    pdf *= expected / output;
-    if (cdf + pdf === cdf) break;
-    cdf += pdf;
-  }
-  return output;
-};
+window.poissonDistributionSmallExpected =
+  function poissonDistributionSmallExpected(expected) {
+    let pdf = Math.exp(-expected);
+    let cdf = pdf;
+    const u = fastRandom();
+    let output = 0;
+    while (u > cdf) {
+      ++output;
+      pdf *= expected / output;
+      if (cdf + pdf === cdf) break;
+      cdf += pdf;
+    }
+    return output;
+  };
 
 /**
  * Algorithm from https://core.ac.uk/download/pdf/11007254.pdf
  */
-window.binomialDistributionBTRD = function binomialDistributionBTRD(numSamples, p) {
+window.binomialDistributionBTRD = function binomialDistributionBTRD(
+  numSamples,
+  p,
+) {
   const expected = numSamples * p;
   const approximateVariance = expected * (1 - p);
   const approxStdev = Math.sqrt(approximateVariance);
@@ -709,7 +844,7 @@ window.binomialDistributionBTRD = function binomialDistributionBTRD(numSamples, 
     let v = fastRandom();
     if (v <= 2 * kU * kV) {
       const u = v / kV - kU;
-      return Math.floor((2 * a / (0.5 - Math.abs(u)) + b) * u + c);
+      return Math.floor(((2 * a) / (0.5 - Math.abs(u)) + b) * u + c);
     }
     let u;
     if (v >= kV) {
@@ -720,7 +855,7 @@ window.binomialDistributionBTRD = function binomialDistributionBTRD(numSamples, 
       u = (w > 0 ? 0.5 : -0.5) - w;
     }
     const us = 0.5 - Math.abs(u);
-    const k = Math.floor((2 * a / us + b) * u + c);
+    const k = Math.floor(((2 * a) / us + b) * u + c);
     if (k < 0 || k > numSamples) continue;
     v *= alpha / (a / (us * us) + b);
     const km = Math.abs(k - m);
@@ -729,24 +864,31 @@ window.binomialDistributionBTRD = function binomialDistributionBTRD(numSamples, 
     if (km <= 40) {
       let f = 1;
       if (m < k) {
-        for (let i = m + 1; i <= k; ++i) f *= (NxR / i - R);
+        for (let i = m + 1; i <= k; ++i) f *= NxR / i - R;
       } else if (m > k) {
-        for (let i = k + 1; i <= m; ++i) v *= (NxR / i - R);
+        for (let i = k + 1; i <= m; ++i) v *= NxR / i - R;
       }
       if (v <= f) return k;
       continue;
     }
-    const rho = (km / approximateVariance) * (((km / 3 + 0.625) * km + 1 / 6) / approximateVariance + 0.5);
-    const t = -km * km / (2 * approximateVariance);
+    const rho =
+      (km / approximateVariance) *
+      (((km / 3 + 0.625) * km + 1 / 6) / approximateVariance + 0.5);
+    const t = (-km * km) / (2 * approximateVariance);
     const logV = Math.log(v);
     if (logV < t - rho) return k;
     if (logV > t + rho) continue;
     const _nm = numSamples - m + 1;
     const _nk = numSamples - k + 1;
-    const h = (m + 0.5) * Math.log((m + 1) / (R * _nm)) +
-      binomialGeneratorFC(m) + binomialGeneratorFC(numSamples - m);
-    const j = (numSamples + 1) * Math.log(_nm / _nk) + (k + 0.5) * Math.log(_nk * R / (k + 1)) -
-      binomialGeneratorFC(k) - binomialGeneratorFC(numSamples - k);
+    const h =
+      (m + 0.5) * Math.log((m + 1) / (R * _nm)) +
+      binomialGeneratorFC(m) +
+      binomialGeneratorFC(numSamples - m);
+    const j =
+      (numSamples + 1) * Math.log(_nm / _nk) +
+      (k + 0.5) * Math.log((_nk * R) / (k + 1)) -
+      binomialGeneratorFC(k) -
+      binomialGeneratorFC(numSamples - k);
     if (logV <= h + j) return k;
   }
 };
@@ -768,7 +910,7 @@ window.poissonDistributionPTRD = function poissonDistributionPTRD(mu) {
     let v = Math.random();
     if (v < 0.86 * vR) {
       const u = v / vR - 0.43;
-      return Math.floor((2 * a / (0.5 - Math.abs(u)) + b) * u + mu + 0.445);
+      return Math.floor(((2 * a) / (0.5 - Math.abs(u)) + b) * u + mu + 0.445);
     }
     let u;
     if (v >= vR) {
@@ -780,11 +922,16 @@ window.poissonDistributionPTRD = function poissonDistributionPTRD(mu) {
     }
     const us = 0.5 - Math.abs(u);
     if (us < 0.013 && us < v) continue;
-    const k = Math.floor((2 * a / us + b) * u + mu + 0.445);
+    const k = Math.floor(((2 * a) / us + b) * u + mu + 0.445);
     v *= iAlpha / (a / us / us + b);
     const ik = 1 / k;
     if (k >= 10) {
-      const t = (k + 0.5) * Math.log(mu * ik) - mu - LN_SQRT_2_PI + k - (1 / 12 - ik * ik / 360) * ik;
+      const t =
+        (k + 0.5) * Math.log(mu * ik) -
+        mu -
+        LN_SQRT_2_PI +
+        k -
+        (1 / 12 - (ik * ik) / 360) * ik;
       if (Math.log(v * sMu) <= t) return k;
     } else if (Math.log(v) <= k * Math.log(mu) - mu - logFactorial(k)) return k;
   }
@@ -808,17 +955,19 @@ window.depressedCubicRealRoots = function depressedCubicRealRoots(k3, k1, k0) {
   if (k1 === 0) {
     return [Math.cbrt(-k0)];
   }
-  let innerDisc = 0.25 * k0 * k0 + k1 * k1 * k1 / 27;
+  let innerDisc = 0.25 * k0 * k0 + (k1 * k1 * k1) / 27;
   if (innerDisc >= 0) {
     innerDisc = Math.sqrt(innerDisc);
-    return [Math.cbrt(-0.5 * k0 + innerDisc) + Math.cbrt(-0.5 * k0 - innerDisc)];
+    return [
+      Math.cbrt(-0.5 * k0 + innerDisc) + Math.cbrt(-0.5 * k0 - innerDisc),
+    ];
   }
   const po3 = 2 * Math.sqrt(-k1 / 3);
-  const theta = Math.acos(3 * k0 / (k1 * po3)) / 3;
+  const theta = Math.acos((3 * k0) / (k1 * po3)) / 3;
   return [
     po3 * Math.cos(theta),
-    po3 * Math.cos(theta - 2 * Math.PI / 3),
-    po3 * Math.cos(theta - 4 * Math.PI / 3),
+    po3 * Math.cos(theta - (2 * Math.PI) / 3),
+    po3 * Math.cos(theta - (4 * Math.PI) / 3),
   ];
 };
 
@@ -836,10 +985,7 @@ window.quadraticRealRoots = function quadraticRealRoots(k2, k1, k0) {
   if (disc < 0) return [];
   if (disc === 0) return [-k1 / (2 * k2)];
   const bdsc = -k1 - Math.sign(k1) * Math.sqrt(disc);
-  return [
-    bdsc / (2 * k2),
-    2 * k0 / bdsc
-  ];
+  return [bdsc / (2 * k2), (2 * k0) / bdsc];
 };
 
 window.cubicRealRoots = function cubicRealRoots(k3, k2, k1, k0) {
@@ -853,7 +999,7 @@ window.cubicRealRoots = function cubicRealRoots(k3, k2, k1, k0) {
   const p = coa - 3 * bo3a2;
   const q = 2 * bo3a * bo3a2 - bo3a * coa + k0 / k3;
   const dcrr = depressedCubicRealRoots(1, p, q);
-  return dcrr.map(t => t - bo3a);
+  return dcrr.map((t) => t - bo3a);
 };
 
 window.testCRR = function testCRR(k3, k2, k1, k0) {
@@ -861,10 +1007,15 @@ window.testCRR = function testCRR(k3, k2, k1, k0) {
   // eslint-disable-next-line no-console
   console.log(r);
   // eslint-disable-next-line no-console
-  console.log(r.map(x => k0 + x * (k1 + x * (k2 + x * k3))));
+  console.log(r.map((x) => k0 + x * (k1 + x * (k2 + x * k3))));
 };
 
-window.depressedQuarticRealRoots = function depressedQuarticRealRoots(k4, k2, k1, k0) {
+window.depressedQuarticRealRoots = function depressedQuarticRealRoots(
+  k4,
+  k2,
+  k1,
+  k0,
+) {
   if (k4 === 0) return quadraticRealRoots(k2, k1, k0);
   if (k0 === 0) {
     const reducedSol = depressedCubicRealRoots(k4, k2, k1);
@@ -891,17 +1042,23 @@ window.depressedQuarticRealRoots = function depressedQuarticRealRoots(k4, k2, k1
   // I don't think this can happen, but I haven't double checked the math
   if (m <= 0) return [];
   const sqrt2m = Math.sqrt(2 * m);
-  const dInner = 2 * k1 / sqrt2m;
+  const dInner = (2 * k1) / sqrt2m;
   const d1 = -(2 * k2 + 2 * m + dInner);
   const solution = [];
   if (d1 > 0) {
-    solution.push(0.5 * (sqrt2m + Math.sqrt(d1)), 0.5 * (sqrt2m - Math.sqrt(d1)));
+    solution.push(
+      0.5 * (sqrt2m + Math.sqrt(d1)),
+      0.5 * (sqrt2m - Math.sqrt(d1)),
+    );
   } else if (d1 === 0) {
     solution.push(0.5 * sqrt2m);
   }
   const d2 = -(2 * k2 + 2 * m - dInner);
   if (d2 > 0) {
-    solution.push(0.5 * (-sqrt2m + Math.sqrt(d2)), 0.5 * (-sqrt2m - Math.sqrt(d2)));
+    solution.push(
+      0.5 * (-sqrt2m + Math.sqrt(d2)),
+      0.5 * (-sqrt2m - Math.sqrt(d2)),
+    );
   } else if (d2 === 0) {
     solution.push(-0.5 * sqrt2m);
   }
@@ -913,10 +1070,17 @@ window.testDQRR = function testDQRR(k4, k2, k1, k0) {
   // eslint-disable-next-line no-console
   console.log(r);
   // eslint-disable-next-line no-console
-  console.log(r.map(x => k0 + x * (k1 + x * (k2 + x * x * k4))));
+  console.log(r.map((x) => k0 + x * (k1 + x * (k2 + x * x * k4))));
 };
 
-window.solveSimpleBiquadratic = function solveSimpleBiquadratic(A, B, C, D, E, F) {
+window.solveSimpleBiquadratic = function solveSimpleBiquadratic(
+  A,
+  B,
+  C,
+  D,
+  E,
+  F,
+) {
   const solutions = [];
   if (A === 0) {
     if (B === 0 || E === 0) return [];
@@ -949,7 +1113,12 @@ window.solveSimpleBiquadratic = function solveSimpleBiquadratic(A, B, C, D, E, F
   }
   const AoB = A / B;
   const CoB = C / B;
-  const xSol = depressedQuarticRealRoots(D * AoB * AoB, 2 * D * AoB * CoB, E, F + D * CoB * CoB);
+  const xSol = depressedQuarticRealRoots(
+    D * AoB * AoB,
+    2 * D * AoB * CoB,
+    E,
+    F + D * CoB * CoB,
+  );
   for (const x of xSol) solutions.push({ x, y: -(AoB * x * x + CoB) });
   return solutions;
 };
@@ -979,21 +1148,37 @@ window.AffineTransform = class AffineTransform {
   times(ot) {
     if (ot instanceof AffineTransform) {
       return new AffineTransform(
-        this.a00 * ot.a00 + this.a01 * ot.a10, this.a00 * ot.a01 + this.a01 * ot.a11,
-        this.a10 * ot.a00 + this.a11 * ot.a10, this.a10 * ot.a01 + this.a11 * ot.a11,
+        this.a00 * ot.a00 + this.a01 * ot.a10,
+        this.a00 * ot.a01 + this.a01 * ot.a11,
+        this.a10 * ot.a00 + this.a11 * ot.a10,
+        this.a10 * ot.a01 + this.a11 * ot.a11,
         this.a00 * ot.o0 + this.a01 * ot.o1 + this.o0,
-        this.a10 * ot.o0 + this.a11 * ot.o1 + this.o1
+        this.a10 * ot.o0 + this.a11 * ot.o1 + this.o1,
       );
     }
     if (ot instanceof Vector) return ot.transformedBy(this);
-    throw new Error("unsupported operation");
+    throw new Error('unsupported operation');
   }
 
   translated(offX, offY = undefined) {
     if (offX instanceof Vector) {
-      return new AffineTransform(this.a00, this.a01, this.a10, this.a11, this.o0 + offX.x, this.o1 + offX.y);
+      return new AffineTransform(
+        this.a00,
+        this.a01,
+        this.a10,
+        this.a11,
+        this.o0 + offX.x,
+        this.o1 + offX.y,
+      );
     }
-    return new AffineTransform(this.a00, this.a01, this.a10, this.a11, this.o0 + offX, this.o1 + offY);
+    return new AffineTransform(
+      this.a00,
+      this.a01,
+      this.a10,
+      this.a11,
+      this.o0 + offX,
+      this.o1 + offY,
+    );
   }
 
   rotated(angle) {
@@ -1016,7 +1201,8 @@ window.AffineTransform = class AffineTransform {
   }
 
   static rotation(angle) {
-    const c = Math.cos(angle), s = Math.sin(angle);
+    const c = Math.cos(angle),
+      s = Math.sin(angle);
     return new AffineTransform(c, -s, s, c);
   }
 
@@ -1065,7 +1251,7 @@ window.Vector = class Vector {
   }
 
   asRotate() {
-    return `rotate(${180 / Math.PI * Math.atan2(this.y, this.x)})`;
+    return `rotate(${(180 / Math.PI) * Math.atan2(this.y, this.x)})`;
   }
 
   toString() {
@@ -1073,7 +1259,10 @@ window.Vector = class Vector {
   }
 
   round(factor) {
-    return new Vector(Math.round(this.x * factor) / factor, Math.round(this.y * factor) / factor);
+    return new Vector(
+      Math.round(this.x * factor) / factor,
+      Math.round(this.y * factor) / factor,
+    );
   }
 
   get copy() {
@@ -1085,8 +1274,10 @@ window.Vector = class Vector {
   }
 
   transformedBy(tform) {
-    return new Vector(tform.a00 * this.x + tform.a01 * this.y + tform.o0,
-      tform.a10 * this.x + tform.a11 * this.y + tform.o1);
+    return new Vector(
+      tform.a00 * this.x + tform.a01 * this.y + tform.o0,
+      tform.a10 * this.x + tform.a11 * this.y + tform.o1,
+    );
   }
 
   get negative() {
@@ -1118,7 +1309,7 @@ window.Vector = class Vector {
   }
 
   static unitFromDegrees(deg) {
-    return Vector.unitFromRadians(deg * Math.PI / 180);
+    return Vector.unitFromRadians((deg * Math.PI) / 180);
   }
 };
 
@@ -1127,7 +1318,7 @@ window.Curve = class Curve {
    * @abstract
    * @param {number} t
    * @returns {Vector}
-  */
+   */
   position() {
     throw new NotImplementedError();
   }
@@ -1136,7 +1327,7 @@ window.Curve = class Curve {
    * @abstract
    * @param {number} t
    * @returns {Vector}
-  */
+   */
   derivative() {
     throw new NotImplementedError();
   }
@@ -1145,7 +1336,7 @@ window.Curve = class Curve {
    * @abstract
    * @param {number} t
    * @returns {Vector}
-  */
+   */
   secondDerivative() {
     throw new NotImplementedError();
   }
@@ -1187,7 +1378,8 @@ window.Curve = class Curve {
       else tMin = tGuess;
       /* eslint-enable no-param-reassign */
       const distSecondDeriv = (offset.dot(dd) + d.dot(d)) * 2;
-      const tStep = distSecondDeriv < 0 ? -dist / distDeriv : -distDeriv / distSecondDeriv;
+      const tStep =
+        distSecondDeriv < 0 ? -dist / distDeriv : -distDeriv / distSecondDeriv;
       if (Math.abs(tStep) < tTol || iter >= 16) return dist;
       tGuess = Math.clamp(tGuess + tStep, tMin, tMax);
     }
@@ -1229,7 +1421,10 @@ window.LinearPath = class LinearPath extends Curve {
   }
 
   transformed(tform) {
-    return new LinearPath(this.p0.transformedBy(tform), this.p1.transformedBy(tform));
+    return new LinearPath(
+      this.p0.transformedBy(tform),
+      this.p1.transformedBy(tform),
+    );
   }
 
   get relativeSVG() {
@@ -1239,7 +1434,10 @@ window.LinearPath = class LinearPath extends Curve {
 
   createOffsetLine(offset, t0 = 0, t1 = 1) {
     const off = this.p1.minus(this.p0).normalized.right90.times(offset);
-    return new LinearPath(this.position(t0).plus(off), this.position(t1).plus(off));
+    return new LinearPath(
+      this.position(t0).plus(off),
+      this.position(t1).plus(off),
+    );
   }
 
   static connectCircles(p0, r0, p1, r1) {
@@ -1260,26 +1458,41 @@ class CubicBezier extends Curve {
   position(t) {
     const nt2 = (1 - t) * (1 - t);
     const t2 = t * t;
-    return this.p0.times((1 - t) * nt2)
+    return this.p0
+      .times((1 - t) * nt2)
       .plus(this.p1.times(3 * t * nt2))
       .plus(this.p2.times(3 * t2 * (1 - t)))
       .plus(this.p3.times(t2 * t));
   }
 
   derivative(t) {
-    return this.p1.minus(this.p0).times(3 * (1 - t) * (1 - t))
+    return this.p1
+      .minus(this.p0)
+      .times(3 * (1 - t) * (1 - t))
       .plus(this.p2.minus(this.p1).times(6 * t * (1 - t)))
       .plus(this.p3.minus(this.p2).times(3 * t * t));
   }
 
   secondDerivative(t) {
-    return this.p2.minus(this.p1.times(2)).plus(this.p0).times(6 * (1 - t))
-      .plus(this.p3.minus(this.p2.times(2)).plus(this.p1).times(6 * t));
+    return this.p2
+      .minus(this.p1.times(2))
+      .plus(this.p0)
+      .times(6 * (1 - t))
+      .plus(
+        this.p3
+          .minus(this.p2.times(2))
+          .plus(this.p1)
+          .times(6 * t),
+      );
   }
 
   transformed(tform) {
-    return new CubicBezier(this.p0.transformedBy(tform), this.p1.transformedBy(tform),
-      this.p2.transformedBy(tform), this.p3.transformedBy(tform));
+    return new CubicBezier(
+      this.p0.transformedBy(tform),
+      this.p1.transformedBy(tform),
+      this.p2.transformedBy(tform),
+      this.p3.transformedBy(tform),
+    );
   }
 
   get relativeSVG() {
@@ -1298,13 +1511,23 @@ class CubicBezier extends Curve {
     const reversed = shape0.t > shape1.t;
     const pathRotation = shape0.direction.cross(shape1.direction);
     let magSol = solveSimpleBiquadratic(
-      1.5 * shape0.curvature, pathRotation, -shape0.direction.cross(dP),
-      1.5 * shape1.curvature, pathRotation, shape1.direction.cross(dP));
-    magSol = reversed ? magSol.filter(o => o.x <= 0 && o.y <= 0) : magSol.filter(o => o.x >= 0 && o.y >= 0);
+      1.5 * shape0.curvature,
+      pathRotation,
+      -shape0.direction.cross(dP),
+      1.5 * shape1.curvature,
+      pathRotation,
+      shape1.direction.cross(dP),
+    );
+    magSol = reversed
+      ? magSol.filter((o) => o.x <= 0 && o.y <= 0)
+      : magSol.filter((o) => o.x >= 0 && o.y >= 0);
     if (magSol.length === 0) return null;
     return new CubicBezier(
-      shape0.position, shape0.position.plus(shape0.direction.times(magSol[0].x)),
-      shape1.position.minus(shape1.direction.times(magSol[0].y)), shape1.position);
+      shape0.position,
+      shape0.position.plus(shape0.direction.times(magSol[0].x)),
+      shape1.position.minus(shape1.direction.times(magSol[0].y)),
+      shape1.position,
+    );
   }
 }
 
@@ -1367,7 +1590,8 @@ window.LogarithmicSpiral = class LogarithmicSpiral extends Curve {
   secondDerivative(t) {
     const unit = Vector.unitFromRadians(t);
     const radius = this.scale * Math.exp(this.rate * t);
-    return unit.times(radius * (this.rate * this.rate - 1))
+    return unit
+      .times(radius * (this.rate * this.rate - 1))
       .plus(unit.left90.times(2 * radius * this.rate));
   }
 
@@ -1381,7 +1605,7 @@ window.LogarithmicSpiral = class LogarithmicSpiral extends Curve {
       position: ur.plus(this.center),
       derivative: d,
       direction: d.normalized,
-      curvature: 1 / (Math.abs(radius) * Math.sqrt(1 + this.rate * this.rate))
+      curvature: 1 / (Math.abs(radius) * Math.sqrt(1 + this.rate * this.rate)),
     };
   }
 
@@ -1405,14 +1629,14 @@ window.PiecewisePath = class PiecewisePath {
   }
 
   transformedBy(tform) {
-    return new PiecewisePath(this.path.map(x => x.transformed(tform)));
+    return new PiecewisePath(this.path.map((x) => x.transformed(tform)));
   }
 
   toSVG(initialPrefix) {
     const p0 = this.path[0].position(0);
     const lines = [`${initialPrefix} ${p0.x} ${p0.y}\n`];
     for (const part of this.path) lines.push(part.relativeSVG);
-    return lines.join("");
+    return lines.join('');
   }
 
   static cubicBezierFitToCurveSection(curve, t0, t1, tol = 1, minPieces = 1) {
@@ -1421,8 +1645,10 @@ window.PiecewisePath = class PiecewisePath {
     const shape1 = curve.shapeAt(t1);
     function subdivide(shapeStart, shapeEnd, maxDepth = 8) {
       const shapeMid = curve.shapeAt(0.5 * (shapeStart.t + shapeEnd.t));
-      return single(shapeStart, shapeMid, maxDepth - 1) &&
-        single(shapeMid, shapeEnd, maxDepth - 1);
+      return (
+        single(shapeStart, shapeMid, maxDepth - 1) &&
+        single(shapeMid, shapeEnd, maxDepth - 1)
+      );
     }
     function single(shapeStart, shapeEnd, maxDepth = 8) {
       const singleFit = CubicBezier.fitCurveSection(shapeStart, shapeEnd);
@@ -1446,7 +1672,12 @@ window.PiecewisePath = class PiecewisePath {
 
 // https://stackoverflow.com/a/9201081
 window.ExponentialMovingAverage = class ExponentialMovingAverage {
-  constructor(alpha = 0.02, maxOutliers = 5, highOutlierThreshold = 3, lowOutlierThreshold = 0.4) {
+  constructor(
+    alpha = 0.02,
+    maxOutliers = 5,
+    highOutlierThreshold = 3,
+    lowOutlierThreshold = 0.4,
+  ) {
     this.alpha = alpha;
     this.maxOutliers = maxOutliers;
     this.highOutlierThreshold = highOutlierThreshold;

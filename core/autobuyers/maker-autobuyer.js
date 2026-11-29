@@ -1,6 +1,6 @@
-import { DC } from "../constants.js";
+import { DC } from '../constants.js';
 
-import { UpgradeableAutobuyerState } from "./autobuyer.js";
+import { UpgradeableAutobuyerState } from './autobuyer.js';
 
 export class MakerAutobuyerState extends UpgradeableAutobuyerState {
   get tier() {
@@ -8,7 +8,7 @@ export class MakerAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   get name() {
-    return `${$t("maker")}${this.tier === 1 ? "" : formatPow(this.tier)}`
+    return `${$t('maker')}${this.tier === 1 ? '' : formatPow(this.tier)}`;
   }
 
   get fullName() {
@@ -36,10 +36,11 @@ export class MakerAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   get canBeBought() {
-    const bigReset = PlayerProgress.collectionUnlocked()
-    if (this.tier <= 4) return bigReset
-    if (this.tier === 5) return bigReset && Collections.adofai.isUnlocked
-    if (this.tier > 5) return bigReset && SteamerUpgrade[`nextMaker${this.tier - 5}`].isBought
+    const bigReset = PlayerProgress.collectionUnlocked();
+    if (this.tier <= 4) return bigReset;
+    if (this.tier === 5) return bigReset && Collections.adofai.isUnlocked;
+    if (this.tier > 5)
+      return bigReset && SteamerUpgrade[`nextMaker${this.tier - 5}`].isBought;
   }
 
   get canBeUpgraded() {
@@ -52,7 +53,9 @@ export class MakerAutobuyerState extends UpgradeableAutobuyerState {
 
   get bulk() {
     // Use 1e100 to avoid issues with Infinity.
-    return this.hasUnlimitedBulk ? 1e100 : Math.clampMax(this.data.bulk, this.bulkCap);
+    return this.hasUnlimitedBulk
+      ? 1e100
+      : Math.clampMax(this.data.bulk, this.bulkCap);
   }
 
   get hasUnlimitedBulk() {
@@ -80,11 +83,9 @@ export class MakerAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   toggleMode() {
-    this.mode = [
-      AUTOBUYER_MODE.BUY_SINGLE,
-      AUTOBUYER_MODE.BUY_MAX
-    ]
-      .nextSibling(this.mode);
+    this.mode = [AUTOBUYER_MODE.BUY_SINGLE, AUTOBUYER_MODE.BUY_MAX].nextSibling(
+      this.mode,
+    );
   }
 
   // We don't want to directly call super.canTick here because the game logic works really weirdly in terms of
@@ -97,7 +98,9 @@ export class MakerAutobuyerState extends UpgradeableAutobuyerState {
     const settingConfig = player.auto.makers;
     const individualSetting = settingConfig.all[this.tier - 1];
     const groupSetting = settingConfig.isActive;
-    const thisSetting = individualSetting && (Autobuyer.maker.collapseDisplay ? groupSetting : true);
+    const thisSetting =
+      individualSetting &&
+      (Autobuyer.maker.collapseDisplay ? groupSetting : true);
 
     // General availability
     const maker = Maker(this.tier);
@@ -107,7 +110,10 @@ export class MakerAutobuyerState extends UpgradeableAutobuyerState {
     const intervalTick = this.timeSinceLastTick >= this.interval;
 
     // From AutobuyerState.canTick (ignores this.constructor.isActive because that's accounted for in thisSetting)
-    const autoTick = player.auto.autobuyersOn && this.isActive && (this.isUnlocked || this.isBought);
+    const autoTick =
+      player.auto.autobuyersOn &&
+      this.isActive &&
+      (this.isUnlocked || this.isBought);
     return thisSetting && hasAutobuyer && intervalTick && autoTick;
   }
 
@@ -149,21 +155,34 @@ export class MakerAutobuyerState extends UpgradeableAutobuyerState {
     //TabNotification.newAutobuyer.clearTrigger();
   }
 
-  static get entryCount() { return 9; }
-  static get autobuyerGroupName() { return $t("jMakers"); }
+  static get entryCount() {
+    return 9;
+  }
+  static get autobuyerGroupName() {
+    return $t('jMakers');
+  }
 
   // These are toggled on and off from the group autobuyer checkbox
-  static get isActive() { return player.auto.makers.isActive; }
-  static set isActive(value) { player.auto.makers.isActive = value; }
+  static get isActive() {
+    return player.auto.makers.isActive;
+  }
+  static set isActive(value) {
+    player.auto.makers.isActive = value;
+  }
 
   static createAccessor() {
     const accessor = super.createAccessor();
     Object.defineProperties(accessor, {
-      allBought: { get: () => accessor.zeroIndexed.every(x => x.isBought) },
+      allBought: { get: () => accessor.zeroIndexed.every((x) => x.isBought) },
       // We can get away with this since allUnlimitedBulk is the same for all AD autos
       allUnlimitedBulk: { get: () => accessor.zeroIndexed[0].hasUnlimitedBulk },
       bulkCap: { get: () => accessor.zeroIndexed[0].bulkCap },
-      collapseDisplay: { get: () => accessor.allMaxedInterval && accessor.allUnlocked && accessor.allUnlimitedBulk }
+      collapseDisplay: {
+        get: () =>
+          accessor.allMaxedInterval &&
+          accessor.allUnlocked &&
+          accessor.allUnlimitedBulk,
+      },
     });
     return accessor;
   }

@@ -1,6 +1,5 @@
-export
-default {
-  name: "SelectNotationDropdown",
+export default {
+  name: 'SelectNotationDropdown',
   computed: {
     notations: () => Notations.all,
   },
@@ -17,5 +16,5 @@ default {
       </div>
     </div>
   </div>
-  `
-}
+  `,
+};

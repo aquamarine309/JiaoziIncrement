@@ -1,4 +1,4 @@
-import { IntervaledAutobuyerState } from "./autobuyer.js";
+import { IntervaledAutobuyerState } from './autobuyer.js';
 
 export class FactoryAutobuyerState extends IntervaledAutobuyerState {
   get tier() {
@@ -38,7 +38,11 @@ export class FactoryAutobuyerState extends IntervaledAutobuyerState {
   }
 
   get canTick() {
-    return Factories.canAutobuy() && this.factory.isAvailableForPurchase && super.canTick;
+    return (
+      Factories.canAutobuy() &&
+      this.factory.isAvailableForPurchase &&
+      super.canTick
+    );
   }
 
   tick() {
@@ -46,8 +50,16 @@ export class FactoryAutobuyerState extends IntervaledAutobuyerState {
     this.factory.buyMax(true);
   }
 
-  static get entryCount() { return 9; }
-  static get autobuyerGroupName() { return $t("factory"); }
-  static get isActive() { return player.auto.factories.isActive; }
-  static set isActive(value) { player.auto.factories.isActive = value; }
+  static get entryCount() {
+    return 9;
+  }
+  static get autobuyerGroupName() {
+    return $t('factory');
+  }
+  static get isActive() {
+    return player.auto.factories.isActive;
+  }
+  static set isActive(value) {
+    player.auto.factories.isActive = value;
+  }
 }

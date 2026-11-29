@@ -1,14 +1,17 @@
-import CostDisplay from "../../CostDisplay.js";
-import EffectDisplay from "../../EffectDisplay.js";
-import HintText from "../../HintText.js";
-
+/**
+ * Wrapper shop button: shows the current and next Maker multiplier, the price
+ * and the free wrappers granted by collections. Clicking buys the maximum.
+ */
+import CostDisplay from '../../CostDisplay.js';
+import EffectDisplay from '../../EffectDisplay.js';
+import HintText from '../../HintText.js';
 
 export default {
-  name: "WrapperButton",
+  name: 'WrapperButton',
   components: {
     EffectDisplay,
     CostDisplay,
-    HintText
+    HintText,
   },
   data() {
     return {
@@ -19,46 +22,48 @@ export default {
       isAffordable: false,
       freeAmount: 0,
       hasTutorial: false,
-      unlcokedText: "",
+      unlcokedText: '',
       totalAmount: 0,
-      name: ""
+      name: '',
     };
   },
   computed: {
     classObject() {
       return {
-        "o-wrapper-btn": true,
-        "o-wrapper-btn--available": this.canBeBought && this.isAffordable,
-        "tutorial--glow": this.canBeBought && this.isAffordable && this.hasTutorial,
-      }
+        'o-wrapper-btn': true,
+        'o-wrapper-btn--available': this.canBeBought && this.isAffordable,
+        'tutorial--glow':
+          this.canBeBought && this.isAffordable && this.hasTutorial,
+      };
     },
     config() {
       return {
         effect: this.base.pow(this.amount + this.freeAmount),
-        formatEffect: value => formatX(value, 2, 3),
+        formatEffect: (value) => formatX(value, 2, 3),
         cost: this.cost,
-        formatCost: value => format(value, 2)
-      }
+        formatCost: (value) => format(value, 2),
+      };
     },
     nextEffectConfig() {
       return {
         effect: this.base.pow(this.amount + this.freeAmount + 1),
-        formatEffect: value => formatX(value, 2, 3),
-      }
+        formatEffect: (value) => formatX(value, 2, 3),
+      };
     },
     amountText() {
       if (this.freeAmount > 0) {
         if (this.amount === 0) {
-          return format(this.freeAmount, 2, 2)
+          return format(this.freeAmount, 2, 2);
         }
-        return `${formatInt(this.amount)} + ${format(this.freeAmount, 2, 2)} = ${format(this.amount + this.freeAmount, 2, 2)}`
+        return `${formatInt(this.amount)} + ${format(this.freeAmount, 2, 2)} = ${format(this.amount + this.freeAmount, 2, 2)}`;
       }
-      return formatInt(this.amount)
-    }
+      return formatInt(this.amount);
+    },
   },
   methods: {
+    /** Refreshes cost, multiplier and availability every frame. */
     update() {
-      this.name  = Wrapper.name;
+      this.name = Wrapper.name;
       this.canBeBought = Wrapper.canBeBought;
       this.amount = Wrapper.amount;
       this.freeAmount = Wrapper.freeAmount;
@@ -71,7 +76,7 @@ export default {
     },
     purchase() {
       buyMaxWrapper();
-    }
+    },
   },
   template: `
   <div>
@@ -108,5 +113,5 @@ export default {
       />
   </button>
 </div>
-  `
+  `,
 };

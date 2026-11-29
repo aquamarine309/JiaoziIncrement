@@ -1,11 +1,11 @@
 import CollectionGrid from './CollectionGrid.js';
-import CollectionPresetSingle from "./CollectionPresetSingle.js";
+import CollectionPresetSingle from './CollectionPresetSingle.js';
 
 export default {
   name: 'CollectionsTab',
   components: {
     CollectionGrid,
-    CollectionPresetSingle
+    CollectionPresetSingle,
   },
   data() {
     return {
@@ -18,12 +18,12 @@ export default {
       showPresets: false,
       amplificationUnlocked: false,
       amplificationPoints: 0,
-      totalAmplificationPoints: 0
-    }
+      totalAmplificationPoints: 0,
+    };
   },
   methods: {
     update() {
-      this.collectedCount = this.collections.countWhere(v => v.isUnlocked);
+      this.collectedCount = this.collections.countWhere((v) => v.isUnlocked);
       this.needReset = player.needResetCols;
       this.activeAmount = Collections.activeAmount;
       this.maxActiveAmount = Collections.maxActiveAmount;
@@ -38,7 +38,7 @@ export default {
     },
     updatePresets() {
       this.presets = CollectionPresets.all.concat([undefined]);
-    }
+    },
   },
   created() {
     this.on$(GAME_EVENT.UPDATE_COLLECTION_PRESETS_AFTER, this.updatePresets);
@@ -53,12 +53,12 @@ export default {
     btnStyle() {
       return {
         'o-col-reset-btn': true,
-        'o-col-reset-btn--active': this.needReset
-      }
+        'o-col-reset-btn--active': this.needReset,
+      };
     },
     inf() {
-      return quantify($t("jiaozi"), Number.MAX_VALUE, 2, 0, formatPostBreak);
-    }
+      return quantify($t('jiaozi'), Number.MAX_VALUE, 2, 0, formatPostBreak);
+    },
   },
   template: `
     <div>
@@ -69,8 +69,8 @@ export default {
       <p>
         {{ $t("collInfo", [quantifyInt($t("collection"), maxActiveAmount), formatInt(activeAmount)]) }}
       </p>
-      <p v-if="amplificationUnlocked">你有 <span class="c-amplification-points-amount">{{ formatInt(amplificationPoints) }}</span> 个增幅点数 (共有 {{ formatInt(totalAmplificationPoints) }} 个)</p>
-      <p v-if="amplificationUnlocked">(下个版本更新增幅点数的获取方法，请稍等)</p>
+      <p v-if="amplificationUnlocked">{{ $t('ui_tab_amplification_points_prefix') }}<span class="c-amplification-points-amount">{{ formatInt(amplificationPoints) }}</span>{{ $t('ui_tab_amplification_points_suffix', [formatInt(totalAmplificationPoints)]) }}</p>
+      <p v-if="amplificationUnlocked">{{ $t('ui_tab_amplification_points_todo') }}</p>
       <p v-if="!steamer">
         {{ $t("collSteamerTip", [inf]) }}
       </p>
@@ -110,5 +110,5 @@ export default {
         </div>
       </div>
     </div>
-  `
-}
+  `,
+};

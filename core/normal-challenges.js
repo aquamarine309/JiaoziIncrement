@@ -1,5 +1,5 @@
-import { GameMechanicState } from "./game-mechanics/index.js";
-import { DC } from "./constants.js"
+import { GameMechanicState } from './game-mechanics/index.js';
+import { DC } from './constants.js';
 
 class NormalChallengeRewardState extends GameMechanicState {
   constructor(config, challenge) {
@@ -52,7 +52,13 @@ class NormalChallengeState extends GameMechanicState {
       player.auto.wrapper.isActive = true;
       player.auto.wrapper.mode = AUTOBUYER_MODE.BUY_MAX;
     }
-    if (this.id === 4 || (this.id === 5 && Collections.all.some(v => v.id >= 6 && v.id <= 8 && v.isActive)) || (this.id === 7 && Collections.activeAmount > 1)) resetCollectionsSelect()
+    if (
+      this.id === 4 ||
+      (this.id === 5 &&
+        Collections.all.some((v) => v.id >= 6 && v.id <= 8 && v.isActive)) ||
+      (this.id === 7 && Collections.activeAmount > 1)
+    )
+      resetCollectionsSelect();
     player.break = true;
   }
 
@@ -64,7 +70,7 @@ class NormalChallengeState extends GameMechanicState {
     player.challenge.normal.completedBits |= 1 << this.id;
     if (player.options.updateCollectionSetAfterChallenge) {
       this.activeBits = player.colActiveBits;
-    };
+    }
     EventHub.logic.dispatch(GAME_EVENT.NORMAL_CHALLENGE_COMPLETED);
   }
 
@@ -73,7 +79,7 @@ class NormalChallengeState extends GameMechanicState {
   }
 
   get goal() {
-    return Decimal.NUMBER_MAX_VALUE
+    return Decimal.NUMBER_MAX_VALUE;
   }
 
   /**
@@ -88,7 +94,8 @@ class NormalChallengeState extends GameMechanicState {
     if (bestTimes[this.id - 1] <= player.records.thisSteamer.time) {
       return;
     }
-    player.challenge.normal.bestTimes[this.id - 1] = player.records.thisSteamer.time;
+    player.challenge.normal.bestTimes[this.id - 1] =
+      player.records.thisSteamer.time;
     GameCache.normalChallengeTimeSum.invalidate();
   }
 
@@ -102,18 +109,21 @@ class NormalChallengeState extends GameMechanicState {
  * @param {number} id
  * @return {NormalChallengeState}
  */
-export const NormalChallenge = NormalChallengeState.createAccessor(GameDatabase.challenges.normal);
+export const NormalChallenge = NormalChallengeState.createAccessor(
+  GameDatabase.challenges.normal,
+);
 
 /**
  * @returns {NormalChallengeState}
  */
-Object.defineProperty(NormalChallenge, "current", {
-  get: () => (player.challenge.normal.current > 0
-    ? NormalChallenge(player.challenge.normal.current)
-    : undefined),
+Object.defineProperty(NormalChallenge, 'current', {
+  get: () =>
+    player.challenge.normal.current > 0
+      ? NormalChallenge(player.challenge.normal.current)
+      : undefined,
 });
 
-Object.defineProperty(NormalChallenge, "isRunning", {
+Object.defineProperty(NormalChallenge, 'isRunning', {
   get: () => NormalChallenge.current !== undefined,
 });
 
@@ -132,10 +142,10 @@ export const NormalChallenges = {
    * @returns {NormalChallengeState[]}
    */
   get completed() {
-    return NormalChallenges.all.filter(c => c.isCompleted);
+    return NormalChallenges.all.filter((c) => c.isCompleted);
   },
 
   get requirement() {
     return DC.E_YEAR;
-  }
+  },
 };

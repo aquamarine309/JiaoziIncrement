@@ -1,30 +1,35 @@
-import CostDisplay from "../../CostDisplay.js";
-import DescriptionDisplay from "../../DescriptionDisplay.js";
-import EffectDisplay from "../../EffectDisplay.js";
-import CustomizeableTooltip from "../../CustomizeableTooltip.js";
+/**
+ * Button for one simulation upgrade. Handles both permanent ("preview")
+ * upgrades bought with Cores and rebuyable ("review") upgrades bought with
+ * Energy, including unlocking, costs and a time-to-afford tooltip.
+ */
+import CostDisplay from '../../CostDisplay.js';
+import DescriptionDisplay from '../../DescriptionDisplay.js';
+import EffectDisplay from '../../EffectDisplay.js';
+import CustomizeableTooltip from '../../CustomizeableTooltip.js';
 
 export default {
-  name: "SimulationUpgradeButton",
+  name: 'SimulationUpgradeButton',
   components: {
     DescriptionDisplay,
     EffectDisplay,
     CostDisplay,
-    CustomizeableTooltip
+    CustomizeableTooltip,
   },
   props: {
     upgrade: {
       type: Object,
-      required: true
+      required: true,
     },
     rebuyable: {
       type: Boolean,
       required: false,
-      default: false
+      default: false,
     },
     currency: {
       type: String,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -35,10 +40,11 @@ export default {
       showTooltip: false,
       isLocked: false,
       canUnlock: false,
-      requirement: ""
-    }
+      requirement: '',
+    };
   },
   methods: {
+    /** Refreshes state and estimates how long until an energy upgrade is affordable. */
     update() {
       this.isAvailable = this.upgrade.canBeBought;
       this.isBought = this.upgrade.isBought;
@@ -47,7 +53,9 @@ export default {
       this.canUnlock = this.upgrade.canUnlock;
       this.requirement = this.upgrade.requirement;
       if (this.rebuyable && !this.isAvailable && this.power.gt(0)) {
-        this.timeToGain = this.upgrade.cost.minus(Currency.energy.value).div(this.power);
+        this.timeToGain = this.upgrade.cost
+          .minus(Currency.energy.value)
+          .div(this.power);
       }
     },
     purchase() {
@@ -56,7 +64,7 @@ export default {
       } else {
         this.upgrade.purchase();
       }
-    }
+    },
   },
   computed: {
     config() {
@@ -64,25 +72,31 @@ export default {
     },
     btnClass() {
       return {
-        "o-simulation-upgrade": true,
-        "o-simulation-upgrade--available": this.isAvailable || this.canUnlock,
-        "o-simulation-upgrade--bought": this.isBought
-      }
+        'o-simulation-upgrade': true,
+        'o-simulation-upgrade--available': this.isAvailable || this.canUnlock,
+        'o-simulation-upgrade--bought': this.isBought,
+      };
     },
     costName() {
       return $t(this.currency);
     },
     timeEstimate() {
-      if (this.isAvailable) return "";
+      if (this.isAvailable) return '';
       if (!this.rebuyable) {
-        return `还差 ${quantify($t("core"), this.config.cost - Currency.cores.value.toNumber() + 15)}`
+        return $t('ui_tab_sim_upgrade_cores_short', [
+          quantify(
+            $t('core'),
+            this.config.cost - Currency.cores.value.toNumber() + 15,
+          ),
+        ]);
       }
-      if (this.power.lte(0) || this.timeToGain.gte(Decimal.NUMBER_MAX_VALUE)) return "不可购买";
+      if (this.power.lte(0) || this.timeToGain.gte(Decimal.NUMBER_MAX_VALUE))
+        return $t('ui_tab_sim_upgrade_unavailable');
       return TimeSpan.fromSeconds(this.timeToGain.toNumber()).toStringShort();
     },
     requirementText() {
-      return `${$t("requirement")}: ${this.requirement}`
-    }
+      return `${$t('requirement')}: ${this.requirement}`;
+    },
   },
   template: `
     <button
@@ -110,7 +124,7 @@ export default {
         :name="costName"
         unit=""
       />
-      <p v-if="canUnlock">点击以解锁升级</p>
+      <p v-if="canUnlock">{{ $t('ui_tab_sim_upgrade_click_unlock') }}</p>
     </button>
-  `
-}
+  `,
+};

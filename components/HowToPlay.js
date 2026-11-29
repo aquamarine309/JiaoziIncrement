@@ -1,22 +1,21 @@
-export
-default {
-  name: "HowToPlay",
+export default {
+  name: 'HowToPlay',
   data() {
     return {
-      hasTutorial: false
+      hasTutorial: false,
     };
   },
   computed: {
     h2pClassObject() {
       return {
-        "o-tab-btn l-help-me": true,
+        'o-tab-btn l-help-me': true,
       };
     },
     topMargin() {
       return {
-        "margin-top": "1rem",
+        'margin-top': '1rem',
       };
-    }
+    },
   },
   methods: {
     update() {
@@ -24,7 +23,7 @@ default {
     },
     showH2P() {
       Modal.h2p.show();
-    }
+    },
   },
   template: `
     <div>
@@ -36,5 +35,5 @@ default {
         ?
       </div>
     </div>
-  `
-}
+  `,
+};

@@ -1,14 +1,20 @@
+/**
+ * The big "tap to wrap dumplings" button on the Maker tab.
+ *
+ * One click adds `gainedMakeJiaozi()` Jiaozi. The shown `(+N)` is the gain for
+ * the current tick and is 0 until the first Maker produces something.
+ */
 import PrimaryButton from '../../PrimaryButton.js';
 
 export default {
   name: 'BaoJiaoZaButton',
   components: {
-    PrimaryButton
+    PrimaryButton,
   },
   data() {
     return {
-      howMany: new Decimal(0)
-    }
+      howMany: new Decimal(0),
+    };
   },
   methods: {
     make() {
@@ -16,7 +22,7 @@ export default {
     },
     update() {
       this.howMany = gainedMakeJiaozi();
-    }
+    },
   },
   template: `
     <PrimaryButton
@@ -25,5 +31,5 @@ export default {
     >
       {{ $t("bao") }}(+{{ format(howMany, 2) }})
     </PrimaryButton>
-  `
-}
+  `,
+};

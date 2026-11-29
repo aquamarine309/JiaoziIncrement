@@ -1,14 +1,13 @@
-import SliderComponent from "../../SliderComponent.js";
+import SliderComponent from '../../SliderComponent.js';
 
-export
-default {
-  name: "UpdateRateSlider",
+export default {
+  name: 'UpdateRateSlider',
   components: {
-    SliderComponent
+    SliderComponent,
   },
   data() {
     return {
-      updateRate: 0
+      updateRate: 0,
     };
   },
   computed: {
@@ -17,10 +16,10 @@ default {
         min: 33,
         max: 200,
         interval: 1,
-        width: "100%",
-        tooltip: false
+        width: '100%',
+        tooltip: false,
       };
-    }
+    },
   },
   methods: {
     update() {
@@ -30,7 +29,7 @@ default {
       this.updateRate = value;
       player.options.updateRate = this.updateRate;
       GameOptions.refreshUpdateRate();
-    }
+    },
   },
   template: `
   <div class="o-primary-btn o-primary-btn--option o-primary-btn--slider l-options-grid__button">
@@ -42,5 +41,5 @@ default {
       @input="adjustSliderValue($event)"
     />
   </div>
-  `
-}
+  `,
+};

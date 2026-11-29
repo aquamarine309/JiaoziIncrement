@@ -1,4 +1,4 @@
-import { UpgradeableAutobuyerState } from "./autobuyer.js";
+import { UpgradeableAutobuyerState } from './autobuyer.js';
 
 export class SaleAutobuyerState extends UpgradeableAutobuyerState {
   get data() {
@@ -6,7 +6,7 @@ export class SaleAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   get name() {
-    return "sale";
+    return 'sale';
   }
 
   get isUnlocked() {
@@ -14,7 +14,7 @@ export class SaleAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   get canBeUpgraded() {
-    return true
+    return true;
   }
 
   get baseInterval() {
@@ -30,7 +30,7 @@ export class SaleAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   get hasAdditionalModes() {
-    return true
+    return true;
   }
 
   get increaseWithMult() {

@@ -1,22 +1,43 @@
-import { DC } from "./constants.js";
-import FullScreenAnimationHandler from "./full-screen-animation-handler.js";
+/**
+ * Steamer (蒸笼): the first prestige layer.
+ *
+ * Fixing the steamer ends the current run and awards Steamer Coins (SC) based
+ * on the run's peak Jiaozi (`player.records.thisSteamer.maxJiaozi`). SC are
+ * spent on the upgrades defined in
+ * `core/secret-formula/steamer/steamer-upgrades.js`.
+ */
+import { DC } from './constants.js';
+import FullScreenAnimationHandler from './full-screen-animation-handler.js';
 
+/** Manual "fix steamer" entry point, with an optional confirmation modal. */
 export function manualSteamerRequest() {
   if (!Player.canFixSteamer) return;
-  if (player.options.confirmations.steamer && !PlayerProgress.steamerUnlocked()) {
+  if (
+    player.options.confirmations.steamer &&
+    !PlayerProgress.steamerUnlocked()
+  ) {
     Modal.steamer.show();
   } else {
     steamerRequest();
   }
 }
 
+/** Plays the full-screen steamer animation. */
 export function steamerAnimation() {
-  FullScreenAnimationHandler.display("steamer", 2);
+  FullScreenAnimationHandler.display('steamer', 2);
 }
 
+/**
+ * Requests a steamer reset, optionally playing the animation first.
+ * @param {boolean} [animation=true] whether to animate before resetting
+ */
 export function steamerRequest(animation = true) {
   if (!Player.canFixSteamer) return;
-  if (animation && player.options.animations.steamer && !FullScreenAnimationHandler.isDisplaying) {
+  if (
+    animation &&
+    player.options.animations.steamer &&
+    !FullScreenAnimationHandler.isDisplaying
+  ) {
     steamerAnimation();
     setTimeout(() => steamerReset(), 1000);
   } else {
@@ -24,6 +45,11 @@ export function steamerRequest(animation = true) {
   }
 }
 
+/**
+ * Performs the steamer reset itself: grants rewards (unless suppressed) and
+ * resets the run through `steamerResetValues()`.
+ * @param {boolean} [hasReward=true] false skips the reset and only updates UI
+ */
 export function steamerReset(hasReward = true) {
   if (!Player.canFixSteamer && hasReward) return;
   EventHub.dispatch(GAME_EVENT.FIX_STEAMER_BEFORE);
@@ -34,20 +60,35 @@ export function steamerReset(hasReward = true) {
   EventHub.dispatch(GAME_EVENT.FIX_STEAMER_AFTER);
 }
 
+/**
+ * Product of every multiplier that applies to the Steamer Coin reward
+ * (steamer upgrades and the salt mixture).
+ * @returns {Decimal}
+ */
 export function totalSCMult() {
   let mult = DC.D1;
   mult = mult.timesEffectsOf(
     SteamerUpgrade.scMult,
     SteamerUpgrade.coinMult,
-    MixtureTypes.salt
-  )
+    MixtureTypes.salt,
+  );
   return mult;
 }
 
+/**
+ * Steamer Coins awarded by the current run.
+ *
+ * Before breaking the game the reward is a flat 1; afterwards it follows a
+ * `log10(maxJiaozi) / 308 - 0.8` exponent curve so each order of magnitude of
+ * peak Jiaozi gives diminishing but permanent progress.
+ * @returns {Decimal} floored SC amount
+ */
 export function gainedSteamerCoins() {
   const div = 308;
   const jiaozi = player.records.thisSteamer.maxJiaozi;
-  let sc = player.break ? Decimal.pow10(jiaozi.log10() / div - 0.8) : new Decimal(308 / div);
+  let sc = player.break
+    ? Decimal.pow10(jiaozi.log10() / div - 0.8)
+    : new Decimal(308 / div);
   sc = sc.times(totalSCMult());
   return sc.floor();
 }
@@ -62,11 +103,15 @@ function gainedSteamerCount() {
 function giveSteamerRewards() {
   Currency.steamerCoins.add(gainedSteamerCoins());
   steamerTabChange(!PlayerProgress.steamerUnlocked());
-   player.records.bestSteamer.time =
-   Math.min(player.records.bestSteamer.time, player.records.thisSteamer.time);
-   player.records.bestSteamer.realTime =
-   Math.min(player.records.bestSteamer.realTime, player.records.thisSteamer.realTime);
-   Currency.steamerCount.add(gainedSteamerCount());
+  player.records.bestSteamer.time = Math.min(
+    player.records.bestSteamer.time,
+    player.records.thisSteamer.time,
+  );
+  player.records.bestSteamer.realTime = Math.min(
+    player.records.bestSteamer.realTime,
+    player.records.thisSteamer.realTime,
+  );
+  Currency.steamerCount.add(gainedSteamerCount());
 }
 
 function steamerResetValues() {
@@ -80,7 +125,7 @@ function steamerResetValues() {
   Stuffing.amount = 0;
   Currency.bigResetCount.reset();
 
-  const allChallenge = NormalChallenges.all.every(c => c.isCompleted);
+  const allChallenge = NormalChallenges.all.every((c) => c.isCompleted);
   if (allChallenge || SimulationMilestone.qols.isReached) return;
   player.collections = Array.repeat(0, 9);
   player.totalColls = 0;
@@ -113,15 +158,25 @@ function steamerUpdateStatistics() {
   player.records.thisBigReset.maxMoney = DC.D0;
   player.maxResetJiaozi = DC.D0;
   resetChallengeStuff();
-  if (!SteamerUpgrade.keepCollections.isEffectActive || player.needResetCols || (Collections.activeAmount > Collections.maxActiveAmount)) {
+  if (
+    !SteamerUpgrade.keepCollections.isEffectActive ||
+    player.needResetCols ||
+    Collections.activeAmount > Collections.maxActiveAmount
+  ) {
     resetCollectionsSelect();
   }
 }
 
+/** Steamer reset triggered from the challenge UI. */
 export function steamerChall() {
-  steamerReset(Player.canFixSteamer)
+  steamerReset(Player.canFixSteamer);
 }
 
+/**
+ * Chooses the tab shown after a steamer reset and finishes the current
+ * challenge, if any.
+ * @param {boolean} first true when the player just unlocked the steamer
+ */
 function steamerTabChange(first) {
   const earlyGame = player.records.bestSteamer.time > 60000 && !player.break;
   const inChallenge = Player.isInNormalChallenge;

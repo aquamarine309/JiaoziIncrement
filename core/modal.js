@@ -1,20 +1,20 @@
-import MessageModal from '../components/modals/MessageModal.js'
-import HardResetModal from "../components/modals/prestige/HardResetModal.js";
-import ImportSaveModal from "../components/modals/ImportSaveModal.js";
-import HotkeysModal from "../components/modals/options/HotkeysModal.js";
-import BackupWindowModal from "../components/modals/options/BackupWindowModal.js";
-import LoadGameModal from "../components/modals/LoadGameModal.js";
-import SteamerModal from "../components/modals/prestige/SteamerModal.js"
-import ConfirmationOptionsModal from "../components/modals/options/ConfirmationOptionsModal.js";
-import AnimationOptionsModal from "../components/modals/options/AnimationOptionsModal.js";
-import H2PModal from "../components/modals/H2PModal.js";
-import BreakInfinityModal from "../components/modals/BreakInfinityModal.js";
-import AwayProgressModal from "../components/modals/AwayProgressModal.js";
-import NotationModal from "../components/modals/options/NotationModal.js"
-import HiddenTabsModal from "../components/modals/options/hidden-tabs/HiddenTabsModal.js";
-import AwayProgressOptionsModal from "../components/modals/options/AwayProgressOptionsModal.js";
-import InfoDisplayOptionsModal from "../components/modals/options/InfoDisplayOptionsModal.js";
-import LoseMilestoneModal from "../components/modals/LoseMilestoneModal.js";
+import MessageModal from '../components/modals/MessageModal.js';
+import HardResetModal from '../components/modals/prestige/HardResetModal.js';
+import ImportSaveModal from '../components/modals/ImportSaveModal.js';
+import HotkeysModal from '../components/modals/options/HotkeysModal.js';
+import BackupWindowModal from '../components/modals/options/BackupWindowModal.js';
+import LoadGameModal from '../components/modals/LoadGameModal.js';
+import SteamerModal from '../components/modals/prestige/SteamerModal.js';
+import ConfirmationOptionsModal from '../components/modals/options/ConfirmationOptionsModal.js';
+import AnimationOptionsModal from '../components/modals/options/AnimationOptionsModal.js';
+import H2PModal from '../components/modals/H2PModal.js';
+import BreakInfinityModal from '../components/modals/BreakInfinityModal.js';
+import AwayProgressModal from '../components/modals/AwayProgressModal.js';
+import NotationModal from '../components/modals/options/NotationModal.js';
+import HiddenTabsModal from '../components/modals/options/hidden-tabs/HiddenTabsModal.js';
+import AwayProgressOptionsModal from '../components/modals/options/AwayProgressOptionsModal.js';
+import InfoDisplayOptionsModal from '../components/modals/options/InfoDisplayOptionsModal.js';
+import LoseMilestoneModal from '../components/modals/LoseMilestoneModal.js';
 
 let nextModalID = 0;
 export class Modal {
@@ -35,12 +35,14 @@ export class Modal {
     let shouldClose = false;
     for (const prestige of prestigeOrder) {
       if (prestige === closeEvent) shouldClose = true;
-      if (shouldClose) EventHub.ui.on(prestige, () => this.removeFromQueue(), this._component);
+      if (shouldClose)
+        EventHub.ui.on(prestige, () => this.removeFromQueue(), this._component);
     }
 
     // In a few cases we want to trigger a close based on a non-prestige event, so if the specified event wasn't in
     // the prestige array above, we just add it on its own
-    if (!shouldClose) EventHub.ui.on(closeEvent, () => this.removeFromQueue(), this._component);
+    if (!shouldClose)
+      EventHub.ui.on(closeEvent, () => this.removeFromQueue(), this._component);
   }
 
   show(modalConfig) {
@@ -48,7 +50,8 @@ export class Modal {
     this._uniqueID = nextModalID++;
     this._props = Object.assign({}, modalConfig || {});
     if (this._closeEvent) this.applyCloseListeners(this._closeEvent);
-    if (modalConfig?.closeEvent) this.applyCloseListeners(modalConfig.closeEvent);
+    if (modalConfig?.closeEvent)
+      this.applyCloseListeners(modalConfig.closeEvent);
 
     const modalQueue = ui.view.modal.queue;
     // Add this modal to the front of the queue and sort based on priority to ensure priority is maintained.
@@ -74,7 +77,9 @@ export class Modal {
 
   removeFromQueue() {
     EventHub.ui.offAll(this._component);
-    ui.view.modal.queue = ui.view.modal.queue.filter(m => m._uniqueID !== this._uniqueID);
+    ui.view.modal.queue = ui.view.modal.queue.filter(
+      (m) => m._uniqueID !== this._uniqueID,
+    );
     if (ui.view.modal.queue.length === 0) ui.view.modal.current = undefined;
     else ui.view.modal.current = ui.view.modal.queue[0];
   }
@@ -125,7 +130,7 @@ class TimeModal extends Modal {
   }
 }
 
-Modal.message = new class extends Modal {
+Modal.message = new (class extends Modal {
   show(text, props = {}, messagePriority = 0) {
     if (!GameUI.initialized) return;
     // It might be zero, so explicitly check for undefined
@@ -145,10 +150,10 @@ Modal.message = new class extends Modal {
     this.currPriority = undefined;
     Modal.hide();
   }
-}(MessageModal, 2);
+})(MessageModal, 2);
 
 Modal.hardReset = new Modal(HardResetModal, 1);
-Modal.import = new Modal(ImportSaveModal, 1)
+Modal.import = new Modal(ImportSaveModal, 1);
 Modal.hotkeys = new Modal(HotkeysModal);
 Modal.backupWindows = new Modal(BackupWindowModal, 1);
 Modal.loadGame = new Modal(LoadGameModal);
@@ -156,7 +161,11 @@ Modal.steamer = new Modal(SteamerModal, 1);
 Modal.confirmationOptions = new Modal(ConfirmationOptionsModal);
 Modal.animationOptions = new Modal(AnimationOptionsModal);
 Modal.h2p = new Modal(H2PModal);
-Modal.breakInfinity = new Modal(BreakInfinityModal, 1, GAME_EVENT.CONCLUDE_RESET_AFTER);
+Modal.breakInfinity = new Modal(
+  BreakInfinityModal,
+  1,
+  GAME_EVENT.CONCLUDE_RESET_AFTER,
+);
 Modal.awayProgress = new Modal(AwayProgressModal);
 Modal.notation = new Modal(NotationModal);
 Modal.hiddenTabs = new Modal(HiddenTabsModal);

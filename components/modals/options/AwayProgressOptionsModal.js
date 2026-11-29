@@ -1,8 +1,8 @@
-import AwayProgressOptionsEntry from "./AwayProgressOptionsEntry.js";
-import ModalWrapperOptions from "./ModalWrapperOptions.js";
+import AwayProgressOptionsEntry from './AwayProgressOptionsEntry.js';
+import ModalWrapperOptions from './ModalWrapperOptions.js';
 
 export default {
-  name: "AwayProgressOptionsModal",
+  name: 'AwayProgressOptionsModal',
   components: {
     AwayProgressOptionsEntry,
     ModalWrapperOptions,
@@ -12,8 +12,8 @@ export default {
       return AwayProgressTypes.showOption;
     },
     note() {
-      return $t("awayProgressNote");
-    }
+      return $t('awayProgressNote');
+    },
   },
   template: `
   <ModalWrapperOptions class="l-wrapper-apom">
@@ -29,5 +29,5 @@ export default {
     </div>
     {{ note }}
   </ModalWrapperOptions>
-  `
-}
+  `,
+};

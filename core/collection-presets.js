@@ -37,11 +37,15 @@ export class CollectionPreset {
 
   load(slient = true) {
     if (player.colActiveBits > 0) return;
-    const collections = []
-    for (let i = 0; i < 9 && collections.length <= Collections.maxActiveAmount; i++) {
+    const collections = [];
+    for (
+      let i = 0;
+      i < 9 && collections.length <= Collections.maxActiveAmount;
+      i++
+    ) {
       if ((this.activeBits & (1 << i)) !== 0) collections.push(Collection[i]);
     }
-    collections.forEach(c => c.activate());
+    collections.forEach((c) => c.activate());
   }
 }
 
@@ -58,13 +62,13 @@ export const CollectionPresets = {
   add() {
     const presets = player.collectionPresets;
     presets.push({
-      name: $t("name"),
-      activeBits: 0
+      name: $t('name'),
+      activeBits: 0,
     });
     this.update();
   },
   update() {
     GameCache.collectionPresets.invalidate();
     EventHub.ui.dispatch(GAME_EVENT.UPDATE_COLLECTION_PRESETS_AFTER);
-  }
-}
+  },
+};

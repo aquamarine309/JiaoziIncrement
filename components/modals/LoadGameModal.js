@@ -1,16 +1,16 @@
-import LoadGameEntry from "./LoadGameEntry.js";
-import ModalWrapperOptions from "./options/ModalWrapperOptions.js";
+import LoadGameEntry from './LoadGameEntry.js';
+import ModalWrapperOptions from './options/ModalWrapperOptions.js';
 
 export default {
-  name: "LoadGameModal",
+  name: 'LoadGameModal',
   components: {
     ModalWrapperOptions,
-    LoadGameEntry
+    LoadGameEntry,
   },
   template: `
     <ModalWrapperOptions>
       <template #header>
-        选择存档
+        {{ $t('ui_modal_load_game_header') }}
       </template>
       <LoadGameEntry
       v-for="id in 3"
@@ -18,5 +18,5 @@ export default {
       :save-id="id - 1"
       class="c-entry-border"
       />
-    </ModalWrapperOptions>`
-}
+    </ModalWrapperOptions>`,
+};

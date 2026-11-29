@@ -1,8 +1,8 @@
-import AwayProgressEntry from "./AwayProgressEntry.js";
-import ModalWrapper from "./ModalWrapper.js";
+import AwayProgressEntry from './AwayProgressEntry.js';
+import ModalWrapper from './ModalWrapper.js';
 
 export default {
-  name: "AwayProgressModal",
+  name: 'AwayProgressModal',
   components: {
     AwayProgressEntry,
     ModalWrapper,
@@ -28,23 +28,21 @@ export default {
   },
   computed: {
     nothingHappened() {
-      return Theme.current()
-        .name === "S9";
+      return Theme.current().name === 'S9';
     },
     offlineStats() {
       return AwayProgressTypes.appearsInAwayModal;
     },
     headerText() {
-      const timeDisplay = TimeSpan.fromSeconds(this.seconds)
-        .toString();
+      const timeDisplay = TimeSpan.fromSeconds(this.seconds).toString();
       if (this.nothingHappened || !this.somethingHappened) {
-        return $t("away_header_nothing", [timeDisplay]);
+        return $t('away_header_nothing', [timeDisplay]);
       }
-      return $t("away_header", [timeDisplay]);
+      return $t('away_header', [timeDisplay]);
     },
     tip() {
-      return $t("away_tip");
-    }
+      return $t('away_tip');
+    },
   },
   template: `
   <ModalWrapper class="c-modal-away-progress">
@@ -66,5 +64,5 @@ export default {
     </div>
     <span v-if="!nothingHappened && somethingHappened">{{ tip }}</span>
   </ModalWrapper>
-  `
-}
+  `,
+};

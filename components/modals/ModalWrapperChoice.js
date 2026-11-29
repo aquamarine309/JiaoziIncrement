@@ -1,50 +1,51 @@
-import ModalCloseButton from "./ModalCloseButton.js";
-import ModalConfirmationCheck from "./ModalConfirmationCheck.js";
-import PrimaryButton from "../PrimaryButton.js";
+import ModalCloseButton from './ModalCloseButton.js';
+import ModalConfirmationCheck from './ModalConfirmationCheck.js';
+import PrimaryButton from '../PrimaryButton.js';
 
 export default {
-  name: "ModalWrapperChoice",
+  name: 'ModalWrapperChoice',
   components: {
     PrimaryButton,
     ModalConfirmationCheck,
-    ModalCloseButton
+    ModalCloseButton,
   },
   props: {
     cancelClass: {
       type: String,
       required: false,
-      default: "o-primary-btn--width-medium c-modal-message__okay-btn"
+      default: 'o-primary-btn--width-medium c-modal-message__okay-btn',
     },
     confirmClass: {
       type: String,
       required: false,
-      default: "o-primary-btn--width-medium c-modal-message__okay-btn c-modal__confirm-btn"
+      default:
+        'o-primary-btn--width-medium c-modal-message__okay-btn c-modal__confirm-btn',
     },
     showCancel: {
       type: Boolean,
       required: false,
-      default: true
+      default: true,
     },
     showConfirm: {
       type: Boolean,
       required: false,
-      default: true
+      default: true,
     },
     option: {
       type: String,
       required: false,
-      default: undefined
+      default: undefined,
     },
     confirmFn: {
       type: Function,
       required: false,
-      default: undefined
+      default: undefined,
     },
     cancelFn: {
       type: Function,
       required: false,
-      default: undefined
-    }
+      default: undefined,
+    },
   },
   created() {
     this.on$(GAME_EVENT.ENTER_PRESSED, this.doConfirm);
@@ -53,20 +54,20 @@ export default {
     doConfirm() {
       if (this.confirmFn) this.confirmFn();
       else {
-        this.$emit("confirm");
+        this.$emit('confirm');
         EventHub.dispatch(GAME_EVENT.CLOSE_MODAL);
       }
     },
     doCancel() {
       if (this.cancelFn) this.cancelFn();
       else {
-        this.$emit("cancel");
+        this.$emit('cancel');
         EventHub.dispatch(GAME_EVENT.CLOSE_MODAL);
       }
     },
     closeModal() {
       EventHub.dispatch(GAME_EVENT.CLOSE_MODAL);
-    }
+    },
   },
   template: `<div class="c-modal-message l-modal-content--centered">
 <span class="c-modal__header">
@@ -94,7 +95,7 @@ v-if="showCancel"
 @click="doCancel"
 >
 <slot name="cancel-text">
-关闭
+{{ $t('ui_modal_close') }}
 </slot>
 </PrimaryButton>
 
@@ -106,9 +107,9 @@ v-if="showConfirm"
 @click="doConfirm"
 >
 <slot name="confirm-text">
-确认
+{{ $t('ui_modal_confirm') }}
 </slot>
 </PrimaryButton>
 </div>
-</div>`
-}
+</div>`,
+};

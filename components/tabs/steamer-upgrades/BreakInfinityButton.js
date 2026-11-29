@@ -1,5 +1,5 @@
 export default {
-  name: "BreakInfinityButton",
+  name: 'BreakInfinityButton',
   data() {
     return {
       isBroken: false,
@@ -10,15 +10,15 @@ export default {
   computed: {
     classObject() {
       return {
-        "o-steamer-upgrade-btn": true,
-        "o-steamer-upgrade-btn--color-2": true,
-        "o-steamer-upgrade-btn--available": this.isUnlocked,
-        "o-steamer-upgrade-btn--unavailable": !this.isUnlocked
+        'o-steamer-upgrade-btn': true,
+        'o-steamer-upgrade-btn--color-2': true,
+        'o-steamer-upgrade-btn--available': this.isUnlocked,
+        'o-steamer-upgrade-btn--unavailable': !this.isUnlocked,
       };
     },
     text() {
-      return this.isBroken ? $t("hasExtended") : $t("extend");
-    }
+      return this.isBroken ? $t('hasExtended') : $t('extend');
+    },
   },
   methods: {
     update() {
@@ -27,7 +27,7 @@ export default {
     },
     clicked() {
       if (!this.isBroken && this.isUnlocked) Modal.breakInfinity.show();
-    }
+    },
   },
   template: `
   <button
@@ -35,5 +35,5 @@ export default {
     @click="clicked"
   >
     {{ text }}
-  </button>`
-}
+  </button>`,
+};

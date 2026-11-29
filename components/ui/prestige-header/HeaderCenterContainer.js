@@ -2,12 +2,12 @@
 // information depending on the UI (tickspeed for Classic, game speed for Modern). Everything but antimatter is
 // removed once Reality is unlocked, to make room for the reality button
 
-import UnlockFactoryAndSimulationButton from "./UnlockFactoryAndSimulationButton.js"
+import UnlockFactoryAndSimulationButton from './UnlockFactoryAndSimulationButton.js';
 
 export default {
-  name: "HeaderCenterContainer",
+  name: 'HeaderCenterContainer',
   components: {
-    UnlockFactoryAndSimulationButton
+    UnlockFactoryAndSimulationButton,
   },
   data() {
     return {
@@ -19,7 +19,7 @@ export default {
       simulationUnlocked: false,
       cores: new Decimal(0),
       showRate: false,
-      rate: new Decimal(0)
+      rate: new Decimal(0),
     };
   },
   methods: {
@@ -67,5 +67,5 @@ export default {
       <div>
         {{ $t("youHave") }} <span class="c-game-header__money">{{ format(money, 2, 1) }}</span> {{ pluralize($t("money"), money) }}{{ $t("stop") }}
       </div>
-    </div>`
-}
+    </div>`,
+};

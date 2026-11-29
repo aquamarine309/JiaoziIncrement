@@ -1,7 +1,7 @@
-import Ui from './ui/Ui.js'
-import GameUiComponentFixed from './GameUiComponentFixed.js'
-import TabComponents from './tabs/index.js'
-import BackgroundAnimations from "./BackgroundAnimations.js";
+import Ui from './ui/Ui.js';
+import GameUiComponentFixed from './GameUiComponentFixed.js';
+import TabComponents from './tabs/index.js';
+import BackgroundAnimations from './BackgroundAnimations.js';
 
 export default {
   name: 'GameUIComponent',
@@ -9,11 +9,11 @@ export default {
     Ui,
     GameUiComponentFixed,
     BackgroundAnimations,
-    ...TabComponents
+    ...TabComponents,
   },
   computed: {
     view() {
-      return this.$viewModel
+      return this.$viewModel;
     },
     page() {
       const subtab = Tabs.current[this.$viewModel.subtab];
@@ -21,7 +21,7 @@ export default {
     },
     themeCss() {
       return `stylesheets/theme-${this.view.theme}.css`;
-    }
+    },
   },
   template: `
     <div
@@ -48,5 +48,5 @@ export default {
     <GameUiComponentFixed />
     <BackgroundAnimations />
     </div>
-  `
-}
+  `,
+};

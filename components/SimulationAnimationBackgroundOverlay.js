@@ -1,21 +1,21 @@
-import ConcludeSimulationButton from "./ConcludeSimulationButton.js";
+import ConcludeSimulationButton from './ConcludeSimulationButton.js';
 
 export default {
-  name: "SimulationAnimationBackgroundOverlay",
+  name: 'SimulationAnimationBackgroundOverlay',
   components: {
-    ConcludeSimulationButton
+    ConcludeSimulationButton,
   },
   computed: {
     errors() {
       return SimulationAnimation.errors;
-    }
+    },
   },
   data() {
     return {
       activeAmount: 0,
       opacity: 0,
-      showBtn: false
-    }
+      showBtn: false,
+    };
   },
   methods: {
     update() {
@@ -23,7 +23,7 @@ export default {
       this.activeAmount = Math.min(Math.floor(state), this.errors.length);
       this.opacity = Math.min(1.2 * state, 1);
       this.showBtn = state > 100;
-    }
+    },
   },
   template: `
   <div
@@ -39,7 +39,7 @@ export default {
       :key="index"
       >
         <i class="fas fa-exclamation-triangle" />
-        正在删除 {{ error }}
+        {{ $t('ui_tab_deleting', [error]) }}
       </div>
     </div>
     <div
@@ -49,5 +49,5 @@ export default {
       <ConcludeSimulationButton />
     </div>
   </div>
-  `
-}
+  `,
+};

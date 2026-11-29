@@ -1,9 +1,9 @@
-import SecretAchievementRow from "./SecretAchievementRow.js";
+import SecretAchievementRow from './SecretAchievementRow.js';
 
 export default {
-  name: "SecretAchievementsTab",
+  name: 'SecretAchievementsTab',
   components: {
-    SecretAchievementRow
+    SecretAchievementRow,
   },
   computed: {
     rows: () => SecretAchievements.allRows,
@@ -18,5 +18,5 @@ export default {
       />
     </div>
   </div>
-  `
-}
+  `,
+};

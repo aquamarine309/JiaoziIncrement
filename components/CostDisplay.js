@@ -1,37 +1,37 @@
-import { isDecimal, isFunction, isNumber } from "../type-check.js";
+import { isDecimal, isFunction, isNumber } from '../type-check.js';
 
 /* eslint-disable no-empty-function */
 export default {
-  name: "CostDisplay",
+  name: 'CostDisplay',
   props: {
     config: {
       type: Object,
       required: false,
-      default: undefined
+      default: undefined,
     },
     br: {
       type: Boolean,
-      required: false
+      required: false,
     },
     name: {
       type: String,
-      required: true
+      required: true,
     },
     label: {
       type: String,
-      default: "cost",
-      required: false
+      default: 'cost',
+      required: false,
     },
     unit: {
       type: String,
       required: false,
-      default: "个"
-    }
+      default: undefined,
+    },
   },
   data() {
     return {
       isVisible: false,
-      cost: 0
+      cost: 0,
     };
   },
   watch: {
@@ -55,14 +55,16 @@ export default {
         }
 
         if (!isFunction(cost)) {
-          throw new Error(`CostDisplay config.cost has unsupported type "${typeof cost}"`);
+          throw new Error(
+            `CostDisplay config.cost has unsupported type "${typeof cost}"`,
+          );
         }
 
         const value = cost();
 
         if (isNumber(value)) {
           this.cost = value;
-          this.updateFunction = () => this.cost = cost();
+          this.updateFunction = () => (this.cost = cost());
           return;
         }
 
@@ -72,22 +74,31 @@ export default {
           return;
         }
 
-        throw new Error(`CostDisplay config.cost is a function which returns` +
-          ` unsupported type "${typeof value}"`);
-      }
-    }
+        throw new Error(
+          `CostDisplay config.cost is a function which returns` +
+            ` unsupported type "${typeof value}"`,
+        );
+      },
+    },
   },
   beforeCreate() {
     this.updateFunction = () => {};
+  },
+  computed: {
+    // Falls back to the unit defined by the current language when the caller
+    // doesn't pass one in explicitly.
+    unitText() {
+      return this.unit ?? $t('unit');
+    },
   },
   methods: {
     update() {
       this.updateFunction();
     },
-    quantify
+    quantify,
   },
   template: `<span v-if="isVisible">
 <br v-if="br">
-{{ $t(label) }} {{ quantify(name, cost, 0, 0, formatCost, unit) }}
-</span>`
-}
+{{ $t(label) }} {{ quantify(name, cost, 0, 0, formatCost, unitText) }}
+</span>`,
+};

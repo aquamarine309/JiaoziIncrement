@@ -83,7 +83,7 @@ SOFTWARE.
 }
 
 .l-ad-slider__bg::after {
-  content: "";
+  content: '';
   width: 100%;
   height: 100%;
   position: absolute;
@@ -239,9 +239,14 @@ SOFTWARE.
   transform: translate(100%, -50%);
 }
 
-.l-ad-slider__wrap .ad-slider-tooltip-wrap.ad-slider-tooltip-top .ad-slider-tooltip::before,
-.l-ad-slider__wrap .ad-slider-tooltip-top .vue-merged-tooltip .ad-slider-tooltip::before {
-  content: "";
+.l-ad-slider__wrap
+  .ad-slider-tooltip-wrap.ad-slider-tooltip-top
+  .ad-slider-tooltip::before,
+.l-ad-slider__wrap
+  .ad-slider-tooltip-top
+  .vue-merged-tooltip
+  .ad-slider-tooltip::before {
+  content: '';
   width: 0;
   height: 0;
   position: absolute;
@@ -258,9 +263,14 @@ SOFTWARE.
   visibility: hidden;
 }
 
-.l-ad-slider__wrap .ad-slider-tooltip-wrap.ad-slider-tooltip-bottom .ad-slider-tooltip::before,
-.l-ad-slider__wrap .ad-slider-tooltip-bottom .vue-merged-tooltip .ad-slider-tooltip::before {
-  content: "";
+.l-ad-slider__wrap
+  .ad-slider-tooltip-wrap.ad-slider-tooltip-bottom
+  .ad-slider-tooltip::before,
+.l-ad-slider__wrap
+  .ad-slider-tooltip-bottom
+  .vue-merged-tooltip
+  .ad-slider-tooltip::before {
+  content: '';
   width: 0;
   height: 0;
   position: absolute;
@@ -272,9 +282,14 @@ SOFTWARE.
   transform: translate(-50%, 0);
 }
 
-.l-ad-slider__wrap .ad-slider-tooltip-wrap.ad-slider-tooltip-left .ad-slider-tooltip::before,
-.l-ad-slider__wrap .ad-slider-tooltip-left .vue-merged-tooltip .ad-slider-tooltip::before {
-  content: "";
+.l-ad-slider__wrap
+  .ad-slider-tooltip-wrap.ad-slider-tooltip-left
+  .ad-slider-tooltip::before,
+.l-ad-slider__wrap
+  .ad-slider-tooltip-left
+  .vue-merged-tooltip
+  .ad-slider-tooltip::before {
+  content: '';
   width: 0;
   height: 0;
   position: absolute;
@@ -286,9 +301,14 @@ SOFTWARE.
   transform: translate(0, -50%);
 }
 
-.l-ad-slider__wrap .ad-slider-tooltip-wrap.ad-slider-tooltip-right .ad-slider-tooltip::before,
-.l-ad-slider__wrap .ad-slider-tooltip-right .vue-merged-tooltip .ad-slider-tooltip::before {
-  content: "";
+.l-ad-slider__wrap
+  .ad-slider-tooltip-wrap.ad-slider-tooltip-right
+  .ad-slider-tooltip::before,
+.l-ad-slider__wrap
+  .ad-slider-tooltip-right
+  .vue-merged-tooltip
+  .ad-slider-tooltip::before {
+  content: '';
   width: 0;
   height: 0;
   position: absolute;
@@ -300,7 +320,9 @@ SOFTWARE.
   transform: translate(0, -50%);
 }
 
-.l-ad-slider__wrap .l-ad-slider__dot.ad-slider-hover:hover .ad-slider-tooltip-wrap {
+.l-ad-slider__wrap
+  .l-ad-slider__dot.ad-slider-hover:hover
+  .ad-slider-tooltip-wrap {
   display: block;
 }
 
@@ -339,8 +361,12 @@ SOFTWARE.
   transition: all 0.3s;
 }
 
-.l-ad-slider__wrap .ad-slider-piecewise-item:first-child .ad-slider-piecewise-dot,
-.l-ad-slider__wrap .ad-slider-piecewise-item:last-child .ad-slider-piecewise-dot {
+.l-ad-slider__wrap
+  .ad-slider-piecewise-item:first-child
+  .ad-slider-piecewise-dot,
+.l-ad-slider__wrap
+  .ad-slider-piecewise-item:last-child
+  .ad-slider-piecewise-dot {
   visibility: hidden;
 }
 

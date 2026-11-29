@@ -1,19 +1,19 @@
-import HiddenSubtabsButton from "./HiddenSubtabsButton.js";
+import HiddenSubtabsButton from './HiddenSubtabsButton.js';
 
 export default {
-  name: "HiddenTabGroup",
+  name: 'HiddenTabGroup',
   components: {
     HiddenSubtabsButton,
   },
   props: {
     tab: {
       type: Object,
-      required: true
+      required: true,
     },
     changeEnabled: {
       type: Boolean,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -38,20 +38,20 @@ export default {
     },
     rowClass() {
       return {
-        "c-hide-modal-all-subtab-container": true,
-        "l-hide-modal-subtab-container": true,
-        "c-hidden-tabs-background__visible": !this.isHidden,
-        "c-hidden-tabs-background__hidden": this.isHidden,
-        "c-hidden-tabs-background__always-visible": this.alwaysVisible
+        'c-hide-modal-all-subtab-container': true,
+        'l-hide-modal-subtab-container': true,
+        'c-hidden-tabs-background__visible': !this.isHidden,
+        'c-hidden-tabs-background__hidden': this.isHidden,
+        'c-hidden-tabs-background__always-visible': this.alwaysVisible,
       };
     },
     rowVisibleIndicatorClass() {
       return {
-        "c-indicator-icon": true,
-        "fas": true,
-        "fa-check": !this.isHidden,
-        "fa-times": this.isHidden,
-        "fa-exclamation": this.alwaysVisible,
+        'c-indicator-icon': true,
+        fas: true,
+        'fa-check': !this.isHidden,
+        'fa-times': this.isHidden,
+        'fa-exclamation': this.alwaysVisible,
       };
     },
   },
@@ -61,12 +61,12 @@ export default {
       this.isVisible = tab.isUnlocked;
       this.isHidable = tab.hidable;
       this.isHidden = tab.isHidden && this.isHidable;
-      this.unlockedSubtabs = this.subtabs.filter(sub => sub.isUnlocked);
+      this.unlockedSubtabs = this.subtabs.filter((sub) => sub.isUnlocked);
     },
     toggleVisibility() {
       if (!this.changeEnabled) return;
       // If this tab and all unlocked subtabs are hidden, unhide all subtabs in addition to the tab
-      if (this.tab.isHidden && this.unlockedSubtabs.every(t => t.isHidden)) {
+      if (this.tab.isHidden && this.unlockedSubtabs.every((t) => t.isHidden)) {
         for (const subtab of this.unlockedSubtabs) {
           subtab.toggleVisibility();
         }
@@ -74,7 +74,7 @@ export default {
       } else {
         this.tab.toggleVisibility();
       }
-    }
+    },
   },
   template: `
   <div
@@ -94,5 +94,5 @@ export default {
       @click="toggleVisibility"
     />
   </div>
-  `
-}
+  `,
+};

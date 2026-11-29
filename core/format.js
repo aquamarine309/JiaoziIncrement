@@ -5,10 +5,12 @@ window.format = function format(value, places = 0, placesUnder1000 = 0) {
 window.formatInt = function formatInt(value) {
   // Suppress painful formatting for Standard because it's the most commonly used and arguably "least painful"
   // of the painful notations. Prevents numbers like 5004 from appearing imprecisely as "5.00 K" for example
-  if (Notations.current.isPainful && Notations.current.name !== "Standard") {
+  if (Notations.current.isPainful && Notations.current.name !== 'Standard') {
     return format(value, 2);
   }
-  return formatWithCommas(typeof value === "number" ? value.toFixed(0) : value.toNumber().toFixed(0));
+  return formatWithCommas(
+    typeof value === 'number' ? value.toFixed(0) : value.toNumber().toFixed(0),
+  );
 };
 
 window.formatFloat = function formatFloat(value, digits) {
@@ -18,11 +20,15 @@ window.formatFloat = function formatFloat(value, digits) {
   return formatWithCommas(value.toFixed(digits));
 };
 
-window.formatPostBreak = function formatPostBreak(value, places, placesUnder1000) {
+window.formatPostBreak = function formatPostBreak(
+  value,
+  places,
+  placesUnder1000,
+) {
   const notation = Notations.current;
   // This is basically just a copy of the format method from notations library,
   // with the pre-break case removed.
-  if (typeof value === "number" && !Number.isFinite(value)) {
+  if (typeof value === 'number' && !Number.isFinite(value)) {
     return notation.infinite;
   }
 
@@ -61,7 +67,7 @@ window.formatPercents = function formatPercents(value, places) {
 window.formatRarity = function formatRarity(value) {
   // We can, annoyingly, have rounding error here, so even though only rarities
   // are passed in, we can't trust our input to always be some integer divided by 10.
-  const places = value.toFixed(1).endsWith(".0") ? 0 : 1;
+  const places = value.toFixed(1).endsWith('.0') ? 0 : 1;
   return `${format(value, 2, places)}%`;
 };
 
@@ -73,7 +79,7 @@ window.formatMachines = function formatMachines(realPart, imagPart) {
   // This function is used for just RM and just iM in a few spots, so we have to push both parts conditionally
   // Nonetheless, we also need to special-case both zero so that it doesn't end up displaying as an empty string
   if (Decimal.eq(realPart, 0) && Decimal.eq(imagPart, 0)) return format(0);
-  return parts.join(" + ");
+  return parts.join(' + ');
 };
 
 window.timeDisplay = function timeDisplay(ms) {
@@ -90,9 +96,9 @@ window.timeDisplayShort = function timeDisplayShort(ms) {
 
 const commaRegexp = /\B(?=(\d{3})+(?!\d))/gu;
 window.formatWithCommas = function formatWithCommas(value) {
-  const decimalPointSplit = value.toString().split(".");
-  decimalPointSplit[0] = decimalPointSplit[0].replace(commaRegexp, ",");
-  return decimalPointSplit.join(".");
+  const decimalPointSplit = value.toString().split('.');
+  decimalPointSplit[0] = decimalPointSplit[0].replace(commaRegexp, ',');
+  return decimalPointSplit.join('.');
 };
 
 /**
@@ -101,7 +107,7 @@ window.formatWithCommas = function formatWithCommas(value) {
  * @return {Boolean} - if the {amount} was equal to 1.
  */
 window.isSingular = function isSingular(amount) {
-  if (typeof amount === "number") return amount === 1;
+  if (typeof amount === 'number') return amount === 1;
   if (amount instanceof Decimal) return amount.eq(1);
   throw `Amount must be either a number or Decimal. Instead, amount was ${amount}`;
 };
@@ -112,19 +118,19 @@ window.isSingular = function isSingular(amount) {
 // at the end of the string provided, which will be 99% of times. Not including it is highly likely to cause mistakes,
 // as it will select the first instance that matches and replace that.
 const PLURAL_HELPER = new Map([
-  [/y$/u, "ies"],
-  [/x$/u, "xes"],
-  [/$/u, "s"]
+  [/y$/u, 'ies'],
+  [/x$/u, 'xes'],
+  [/$/u, 's'],
 ]);
 
 // Some terms require specific (or no) handling when plural. These terms should be added, in Word Case, to this Map.
 // Words will be added to this Map when a valid plural for it is found on being run through the pluralize function.
 const pluralDatabase = new Map([
-  ["energy", "energy"],
-  ["Energy", "Energy"],
-  ["Dumpling Energy", "Dumpling Energy"],
-  ["day", "days"],
-  ["Day", "Days"]
+  ['energy', 'energy'],
+  ['Energy', 'Energy'],
+  ['Dumpling Energy', 'Dumpling Energy'],
+  ['day', 'days'],
+  ['Day', 'Days'],
 ]);
 
 /**
@@ -136,10 +142,11 @@ const pluralDatabase = new Map([
  * @return {string} - if the {amount} is anything other than one, return the {plural} provided or the
  *                    plural form of the input {word}. If the {amount} is singular, return {word}
  */
-window.pluralize = function pluralize(word, amount, plural, unit = "个") {
-  if (Languages.current.name === "zh-CN") return `${unit}${word}`;
+window.pluralize = function pluralize(word, amount, plural, unit = '个') {
+  if (Languages.current.name === 'zh-CN') return `${unit}${word}`;
 
-  if (word === undefined || amount === undefined) throw "[pluralize warn] Arguments must be defined";
+  if (word === undefined || amount === undefined)
+    throw '[pluralize warn] Arguments must be defined';
 
   if (isSingular(amount)) return word;
   const existingPlural = plural ?? pluralDatabase.get(word);
@@ -173,8 +180,16 @@ window.generatePlural = function generatePlural(word) {
  * @return {string} - the formatted {value} followed by the {name} after having been pluralized based on the {value}
  */
 // eslint-disable-next-line max-params
-window.quantify = function quantify(name, value, places, placesUnder1000, formatType = format, unit) {
-  if (name === undefined || value === undefined) throw "[quantify warn] Arguments must be defined";
+window.quantify = function quantify(
+  name,
+  value,
+  places,
+  placesUnder1000,
+  formatType = format,
+  unit,
+) {
+  if (name === undefined || value === undefined)
+    throw '[quantify warn] Arguments must be defined';
 
   const number = formatType(value, places, placesUnder1000);
   const plural = pluralize(name, value, undefined, unit);
@@ -188,7 +203,8 @@ window.quantify = function quantify(name, value, places, placesUnder1000, format
  * @return {string} - the formatted {value} followed by the {name} after having been pluralized based on the {value}
  */
 window.quantifyInt = function quantifyInt(name, value) {
-  if (name === undefined || value === undefined) throw "[quantifyInt warn] Arguments must be defined";
+  if (name === undefined || value === undefined)
+    throw '[quantifyInt warn] Arguments must be defined';
 
   const number = formatInt(value);
   const plural = pluralize(name, value);
@@ -208,30 +224,30 @@ window.$t = function $t(key, values, plural) {
     }
     return key;
   }
-  
-  if (plural) return pluralize(base, 0, void 0, "");
+
+  if (plural) return pluralize(base, 0, void 0, '');
   return base;
 };
 
 window.addScape = function addScape(items) {
-  if (Languages.current.name === "zh-CN") return items.join("");
-  return items.join(" ");
+  if (Languages.current.name === 'zh-CN') return items.join('');
+  return items.join(' ');
 };
 
 window.makeEnumeration = function makeEnumeration(items) {
-  if (items.length === 0) return "";
+  if (items.length === 0) return '';
   if (items.length === 1) return items[0];
-  if (items.length === 2) return `${items[0]} ${$t("and")} ${items[1]}`;
-  
-  const comma = $t("en_comma");
-  const scape = $t("scape");
-  const and = $t("and");
-  
-  let result = "";
+  if (items.length === 2) return `${items[0]} ${$t('and')} ${items[1]}`;
+
+  const comma = $t('en_comma');
+  const scape = $t('scape');
+  const and = $t('and');
+
+  let result = '';
   for (let i = 0; i < items.length - 1; i++) {
     result += items[i];
-    if (i < items.length - 2) result += ", ";
+    if (i < items.length - 2) result += ', ';
   }
-  
+
   return `${result}${comma}${scape}${and}${scape}${items[items.length - 1]}`;
 };

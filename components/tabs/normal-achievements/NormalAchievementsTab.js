@@ -1,11 +1,11 @@
-import NormalAchievementRow from "./NormalAchievementRow.js";
-import PrimaryToggleButton from "../../PrimaryToggleButton.js";
+import NormalAchievementRow from './NormalAchievementRow.js';
+import PrimaryToggleButton from '../../PrimaryToggleButton.js';
 
 export default {
-  name: "NormalAchievementsTab",
+  name: 'NormalAchievementsTab',
   components: {
     NormalAchievementRow,
-    PrimaryToggleButton
+    PrimaryToggleButton,
   },
   data() {
     return {
@@ -17,7 +17,7 @@ export default {
       isAutoAchieveActive: false,
       hideCompletedRows: false,
       achMultBreak: false,
-      renderedRowIndices: []
+      renderedRowIndices: [],
     };
   },
   computed: {
@@ -27,17 +27,17 @@ export default {
     },
     boostText() {
       const achievementPower = formatX(this.achievementPower, 2, 3);
-      return `${$t("makers")}: ${achievementPower}`;
+      return `${$t('makers')}: ${achievementPower}`;
     },
     isEnglish() {
-      return this.$viewModel.language === "en";
-    }
+      return this.$viewModel.language === 'en';
+    },
   },
   watch: {
     hideCompletedRows(newValue) {
       player.options.hideCompletedAchievementRows = newValue;
       this.startRowRendering();
-    }
+    },
   },
   created() {
     this.startRowRendering();
@@ -54,11 +54,17 @@ export default {
       const unlockedRows = [];
       const lockedRows = [];
       for (let i = 0; i < this.rows.length; i++) {
-        const targetArray = this.rows[i].every(a => a.isUnlocked) ? unlockedRows : lockedRows;
+        const targetArray = this.rows[i].every((a) => a.isUnlocked)
+          ? unlockedRows
+          : lockedRows;
         targetArray.push(i);
       }
-      const renderedLockedRows = lockedRows.filter(row => this.renderedRowIndices.includes(row));
-      const nonRenderedLockedRows = lockedRows.filter(row => !this.renderedRowIndices.includes(row));
+      const renderedLockedRows = lockedRows.filter((row) =>
+        this.renderedRowIndices.includes(row),
+      );
+      const nonRenderedLockedRows = lockedRows.filter(
+        (row) => !this.renderedRowIndices.includes(row),
+      );
       let rowsToRender;
       if (player.options.hideCompletedAchievementRows) {
         this.renderedRowIndices = unlockedRows.concat(renderedLockedRows);
@@ -107,13 +113,7 @@ export default {
       </span>
     </div>
     <div class="c-achievements-tab__header">
-      <template v-if="isEnglish">
-        Achievements with a <i class="fas fa-star-of-david" /> icon also give an additional reward.
-      </template>
-      
-      <template v-else>
-        带 <i class="fas fa-star-of-david" /> 符号背景的成就同时会提供特殊的奖励。
-      </template>
+      <span v-html="$t('ui_tab_ach_star_note')" />
     </div>
     <div
       v-if="showAutoAchieve"
@@ -142,5 +142,5 @@ export default {
       />
     </div>
   </div>
-  `
-}
+  `,
+};

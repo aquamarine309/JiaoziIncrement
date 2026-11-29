@@ -1,28 +1,27 @@
-import ChallengeBox from "../../ChallengeBox.js";
-import DescriptionDisplay from "../../DescriptionDisplay.js";
-import EffectDisplay from "../../EffectDisplay.js";
-import CollectionSetPreview from "../../CollectionSetPreview.js";
+import ChallengeBox from '../../ChallengeBox.js';
+import DescriptionDisplay from '../../DescriptionDisplay.js';
+import EffectDisplay from '../../EffectDisplay.js';
+import CollectionSetPreview from '../../CollectionSetPreview.js';
 
-export
-default {
-  name: "NormalChallengeBox",
+export default {
+  name: 'NormalChallengeBox',
   components: {
     ChallengeBox,
     DescriptionDisplay,
     EffectDisplay,
-    CollectionSetPreview
+    CollectionSetPreview,
   },
   props: {
     challenge: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
       isUnlocked: false,
       isRunning: false,
-      isCompleted: false
+      isCompleted: false,
     };
   },
   computed: {
@@ -30,8 +29,8 @@ default {
       return this.challenge.config;
     },
     name() {
-      return `${$t("nc")} ${this.challenge.id}`;
-    }
+      return `${$t('normalChallenge')} ${this.challenge.id}`;
+    },
   },
   methods: {
     update() {
@@ -39,7 +38,7 @@ default {
       this.isRunning = challenge.isRunning;
       this.isCompleted = challenge.isCompleted;
       this.isUnlocked = challenge.isUnlocked;
-    }
+    },
   },
   template: `
   <ChallengeBox
@@ -61,7 +60,7 @@ default {
       <div class="l-challenge-box__bottom--normal">
         <DescriptionDisplay
           :config="config.reward"
-          :title="$t('reward_')"
+          :title="$t('rewardTitle')"
         />
         <EffectDisplay
           v-if="isCompleted"
@@ -71,5 +70,5 @@ default {
       <CollectionSetPreview :activeBits="challenge.activeBits" />
     </template>
   </ChallengeBox>
-  `
-}
+  `,
+};

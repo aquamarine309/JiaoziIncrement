@@ -1,15 +1,15 @@
-import OpenModalHotkeysButton from "../../OpenModalHotkeysButton.js";
-import OptionsButton from "../../OptionsButton.js";
-import PrimaryToggleButton from "../../PrimaryToggleButton.js";
-import SliderComponent from "../../SliderComponent.js";
+import OpenModalHotkeysButton from '../../OpenModalHotkeysButton.js';
+import OptionsButton from '../../OptionsButton.js';
+import PrimaryToggleButton from '../../PrimaryToggleButton.js';
+import SliderComponent from '../../SliderComponent.js';
 
 export default {
-  name: "OptionsGameplayTab",
+  name: 'OptionsGameplayTab',
   components: {
     OpenModalHotkeysButton,
     OptionsButton,
     PrimaryToggleButton,
-    SliderComponent
+    SliderComponent,
   },
   data() {
     return {
@@ -18,7 +18,7 @@ export default {
       hotkeys: false,
       offlineSlider: 0,
       offlineTicks: 0,
-      automaticTabSwitching: false
+      automaticTabSwitching: false,
     };
   },
   computed: {
@@ -27,10 +27,10 @@ export default {
         min: 22,
         max: 54,
         interval: 1,
-        width: "100%",
-        tooltip: false
+        width: '100%',
+        tooltip: false,
       };
-    }
+    },
   },
   watch: {
     offlineProgress(newValue) {
@@ -47,13 +47,13 @@ export default {
     },
     automaticTabSwitching(newValue) {
       player.options.automaticTabSwitching = newValue;
-    }
+    },
   },
   // This puts the slider in the right spot on initialization
   created() {
     const ticks = player.options.offlineTicks;
     const exponent = Math.floor(Math.log10(ticks));
-    const mantissa = (ticks / Math.pow(10, exponent)) - 1;
+    const mantissa = ticks / Math.pow(10, exponent) - 1;
     this.offlineSlider = 9 * exponent + mantissa;
   },
   methods: {
@@ -69,12 +69,12 @@ export default {
     // It's essentially 10^(x/10) but with the mantissa spaced linearly instead of logarithmically
     parseOfflineSlider(str) {
       const value = parseInt(str, 10);
-      return (1 + value % 9) * Math.pow(10, Math.floor(value / 9));
+      return (1 + (value % 9)) * Math.pow(10, Math.floor(value / 9));
     },
     adjustSliderValueOfflineTicks(value) {
       this.offlineSlider = value;
       player.options.offlineTicks = this.parseOfflineSlider(value);
-    }
+    },
   },
   template: `
   <div class="l-options-tab">
@@ -89,7 +89,7 @@ export default {
         <PrimaryToggleButton
           v-model="hotkeys"
           class="o-primary-btn--option l-options-grid__button"
-          :label="$t('hotkey_')"
+          :label="$t('hotkeyTitle')"
           on="enabled"
           off="disabled"
         />
@@ -103,7 +103,7 @@ export default {
         <PrimaryToggleButton
           v-model="offlineProgress"
           class="o-primary-btn--option l-options-grid__button"
-          :label="$t('offlineProgress_')"
+          :label="$t('offlineProgressTitle')"
         />
         <div class="o-primary-btn o-primary-btn--option o-primary-btn--slider l-options-grid__button">
           <b>{{ $t("offlineTicks") }}: {{ formatInt(offlineTicks) }}</b>
@@ -123,5 +123,5 @@ export default {
       <OpenModalHotkeysButton />
     </div>
   </div>
-  `
-}
+  `,
+};

@@ -1,14 +1,14 @@
 export default {
-  name: "ModalConfirmationCheck",
+  name: 'ModalConfirmationCheck',
   props: {
     option: {
       type: String,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
-      setting: true
+      setting: true,
     };
   },
   computed: {
@@ -17,13 +17,13 @@ export default {
     },
     confirmationClass() {
       return {
-        "c-modal__confirmation-toggle__checkbox": true,
-        "c-modal__confirmation-toggle__checkbox--active": !this.setting
+        'c-modal__confirmation-toggle__checkbox': true,
+        'c-modal__confirmation-toggle__checkbox--active': !this.setting,
       };
     },
     dontShow() {
-      return $t("dontShow")
-    }
+      return $t('dontShow');
+    },
   },
   created() {
     this.setting = this.confirmation.option;
@@ -32,7 +32,7 @@ export default {
     toggle() {
       this.setting = !this.setting;
       this.confirmation.option = this.setting;
-    }
+    },
   },
   template: `
   <div
@@ -49,5 +49,5 @@ export default {
       {{ dontShow }}
     </span>
   </div>
-  `
-}
+  `,
+};

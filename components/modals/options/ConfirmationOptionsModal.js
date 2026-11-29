@@ -1,23 +1,23 @@
-import ConfirmationOptionsEntry from "./ConfirmationOptionsEntry.js";
-import ModalWrapperOptions from "./ModalWrapperOptions.js";
+import ConfirmationOptionsEntry from './ConfirmationOptionsEntry.js';
+import ModalWrapperOptions from './ModalWrapperOptions.js';
 
 export default {
-name: "ConfirmationOptionsModal",
-components: {
-ModalWrapperOptions,
-ConfirmationOptionsEntry,
-},
-computed: {
-count() {
-return ConfirmationTypes.index.length;
-},
-noConfirmations() {
-return ConfirmationTypes.index.every(x => !x.isUnlocked());
-}
-},
-template: `<ModalWrapperOptions class="c-modal-options__large">
+  name: 'ConfirmationOptionsModal',
+  components: {
+    ModalWrapperOptions,
+    ConfirmationOptionsEntry,
+  },
+  computed: {
+    count() {
+      return ConfirmationTypes.index.length;
+    },
+    noConfirmations() {
+      return ConfirmationTypes.index.every((x) => !x.isUnlocked());
+    },
+  },
+  template: `<ModalWrapperOptions class="c-modal-options__large">
 <template #header>
-确认设置
+{{ $t('ui_modal_confirmation_header') }}
 </template>
 <div class="c-modal-options__button-container">
 <span v-if="noConfirmations">
@@ -30,5 +30,5 @@ v-for="entryNumber in count"
 :index="entryNumber - 1"
 />
 </div>
-</ModalWrapperOptions>`
-}
+</ModalWrapperOptions>`,
+};

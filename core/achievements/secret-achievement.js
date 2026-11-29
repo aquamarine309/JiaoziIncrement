@@ -1,4 +1,4 @@
-import { GameMechanicState } from "../game-mechanics/index.js";
+import { GameMechanicState } from '../game-mechanics/index.js';
 
 class SecretAchievementState extends GameMechanicState {
   constructor(config) {
@@ -7,12 +7,12 @@ class SecretAchievementState extends GameMechanicState {
     this._column = this.id % 10;
     this._bitmask = 1 << (this.column - 1);
     this._inverseBitmask = ~this._bitmask;
-    this.registerEvents(config.checkEvent, args => this.tryUnlock(args));
+    this.registerEvents(config.checkEvent, (args) => this.tryUnlock(args));
   }
 
   get name() {
-    if (this.config.isPlaceholder) return "Placeholder";
-    return $t(`sa${this.id}_n`);
+    if (this.config.isPlaceholder) return 'Placeholder';
+    return $t(`secret_achievement_${this.id}_name`);
   }
 
   get row() {
@@ -36,7 +36,7 @@ class SecretAchievementState extends GameMechanicState {
   unlock() {
     if (this.isUnlocked) return;
     player.secretAchievementBits[this.row - 1] |= this._bitmask;
-    GameUI.notify.success(`隐藏成就: ${this.name}`);
+    GameUI.notify.success($t('secret_achievement_unlocked', [this.name]));
     EventHub.dispatch(GAME_EVENT.ACHIEVEMENT_UNLOCKED);
   }
 
@@ -49,7 +49,9 @@ class SecretAchievementState extends GameMechanicState {
  * @param {number} id
  * @returns {SecretAchievementState}
  */
-export const SecretAchievement = SecretAchievementState.createAccessor(GameDatabase.achievements.secret);
+export const SecretAchievement = SecretAchievementState.createAccessor(
+  GameDatabase.achievements.secret,
+);
 
 export const SecretAchievements = {
   /**
@@ -58,11 +60,11 @@ export const SecretAchievements = {
   all: SecretAchievement.index.compact(),
 
   get allRows() {
-    const count = SecretAchievements.all.map(a => a.row).max();
+    const count = SecretAchievements.all.map((a) => a.row).max();
     return SecretAchievements.rows(1, count);
   },
 
   rows: (start, count) => Array.range(start, count).map(SecretAchievements.row),
 
-  row: row => Array.range(row * 10 + 1, 8).map(SecretAchievement),
+  row: (row) => Array.range(row * 10 + 1, 8).map(SecretAchievement),
 };

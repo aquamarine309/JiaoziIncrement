@@ -4,7 +4,7 @@ export const DeltaTimeState = {
   update(deltaTime, gameDeltaTime) {
     this.unscaledDeltaTime = TimeSpan.fromMilliseconds(deltaTime);
     this.deltaTime = TimeSpan.fromMilliseconds(gameDeltaTime);
-  }
+  },
 };
 
 export const Time = {
@@ -72,7 +72,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set totalTimePlayed(timespan) {
-    this.toMilliseconds(timespan, value => player.records.totalTimePlayed = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.totalTimePlayed = value),
+    );
   },
   /**
    * @returns {TimeSpan}
@@ -84,7 +87,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set realTimePlayed(timespan) {
-    this.toMilliseconds(timespan, value => player.records.realTimePlayed = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.realTimePlayed = value),
+    );
   },
 
   /**
@@ -97,7 +103,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set thisBigReset(timespan) {
-    this.toMilliseconds(timespan, value => player.records.thisBigReset.time = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.thisBigReset.time = value),
+    );
   },
 
   /**
@@ -110,7 +119,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set thisSale(timespan) {
-    this.toMilliseconds(timespan, value => player.records.thisSale.time = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.thisSale.time = value),
+    );
   },
 
   /**
@@ -123,7 +135,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set thisSaleRealTime(timespan) {
-    this.toMilliseconds(timespan, value => player.records.thisSale.realTime = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.thisSale.realTime = value),
+    );
   },
   /**
    * @returns {TimeSpan}
@@ -135,7 +150,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set thisBigResetRealTime(timespan) {
-    this.toMilliseconds(timespan, value => player.records.thisBigReset.realTime = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.thisBigReset.realTime = value),
+    );
   },
 
   /**
@@ -148,7 +166,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set bestBigReset(timespan) {
-    this.toMilliseconds(timespan, value => player.records.bestBigReset.time = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.bestBigReset.time = value),
+    );
   },
 
   /**
@@ -161,7 +182,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set bestBigResetRealTime(timespan) {
-    this.toMilliseconds(timespan, value => player.records.bestBigReset.realTime = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.bestBigReset.realTime = value),
+    );
   },
   /**
    * @returns {TimeSpan}
@@ -173,7 +197,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set thisSteamer(timespan) {
-    this.toMilliseconds(timespan, value => player.records.thisSteamer.time = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.thisSteamer.time = value),
+    );
   },
   /**
    * @returns {TimeSpan}
@@ -185,7 +212,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set thisSteamerRealTime(timespan) {
-    this.toMilliseconds(timespan, value => player.records.thisSteamer.realTime = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.thisSteamer.realTime = value),
+    );
   },
 
   /**
@@ -198,7 +228,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set bestSteamer(timespan) {
-    this.toMilliseconds(timespan, value => player.records.bestSteamer.time = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.bestSteamer.time = value),
+    );
   },
 
   /**
@@ -211,7 +244,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set bestSteamerRealTime(timespan) {
-    this.toMilliseconds(timespan, value => player.records.bestSteamer.realTime = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.bestSteamer.realTime = value),
+    );
   },
 
   /**
@@ -224,7 +260,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set thisSimulation(timespan) {
-    this.toMilliseconds(timespan, value => player.records.thisSimulation.time = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.thisSimulation.time = value),
+    );
   },
   /**
    * @returns {TimeSpan}
@@ -236,7 +275,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set thisSimulationRealTime(timespan) {
-    this.toMilliseconds(timespan, value => player.records.thisSimulation.realTime = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.thisSimulation.realTime = value),
+    );
   },
 
   /**
@@ -249,7 +291,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set bestSimulation(timespan) {
-    this.toMilliseconds(timespan, value => player.records.bestSimulation.time = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.bestSimulation.time = value),
+    );
   },
 
   /**
@@ -262,7 +307,10 @@ export const Time = {
    * @param {TimeSpan} timespan
    */
   set bestSimulationRealTime(timespan) {
-    this.toMilliseconds(timespan, value => player.records.bestSimulation.realTime = value);
+    this.toMilliseconds(
+      timespan,
+      (value) => (player.records.bestSimulation.realTime = value),
+    );
   },
   /**
    * @return {TimeSpan}
@@ -271,7 +319,7 @@ export const Time = {
     return this.fromMilliseconds(() => GameCache.worstChallengeTime.value);
   },
 
-    /**
+  /**
    * @return {TimeSpan}
    */
   get normalChallengeSum() {

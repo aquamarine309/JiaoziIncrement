@@ -1,16 +1,16 @@
 export const PerformanceStats = {
-  container: document.getElementById("performance-stats"),
+  container: document.getElementById('performance-stats'),
   samplePeriod: 10 * 1000,
   isOn: false,
   currentBlocks: [],
   stats: {},
   turnOn() {
     this.isOn = true;
-    this.container.style.display = "flex";
+    this.container.style.display = 'flex';
   },
   turnOff() {
     this.isOn = false;
-    this.container.style.display = "none";
+    this.container.style.display = 'none';
     this.stats = {};
   },
   toggle() {
@@ -19,12 +19,15 @@ export const PerformanceStats = {
   },
   start(blockName) {
     if (!this.isOn) return;
-    const blockRoot = this.currentBlocks.length > 0 ? this.currentBlocks.last().childBlocks : this.stats;
+    const blockRoot =
+      this.currentBlocks.length > 0
+        ? this.currentBlocks.last().childBlocks
+        : this.stats;
     let block = blockRoot[blockName];
     if (block === undefined) {
       block = {
         records: [],
-        childBlocks: {}
+        childBlocks: {},
       };
       blockRoot[blockName] = block;
     }
@@ -43,19 +46,23 @@ export const PerformanceStats = {
   render() {
     if (!this.isOn) return;
     let indentLevel = -1;
-    let text = "";
+    let text = '';
     const samplePeriod = this.samplePeriod;
     let fps;
     function render(rootBlock) {
       indentLevel++;
       for (const blockName in rootBlock) {
-        if (!Object.prototype.hasOwnProperty.call(rootBlock, blockName)) continue;
+        if (!Object.prototype.hasOwnProperty.call(rootBlock, blockName))
+          continue;
         const block = rootBlock[blockName];
         const records = block.records;
-        while (records.length > 1 && records.last().timestamp - records.first().timestamp > samplePeriod) {
+        while (
+          records.length > 1 &&
+          records.last().timestamp - records.first().timestamp > samplePeriod
+        ) {
           records.shift();
         }
-        text += `${"-".repeat(indentLevel)}${blockName}: `;
+        text += `${'-'.repeat(indentLevel)}${blockName}: `;
         if (records.length > 0) {
           let sum = 0;
           let max = Number.MIN_VALUE;
@@ -74,12 +81,12 @@ export const PerformanceStats = {
           }
           text += `${average.toFixed(3)}/${min.toFixed(3)}/${max.toFixed(3)}`;
         }
-        text += "<br>";
+        text += '<br>';
         render(block.childBlocks);
       }
       indentLevel--;
     }
     render(this.stats);
     this.container.innerHTML = text;
-  }
+  },
 };

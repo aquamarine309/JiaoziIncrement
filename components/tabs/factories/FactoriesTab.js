@@ -1,25 +1,28 @@
 import FactoryRow from './FactoryRow.js';
-import MixtureInfo from "./MixtureInfo.js";
-import PrimaryButton from "../../PrimaryButton.js";
+import MixtureInfo from './MixtureInfo.js';
+import PrimaryButton from '../../PrimaryButton.js';
 
 export default {
   name: 'FactoriesTab',
   components: {
     FactoryRow,
     MixtureInfo,
-    PrimaryButton
+    PrimaryButton,
   },
   data() {
     return {
       mixtures: new Decimal(0),
       maxTier: 0,
-      isAutobuyerUnlocked: false
-    }
+      isAutobuyerUnlocked: false,
+    };
   },
   methods: {
     update() {
       this.mixtures = Currency.mixtures.value;
-      this.maxTier = (PlayerProgress.simulationUnlocked() || Factory(9).isUnlocked) ? 9 : Factories.next().tier;
+      this.maxTier =
+        PlayerProgress.simulationUnlocked() || Factory(9).isUnlocked
+          ? 9
+          : Factories.next().tier;
       this.isAutobuyerUnlocked = SimulationMilestone.autoFactory.isReached;
     },
     maxAll() {
@@ -27,15 +30,15 @@ export default {
     },
     toggleAllAutobuyers() {
       toggleAllFactories();
-    }
+    },
   },
   computed: {
     mixtureTypes() {
-     return MixtureTypes.all;
+      return MixtureTypes.all;
     },
     names() {
-      return makeEnumeration(this.mixtureTypes.map(v => $t(v.name)));
-    }
+      return makeEnumeration(this.mixtureTypes.map((v) => $t(v.name)));
+    },
   },
   template: `
     <div>
@@ -76,5 +79,5 @@ export default {
         :tier='tier' />
       </div>
     </div>
-  `
-}
+  `,
+};

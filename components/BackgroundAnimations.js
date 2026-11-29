@@ -1,26 +1,26 @@
-import BlobSnowflakes from "./BlobSnowflakes.js";
+import BlobSnowflakes from './BlobSnowflakes.js';
 
 export default {
-  name: "BackgroundAnimations",
+  name: 'BackgroundAnimations',
   components: {
-    BlobSnowflakes
+    BlobSnowflakes,
   },
   data() {
     return {
-      blob: false
+      blob: false,
     };
   },
   methods: {
     update() {
-      this.blob = Theme.currentName() === "S11";
-    }
+      this.blob = Theme.currentName() === 'S11';
+    },
   },
-template: `
+  template: `
   <div
     id="ui-background-animations"
     class="l-background-animations"
   >
     <BlobSnowflakes v-if="blob" />
   </div>
-`
-}
+`,
+};

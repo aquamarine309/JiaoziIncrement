@@ -1,16 +1,16 @@
-import ModalCloseButton from "./ModalCloseButton.js";
+import ModalCloseButton from './ModalCloseButton.js';
 
 export default {
-name: "ModalWrapper",
-components: {
-ModalCloseButton,
-},
-methods: {
-closeModal() {
-EventHub.dispatch(GAME_EVENT.CLOSE_MODAL);
-}
-},
-template: `<div class="c-modal__inner">
+  name: 'ModalWrapper',
+  components: {
+    ModalCloseButton,
+  },
+  methods: {
+    closeModal() {
+      EventHub.dispatch(GAME_EVENT.CLOSE_MODAL);
+    },
+  },
+  template: `<div class="c-modal__inner">
 <div class="c-modal__header">
 <ModalCloseButton @click="closeModal" />
 <span
@@ -21,5 +21,5 @@ class="c-modal__title"
 </span>
 </div>
 <slot />
-</div>`
-}
+</div>`,
+};

@@ -1,1 +1,1 @@
-import "./game-database.js";
+import './game-database.js';

@@ -1,25 +1,25 @@
-import TabButton from './TabButton.js'
-import SidebarCurrency from './SidebarCurrency.js'
+import TabButton from './TabButton.js';
+import SidebarCurrency from './SidebarCurrency.js';
 
 export default {
-  name: "Sidebar",
+  name: 'Sidebar',
   components: {
     SidebarCurrency,
-    TabButton
+    TabButton,
   },
   data() {
     return {
       isHidden: false,
-      tabVisibilities: []
+      tabVisibilities: [],
     };
   },
   computed: {
-    tabs: () => Tabs.currentUIFormat
+    tabs: () => Tabs.currentUIFormat,
   },
   methods: {
     update() {
       this.isHidden = false;
-      this.tabVisibilities = Tabs.currentUIFormat.map(x => x.isAvailable);
+      this.tabVisibilities = Tabs.currentUIFormat.map((x) => x.isAvailable);
     },
   },
   template: `
@@ -39,5 +39,5 @@ export default {
       />
     </template>
   </div>
-  `
+  `,
 };

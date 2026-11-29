@@ -1,16 +1,16 @@
-import AutobuyerToggles from "./AutobuyerToggles.js";
-import SaleAutobuyerBox from "./SaleAutobuyerBox.js";
-import MakerAutobuyerBox from "./MakerAutobuyerBox.js";
-import OpenModalHotkeysButton from "../../OpenModalHotkeysButton.js";
-import SimpleAutobuyersMultiBox from "./SimpleAutobuyersMultiBox.js";
-import WrapperAutobuyerBox from "./WrapperAutobuyerBox.js";
-import StuffingAutobuyerBox from "./StuffingAutobuyerBox.js";
-import BigResetAutobuyerBox from "./BigResetAutobuyerBox.js"
-import SteamerAutobuyerBox from "./SteamerAutobuyerBox.js";
-import SimulationAutobuyerBox from "./SimulationAutobuyerBox.js";
+import AutobuyerToggles from './AutobuyerToggles.js';
+import SaleAutobuyerBox from './SaleAutobuyerBox.js';
+import MakerAutobuyerBox from './MakerAutobuyerBox.js';
+import OpenModalHotkeysButton from '../../OpenModalHotkeysButton.js';
+import SimpleAutobuyersMultiBox from './SimpleAutobuyersMultiBox.js';
+import WrapperAutobuyerBox from './WrapperAutobuyerBox.js';
+import StuffingAutobuyerBox from './StuffingAutobuyerBox.js';
+import BigResetAutobuyerBox from './BigResetAutobuyerBox.js';
+import SteamerAutobuyerBox from './SteamerAutobuyerBox.js';
+import SimulationAutobuyerBox from './SimulationAutobuyerBox.js';
 
 export default {
-  name: "AutobuyersTab",
+  name: 'AutobuyersTab',
   components: {
     AutobuyerToggles,
     OpenModalHotkeysButton,
@@ -21,7 +21,7 @@ export default {
     StuffingAutobuyerBox,
     BigResetAutobuyerBox,
     SteamerAutobuyerBox,
-    SimulationAutobuyerBox
+    SimulationAutobuyerBox,
   },
   data() {
     return {
@@ -35,11 +35,11 @@ export default {
     // It only makes sense to show this if the player has seen gamespeed-altering effects, but we should keep it there
     // permanently as soon as they have
     hasSeenGamespeedAlteringEffects() {
-      return false//PlayerProgress.seenAlteredSpeed();
+      return false; //PlayerProgress.seenAlteredSpeed();
     },
     gameTickLength() {
-      return `${formatInt(player.options.updateRate)} 毫秒`;
-    }
+      return `${formatInt(player.options.updateRate)} ${$t('ms')}`;
+    },
   },
   methods: {
     update() {
@@ -79,5 +79,5 @@ export default {
     </template>
     <SimpleAutobuyersMultiBox />
   </div>
-  `
-}
+  `,
+};

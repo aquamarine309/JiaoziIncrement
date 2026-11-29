@@ -1,20 +1,20 @@
-import AutobuyerIntervalLabel from "./AutobuyerIntervalLabel.js";
-import AutobuyerModeButton from "./AutobuyerModeButton.js";
-import AutobuyerSingleToggleLabel from "./AutobuyerSingleToggleLabel.js";
+import AutobuyerIntervalLabel from './AutobuyerIntervalLabel.js';
+import AutobuyerModeButton from './AutobuyerModeButton.js';
+import AutobuyerSingleToggleLabel from './AutobuyerSingleToggleLabel.js';
 
 // This component contains individual autobuyers within groups of related autobuyers (eg. an individual AD autobuyer
 // within the all-ADs-in-a-row layout)
 export default {
-  name: "SingleAutobuyerInRow",
+  name: 'SingleAutobuyerInRow',
   components: {
     AutobuyerSingleToggleLabel,
     AutobuyerIntervalLabel,
-    AutobuyerModeButton
+    AutobuyerModeButton,
   },
   props: {
     autobuyer: {
       type: Object,
-      required: true
+      required: true,
     },
     showIndividual: Boolean,
     parentDisabled: Boolean,
@@ -57,5 +57,5 @@ export default {
       :autobuyer="autobuyer"
     />
   </span>
-  `
-}
+  `,
+};

@@ -24,7 +24,7 @@ window.Async = {
     }
     return 0;
   },
-  sleepPromise: ms => new Promise(resolve => setTimeout(resolve, ms)),
+  sleepPromise: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   /**
    * Asynchronously run the specified function maxIter times, letting the event
    * loop run periodically. The function is run in chunks of config.batchSize;
@@ -52,10 +52,12 @@ window.Async = {
       // Disable async if we're already doing async
       this.enabled = false;
       const runResult = this._run(fun, maxIter, config);
-      return config.then ? runResult.then(() => {
-        config.then();
-        this.enabled = true;
-      }) : runResult;
+      return config.then
+        ? runResult.then(() => {
+            config.then();
+            this.enabled = true;
+          })
+        : runResult;
     }
     for (let i = 0; i < maxIter; ++i) {
       fun(i);
@@ -70,15 +72,27 @@ window.Async = {
     // We need to use config.progress variables because something else could change them
     // (e.g. someone speeding up offline progress)
     config.progress.maxIter = maxIter;
-    config.progress.remaining = this.runForTime(fun, config.progress.maxIter, config);
+    config.progress.remaining = this.runForTime(
+      fun,
+      config.progress.maxIter,
+      config,
+    );
     const sleepTime = config.sleepTime || 1;
     if (!config.progress.remaining) return;
-    if (config.asyncEntry) config.asyncEntry(config.progress.maxIter - config.progress.remaining);
+    if (config.asyncEntry)
+      config.asyncEntry(config.progress.maxIter - config.progress.remaining);
     do {
       await this.sleepPromise(sleepTime);
-      config.progress.remaining = this.runForTime(fun, config.progress.remaining, config);
-      if (config.asyncProgress) config.asyncProgress(config.progress.maxIter - config.progress.remaining);
+      config.progress.remaining = this.runForTime(
+        fun,
+        config.progress.remaining,
+        config,
+      );
+      if (config.asyncProgress)
+        config.asyncProgress(
+          config.progress.maxIter - config.progress.remaining,
+        );
     } while (config.progress.remaining > 0);
     if (config.asyncExit) config.asyncExit();
-  }
+  },
 };

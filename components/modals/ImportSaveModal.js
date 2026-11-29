@@ -1,19 +1,19 @@
-import ModalWrapperChoice from "./ModalWrapperChoice.js";
-import PrimaryButton from "../PrimaryButton.js";
+import ModalWrapperChoice from './ModalWrapperChoice.js';
+import PrimaryButton from '../PrimaryButton.js';
 const OFFLINE_PROGRESS_TYPE = {
   IMPORTED: 0,
   LOCAL: 1,
   IGNORED: 2,
 };
 export default {
-  name: "ImportSaveModal",
+  name: 'ImportSaveModal',
   components: {
     ModalWrapperChoice,
-    PrimaryButton
+    PrimaryButton,
   },
   data() {
     return {
-      input: "",
+      input: '',
       offlineImport: OFFLINE_PROGRESS_TYPE.IMPORTED,
     };
   },
@@ -22,10 +22,14 @@ export default {
       const save = GameSaveSerializer.deserialize(this.input);
       const rawString = GameStorage.checkPlayerObject(save);
       // Keep the length bounded; we don't want the modal to be too big for the screen for particularly bad errors
-      return rawString.length > 300 ? `${rawString.slice(0, 297)}...` : rawString;
+      return rawString.length > 300
+        ? `${rawString.slice(0, 297)}...`
+        : rawString;
     },
     player() {
-      return this.saveCheckString === "" ? GameSaveSerializer.deserialize(this.input) : undefined;
+      return this.saveCheckString === ''
+        ? GameSaveSerializer.deserialize(this.input)
+        : undefined;
     },
     fileName() {
       return this.player.options.saveFileName;
@@ -34,7 +38,7 @@ export default {
       return this.player.jiaozi;
     },
     hasInput() {
-      return this.input !== "";
+      return this.input !== '';
     },
     inputIsValid() {
       return this.inputIsValidSave || this.inputIsSecret;
@@ -50,9 +54,13 @@ export default {
     },
     lastOpened() {
       const ms = Date.now() - this.player.lastUpdate;
-      return this.isFromFuture ?
-        `这个存档来自${TimeSpan.fromMilliseconds(-ms).toString()}后的未来。` :
-        `这个存档在${TimeSpan.fromMilliseconds(ms).toString()}前打开过。`;
+      return this.isFromFuture
+        ? $t('ui_modal_import_future_save', [
+            TimeSpan.fromMilliseconds(-ms).toString(),
+          ])
+        : $t('ui_modal_import_last_opened', [
+            TimeSpan.fromMilliseconds(ms).toString(),
+          ]);
     },
     offlineType() {
       // We update here in the computed method instead of elsewhere because otherwise it initializes the text
@@ -61,21 +69,24 @@ export default {
 
       switch (this.offlineImport) {
         case OFFLINE_PROGRESS_TYPE.IMPORTED:
-          return "使用导入存档的设置";
+          return $t('ui_modal_import_offline_mode_imported');
         case OFFLINE_PROGRESS_TYPE.LOCAL:
-          return "使用当前存档点设置";
+          return $t('ui_modal_import_offline_mode_local');
         case OFFLINE_PROGRESS_TYPE.IGNORED:
-          return "不计算离线进度";
+          return $t('ui_modal_import_offline_mode_ignored');
         default:
-          throw new Error("Unrecognized offline progress setting for importing");
+          throw new Error(
+            'Unrecognized offline progress setting for importing',
+          );
       }
     },
     offlineDetails() {
       if (this.offlineImport === OFFLINE_PROGRESS_TYPE.IGNORED) {
-        return `导入存档时将不计算离线进度。`;
+        return $t('ui_modal_import_offline_no_progress');
       }
-      if (!GameStorage.offlineEnabled) return "此设置将会导致你的存档在导入后不会计算离线进度。";
-      if (this.isFromFuture) return "由于系统时钟的时间不一致，这将无法计算离线进度。";
+      if (!GameStorage.offlineEnabled)
+        return $t('ui_modal_import_offline_disabled');
+      if (this.isFromFuture) return $t('ui_modal_import_offline_clock');
 
       const durationInMs = Date.now() - this.player.lastUpdate;
       const ticks = GameStorage.maxOfflineTicks(durationInMs);
@@ -83,17 +94,17 @@ export default {
 ${TimeSpan.fromMilliseconds(durationInMs / ticks).toStringShort()} each.`;
     },
     importYourSave() {
-      return $t("importYourSave");
+      return $t('importYourSave');
     },
     fileNameText() {
-      return $t("fileName");
+      return $t('fileName');
     },
     dumpling() {
-      return $t("jiaozi", null, true);
+      return $t('jiaozi', null, true);
     },
     importText() {
-      return $t("imp");
-    }
+      return $t('imp');
+    },
   },
   mounted() {
     this.$refs.input.select();
@@ -112,7 +123,8 @@ ${TimeSpan.fromMilliseconds(durationInMs / ticks).toStringShort()} each.`;
       switch (this.offlineImport) {
         case OFFLINE_PROGRESS_TYPE.IMPORTED:
           // These are default values from a new save, used if importing from pre-reality where these props don't exist
-          GameStorage.offlineEnabled = this.player.options.offlineProgress ?? true;
+          GameStorage.offlineEnabled =
+            this.player.options.offlineProgress ?? true;
           GameStorage.offlineTicks = this.player.options.offlineTicks ?? 1e5;
           break;
         case OFFLINE_PROGRESS_TYPE.LOCAL:
@@ -157,7 +169,7 @@ ${TimeSpan.fromMilliseconds(durationInMs / ticks).toStringShort()} each.`;
         <div>{{ dumpling }}: {{ formatPostBreak(jiaozi, 2, 1) }}</div>
         
         <div class="c-modal-import__warning">
-          (你当前的存档将会被覆盖！)
+          {{ $t('ui_modal_import_overwrite_warning') }}
         </div>
         <br>
         <div>
@@ -166,13 +178,13 @@ ${TimeSpan.fromMilliseconds(durationInMs / ticks).toStringShort()} each.`;
             class="o-primary-btn"
             @click="changeOfflineSetting"
           >
-            离线进度: {{ offlineType }}
+            {{ $t('ui_modal_import_offline_label') }}: {{ offlineType }}
           </div>
           <span v-html="offlineDetails" />
         </div>
       </template>
       <div v-else-if="hasInput">
-        存档无效:
+        {{ $t('ui_modal_import_invalid_save') }}:
         <br>
         {{ saveCheckString }}
       </div>
@@ -191,5 +203,5 @@ ${TimeSpan.fromMilliseconds(durationInMs / ticks).toStringShort()} each.`;
       {{ importText }}
     </PrimaryButton>
   </ModalWrapperChoice>
-  `
-}
+  `,
+};

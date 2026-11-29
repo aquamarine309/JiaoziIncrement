@@ -1,10 +1,11 @@
-import { GameDatabase } from "./secret-formula/game-database.js";
+import { GameDatabase } from './secret-formula/game-database.js';
 
 class AwayProgress {
   constructor(config) {
     this.name = config.name;
     this.forcedName = config.forcedName;
-    this.isUnlocked = () => config.isUnlocked() || player.records.fullGameCompletions > 0;
+    this.isUnlocked = () =>
+      config.isUnlocked() || player.records.fullGameCompletions > 0;
     this.awayOption = config.awayOption ?? this.name;
     this.showOption = config.showOption ?? true;
     // This is an array of strings, each one the name of the next entry in the player object to navigate to
@@ -12,7 +13,7 @@ class AwayProgress {
     this.reference = config.reference ?? [this.name];
     // Most of the entries in offline progress are props which can be directly read from the player object, but eg. for
     // achievements the raw data is an array of bitmasks. This structure allows generic support for indirect values.
-    this.applyFn = config.applyFn ?? (x => x);
+    this.applyFn = config.applyFn ?? ((x) => x);
     this.classObjectReference = config.classObjectReference ?? this.awayOption;
     this.appearsInAwayModal = config.appearsInAwayModal ?? true;
   }
@@ -27,9 +28,10 @@ class AwayProgress {
 
   get classObject() {
     // Format the camelCase name to kebab-case
-    return `c-modal-away-progress__${
-      this.classObjectReference.replace(/[A-Z]/gu, match => `-${match.toLowerCase()}`)
-    }`;
+    return `c-modal-away-progress__${this.classObjectReference.replace(
+      /[A-Z]/gu,
+      (match) => `-${match.toLowerCase()}`,
+    )}`;
   }
 
   get formatName() {

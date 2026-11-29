@@ -1,24 +1,24 @@
-import AutobuyerBox from "./AutobuyerBox.js";
-import AutobuyerDropdownEntry from "./AutobuyerDropdownEntry.js";
-import AutobuyerInput from "./AutobuyerInput.js";
-import AutobuyerIntervalButton from "./AutobuyerIntervalButton.js";
-import ExpandingControlBox from "../../ExpandingControlBox.js";
+import AutobuyerBox from './AutobuyerBox.js';
+import AutobuyerDropdownEntry from './AutobuyerDropdownEntry.js';
+import AutobuyerInput from './AutobuyerInput.js';
+import AutobuyerIntervalButton from './AutobuyerIntervalButton.js';
+import ExpandingControlBox from '../../ExpandingControlBox.js';
 
 export default {
-  name: "SimulationAutobuyerBox",
+  name: 'SimulationAutobuyerBox',
   components: {
     AutobuyerBox,
     AutobuyerIntervalButton,
     AutobuyerInput,
     ExpandingControlBox,
-    AutobuyerDropdownEntry
+    AutobuyerDropdownEntry,
   },
   props: {
     isModal: {
       type: Boolean,
       required: false,
-      default: false
-    }
+      default: false,
+    },
   },
   data() {
     return {
@@ -32,19 +32,19 @@ export default {
   computed: {
     autobuyer: () => Autobuyer.simulation,
     modes: () => [
-AUTO_SIMULATION_MODE.AMOUNT,
-AUTO_SIMULATION_MODE.TIME,
-AUTO_SIMULATION_MODE.X_HIGHEST,
-]
+      AUTO_SIMULATION_MODE.AMOUNT,
+      AUTO_SIMULATION_MODE.TIME,
+      AUTO_SIMULATION_MODE.X_HIGHEST,
+    ],
   },
   watch: {
     increaseWithMult(newValue) {
       this.autobuyer.increaseWithMult = newValue;
-    }
+    },
   },
   methods: {
     update() {
-      this.hasMaxedInterval = true
+      this.hasMaxedInterval = true;
       this.mode = this.autobuyer.mode;
       this.hasAdditionalModes = this.autobuyer.hasAdditionalModes;
       this.postBreak = this.hasMaxedInterval;
@@ -54,30 +54,30 @@ AUTO_SIMULATION_MODE.X_HIGHEST,
       switch (mode) {
         case AUTO_SIMULATION_MODE.AMOUNT:
           return {
-            title: $t("simulation_amount"),
-              input: {
-                property: "amount",
-                type: "decimal"
-              },
+            title: $t('simulation_amount'),
+            input: {
+              property: 'amount',
+              type: 'decimal',
+            },
           };
         case AUTO_SIMULATION_MODE.TIME:
           return {
-            title: $t("simulation_time"),
-              input: {
-                property: "time",
-                type: "float"
-              },
+            title: $t('simulation_time'),
+            input: {
+              property: 'time',
+              type: 'float',
+            },
           };
         case AUTO_SIMULATION_MODE.X_HIGHEST:
           return {
-            title: $t("simulation_x_highest"),
-              input: {
-                property: "xHighest",
-                type: "decimal"
-              },
+            title: $t('simulation_x_highest'),
+            input: {
+              property: 'xHighest',
+              type: 'decimal',
+            },
           };
       }
-      throw new Error("Unknown Simulation mode");
+      throw new Error('Unknown Simulation mode');
     },
     modeName(mode) {
       return this.modeProps(mode).title;
@@ -149,5 +149,5 @@ AUTO_SIMULATION_MODE.X_HIGHEST,
       </label>
     </template>
   </AutobuyerBox>
-  `
-}
+  `,
+};

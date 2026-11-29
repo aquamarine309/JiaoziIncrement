@@ -1,4 +1,4 @@
-import { AutobuyerState } from "./autobuyer.js";
+import { AutobuyerState } from './autobuyer.js';
 
 export class SCMultAutobuyerState extends AutobuyerState {
   get data() {
@@ -6,7 +6,7 @@ export class SCMultAutobuyerState extends AutobuyerState {
   }
 
   get name() {
-    return $t("scMultiplier");
+    return $t('scMultiplier');
   }
 
   get isUnlocked() {

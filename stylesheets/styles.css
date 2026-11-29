@@ -61,18 +61,18 @@ html {
   --color-notification: red;
   --color-overlay: rgba(30, 30, 50, 70%);
   --sidebar-width: 12.8rem;
-  --color-jiaozi: #D286FA;
-  --color-money: #F5DB38;
-  --color-collection: #2AB4F8;
-  --color-rarity-uncommon: #2AF838;
-  --color-rarity-rare: #D296FF;
-  --color-rarity-epic: #F8A82A;
-  --color-rarity-legendary: #F8EE2A;
-  --color-steamer: #27CE72;
+  --color-jiaozi: #d286fa;
+  --color-money: #f5db38;
+  --color-collection: #2ab4f8;
+  --color-rarity-uncommon: #2af838;
+  --color-rarity-rare: #d296ff;
+  --color-rarity-epic: #f8a82a;
+  --color-rarity-legendary: #f8ee2a;
+  --color-steamer: #27ce72;
   --color-prestige--accent: white;
   --color-background: white;
   --color-simulation: #d296ff;
-  --color-ending: #FBB368;
+  --color-ending: #fbb368;
   --color-background-locked: #d6d6d6;
 }
 
@@ -91,7 +91,7 @@ html {
   --color-rarity-rare: #c185ee;
   --color-rarity-epic: #e79719;
   --color-rarity-legendary: #e7dd19;
-  --color-steamer: #27CE72;
+  --color-steamer: #27ce72;
 }
 
 :root .t-dark {
@@ -129,7 +129,6 @@ html {
   --color-notification: yellow;
   --color-overlay: rgba(60, 60, 100, 50%);
   --color-prestige--accent: black;
-
 }
 
 :root .t-amoled-metro {
@@ -198,86 +197,74 @@ html {
 }
 
 :root .t-s12 {
+  --color-good: #95e48b;
 
-  --color-good: #95E48B;
-
-  --color-good-dark: #3EBA01;
+  --color-good-dark: #3eba01;
   --color-bad: #e98d7e;
   --color-prestige--accent: white;
   --color-accent: #9bbeda;
   --color-base: #f3f3f3;
-  --color-money: #FCD86B;
-  --color-collection: #6BC4FC;
-  --color-steamer: #3EE181;
-  --color-simulation: #DEA7FD;
-  --color-background: rgba(255, 255, 255, 10%)
+  --color-money: #fcd86b;
+  --color-collection: #6bc4fc;
+  --color-steamer: #3ee181;
+  --color-simulation: #dea7fd;
+  --color-background: rgba(255, 255, 255, 10%);
 }
 
 @font-face {
-  font-family: "Open Sans Condensed";
+  font-family: 'Open Sans Condensed';
   font-style: normal;
   font-weight: 300;
   src:
-    local("Open Sans Cond Light"),
-    local("OpenSans-CondensedLight"),
-    url("https://fonts.gstatic.com/s/opensanscondensed/v10/gk5FxslNkTTHtojXrkp-xBEur64QvLD-0IbiAdTUNXE.woff2") format("woff2");
+    local('Open Sans Cond Light'),
+    local('OpenSans-CondensedLight'),
+    url('https://fonts.gstatic.com/s/opensanscondensed/v10/gk5FxslNkTTHtojXrkp-xBEur64QvLD-0IbiAdTUNXE.woff2')
+      format('woff2');
   unicode-range:
-    U+0000-00FF,
-    U+0131,
-    U+0152-0153,
-    U+02C6,
-    U+02DA,
-    U+02DC,
-    U+2000-206F,
-    U+2074,
-    U+20AC,
-    U+2212,
-    U+2215,
-    U+E0FF,
-    U+EFFD,
-    U+F000;
+    U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F,
+    U+2074, U+20AC, U+2212, U+2215, U+E0FF, U+EFFD, U+F000;
 }
 
 @font-face {
   font-family: Typewriter;
-  src: url("BlobEmoji-Bold.ttf"), url("MonospaceTypewriter.ttf");
+  src: url('BlobEmoji-Bold.ttf'), url('MonospaceTypewriter.ttf');
 }
 
 @font-face {
-  font-family: "Noto Sans";
-  src: url("MonospaceTypewriter.ttf");
+  font-family: 'Noto Sans';
+  src: url('MonospaceTypewriter.ttf');
   unicode-range: U+F420-F430, U+2BC5-2BC6;
 }
 
 @font-face {
   font-family: Runescape;
-  src: url("Runescape.ttf");
+  src: url('Runescape.ttf');
 }
 
 @font-face {
   font-family: Barrio;
-  src: url("Barrio-Regular.ttf");
+  src: url('Barrio-Regular.ttf');
 }
 
 @font-face {
-  font-family: "Font Awesome";
-  src: url("fa-solid-900.ttf");
+  font-family: 'Font Awesome';
+  src: url('fa-solid-900.ttf');
 }
 
 @font-face {
   font-family: Typewriter;
-  src: url("MonospaceTypewriter.ttf");
+  src: url('MonospaceTypewriter.ttf');
 }
 
 @font-face {
-  font-family: "Xia Lu Wen Kai";
-  src: url("XiaLuWenKai-Light.ttf");
+  font-family: 'Xia Lu Wen Kai';
+  src: url('XiaLuWenKai-Light.ttf');
   font-weight: normal;
 }
 
 @font-face {
-  font-family: "Xia Lu Wen Kai";
-  src: url("XiaLuWenKai-Medium.ttf");
+  font-family: 'Xia Lu Wen Kai';
+  src: url('XiaLuWenKai-Medium.ttf');
   font-weight: bold;
 }
 
@@ -290,7 +277,7 @@ body {
   width: 100%;
   height: 100%;
   text-align: center;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   font-size: 1.1rem;
   font-weight: 300;
   line-height: 1.5;
@@ -306,7 +293,7 @@ body {
   height: 100%;
   justify-content: flex-start;
   align-items: stretch;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   background: none;
   margin: auto;
 }
@@ -337,7 +324,7 @@ button:focus {
 
 .o-primary-btn {
   height: 2.5rem;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   font-size: 1.3rem;
   font-weight: bold;
   color: var(--color-text);
@@ -390,7 +377,7 @@ button:focus {
 .fa,
 .far,
 .fas {
-  font-family: "Font Awesome 6 Free" !important;
+  font-family: 'Font Awesome 6 Free' !important;
 }
 
 #browser-warning {
@@ -409,14 +396,13 @@ button:focus {
   height: 100%;
   position: absolute;
   z-index: 999;
-  background: url("../images/loading.png") no-repeat;
+  background: url('../images/loading.png') no-repeat;
   background-color: black;
   background-position-x: 50%;
   background-position-y: 50%;
   -webkit-background-size: cover;
   background-size: cover;
 }
-
 
 h1,
 h2,
@@ -554,7 +540,7 @@ strong {
   font-weight: 700;
 }
 
-header ul li+li+li {
+header ul li + li + li {
   width: 89px;
   border-right: none;
 }
@@ -645,7 +631,7 @@ br {
 }
 
 [ach-tooltip]::after {
-  content: " ";
+  content: ' ';
   width: 0;
   position: absolute;
   bottom: 100%;
@@ -704,7 +690,7 @@ br {
 
 .o-notification {
   white-space: nowrap;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   font-size: 1.3rem;
   font-weight: bold;
   color: black;
@@ -805,9 +791,8 @@ br {
 
 /* #endregion o-notification */
 
-
 .o-tab-btn::before {
-  content: "";
+  content: '';
   width: 0;
   height: 100%;
   position: absolute;
@@ -859,7 +844,9 @@ br {
 
 .t-dark .c-sidebar-resource h2,
 .t-dark-metro .c-sidebar-resource h2 {
-  text-shadow: 0 0 0.1rem rgba(0, 0, 0, 50%), -0.1rem 0.1rem 0.1rem rgba(0, 0, 0, 80%);
+  text-shadow:
+    0 0 0.1rem rgba(0, 0, 0, 50%),
+    -0.1rem 0.1rem 0.1rem rgba(0, 0, 0, 80%);
 }
 
 .c-sidebar-resource__information {
@@ -877,7 +864,7 @@ br {
 
 .o-tab-btn {
   white-space: nowrap;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   font-size: 1.8rem;
   font-weight: bold;
   color: var(--color-text);
@@ -945,7 +932,7 @@ br {
   transition-delay: 0s;
 }
 
-.c-modern-sidebar>.o-tab-btn {
+.c-modern-sidebar > .o-tab-btn {
   border-left-width: 0;
 }
 
@@ -967,7 +954,7 @@ br {
 }
 
 .o-tab-btn::after {
-  content: "";
+  content: '';
   width: 0;
   height: 0;
   position: absolute;
@@ -1001,7 +988,9 @@ br {
   opacity: 0;
   padding: 0.5rem;
   padding-left: 0;
-  transition: pointer-events 0s linear 0s, all 0.15s linear 0.2s;
+  transition:
+    pointer-events 0s linear 0s,
+    all 0.15s linear 0.2s;
   pointer-events: none;
 }
 
@@ -1038,7 +1027,7 @@ br {
 }
 
 .o-subtab__tooltip::after {
-  content: " ";
+  content: ' ';
   width: 0;
   position: absolute;
   bottom: 0;
@@ -1139,7 +1128,7 @@ br {
 }
 
 .infotooltip .infotooltiptext::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 2.8rem;
   right: 100%;
@@ -1177,7 +1166,6 @@ br {
 .t-s4 .game-container {
   border-radius: 0 !important;
 }
-
 
 .c-game-header__jiaozi {
   font-size: 2.5rem;
@@ -1259,7 +1247,6 @@ br {
   color: #e0e0e0;
 }
 
-
 .t-normal .c-game-header__jiaozi {
   color: var(--color-accent);
 }
@@ -1277,11 +1264,19 @@ br {
 }
 
 .o-maker-row:nth-child(odd) {
-  background: linear-gradient(to right, rgba(226, 161, 255, 0.5) 60%, rgba(226, 161, 255, 0.1));
+  background: linear-gradient(
+    to right,
+    rgba(226, 161, 255, 0.5) 60%,
+    rgba(226, 161, 255, 0.1)
+  );
 }
 
 .o-maker-row:nth-child(even) {
-  background: linear-gradient(to right, rgba(44, 255, 249, 0.5) 60%, rgba(44, 255, 249, 0.1));
+  background: linear-gradient(
+    to right,
+    rgba(44, 255, 249, 0.5) 60%,
+    rgba(44, 255, 249, 0.1)
+  );
 }
 
 .o-maker-row {
@@ -1359,7 +1354,10 @@ br {
   font-size: 3rem;
   background-color: #ec3635;
   color: var(--color-money);
-  transition: transform ease-in 0.1s, background-color ease-in 0.1s, box-shadow ease-in 0.25s;
+  transition:
+    transform ease-in 0.1s,
+    background-color ease-in 0.1s,
+    box-shadow ease-in 0.25s;
   border-radius: var(--var-border-radius, 0.5rem);
   outline: 0;
   cursor: pointer;
@@ -1432,7 +1430,7 @@ br {
   width: 32rem;
   height: 8rem;
   border-radius: var(--var-border-radius, 0.75rem);
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   font-size: 1.15rem;
   font-weight: bold;
   border: 0.2rem solid var(--color-bad);
@@ -1521,7 +1519,7 @@ br {
 }
 
 .c-tooltip-arrow {
-  content: " ";
+  content: ' ';
   width: 0;
   position: absolute;
   z-index: 4;
@@ -1583,7 +1581,6 @@ br {
 
 /* #endregion CustomizeableTooltip */
 
-
 .o-collection-image {
   width: 15rem;
   height: 15rem;
@@ -1600,10 +1597,11 @@ br {
   justify-content: space-around;
   align-items: center;
   border-radius: var(--var-border-radius, 0.5rem);
-  background-color: #2AB4F855;
+  background-color: #2ab4f855;
   margin: 2rem;
-  box-shadow: 0 0 0.8rem 0.6rem #2AB4F855 inset,
-    0.6rem 0.6rem 0.8rem 0.2rem #2AB4F822;
+  box-shadow:
+    0 0 0.8rem 0.6rem #2ab4f855 inset,
+    0.6rem 0.6rem 0.8rem 0.2rem #2ab4f822;
   text-shadow: 0.1rem 0.1rem rgba(0, 0, 0, 30%);
 }
 
@@ -1618,8 +1616,8 @@ br {
 }
 
 .o-collection-grid--inactive {
-  box-shadow: 0 0 0.6rem 0.3rem #2AB4F822 inset;
-  background-color: #2AB4F822;
+  box-shadow: 0 0 0.6rem 0.3rem #2ab4f822 inset;
+  background-color: #2ab4f822;
 }
 
 .o-collection-name {
@@ -1637,7 +1635,7 @@ br {
   display: flex;
   flex-direction: column;
   flex-wrap: nowrap;
-  background-color: #2AB4F822;
+  background-color: #2ab4f822;
 }
 
 .o-collection-row {
@@ -1653,7 +1651,8 @@ br {
 .o-collection-grid--locked {
   color: var(--color-text);
   border-color: rgba(0, 0, 0, 20%);
-  box-shadow: 0 0 1.6rem 0.8rem #6664 inset,
+  box-shadow:
+    0 0 1.6rem 0.8rem #6664 inset,
     0.6rem 0.6rem 1.6rem 0.8rem #6661;
   background-color: #6664;
 }
@@ -1674,14 +1673,18 @@ br {
 
 .c-modal {
   text-align: center;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   font-size: 1.4rem;
   color: var(--color-text);
   background-color: var(--color-base);
   border: var(--var-border-width, 0.3rem) solid black;
   border-radius: var(--var-border-radius, 0.6rem);
   padding: 1rem;
-  transition: all 0.2s, left 0s, top 0s, transform 0s;
+  transition:
+    all 0.2s,
+    left 0s,
+    top 0s,
+    transform 0s;
 }
 
 .t-amoled .c-modal,
@@ -1785,7 +1788,7 @@ br {
 }
 
 .c-modal__confirmation-toggle__tooltip::after {
-  content: " ";
+  content: ' ';
   width: 0;
   position: absolute;
   bottom: 0;
@@ -1804,16 +1807,21 @@ br {
   opacity: 1;
 }
 
-.s-base--metro .c-modal__confirmation-toggle:hover .c-modal__confirmation-toggle__tooltip {
+.s-base--metro
+  .c-modal__confirmation-toggle:hover
+  .c-modal__confirmation-toggle__tooltip {
   bottom: calc(100% + 0.7rem);
 }
 
-.c-modal__confirmation-toggle:hover .c-modal__confirmation-toggle__tooltip::after {
+.c-modal__confirmation-toggle:hover
+  .c-modal__confirmation-toggle__tooltip::after {
   border-top-width: 0.6rem;
   margin-bottom: -0.8rem;
 }
 
-.s-base--metro .c-modal__confirmation-toggle:hover .c-modal__confirmation-toggle__tooltip::after {
+.s-base--metro
+  .c-modal__confirmation-toggle:hover
+  .c-modal__confirmation-toggle__tooltip::after {
   margin-bottom: -0.7rem;
 }
 
@@ -1914,7 +1922,7 @@ br {
   margin-top: 0.3rem;
 }
 
-.c-modal-hard-reset-info>div {
+.c-modal-hard-reset-info > div {
   margin-top: 0.2rem;
 }
 
@@ -1962,7 +1970,7 @@ br {
 
 /* #region c-modal-import */
 
-.c-modal-import__save-info>div {
+.c-modal-import__save-info > div {
   margin-top: 0.2rem;
 }
 
@@ -1981,7 +1989,6 @@ br {
 }
 
 /* #endregion c-modal-import */
-
 
 /* #endregion c-modal-import-tree */
 
@@ -2041,7 +2048,7 @@ br {
   align-items: center;
 }
 
-.l-modal-store-content>img {
+.l-modal-store-content > img {
   height: 25rem;
 }
 
@@ -2091,7 +2098,6 @@ br {
 }
 
 /* #region c-modal-hotkeys */
-
 
 @keyframes a-modal-overlay-fadein {
   from {
@@ -2156,7 +2162,7 @@ br {
 }
 
 .c-file-import::before {
-  content: " ";
+  content: ' ';
   font-size: 100rem;
   padding: 10rem 20rem;
   cursor: pointer;
@@ -2270,7 +2276,6 @@ br {
 
 /* #region c-modal-import */
 
-
 .l-options-grid__notations-header {
   display: flex;
   flex-direction: row;
@@ -2306,7 +2311,7 @@ br {
   box-shadow: 0 0 0.7rem 0.2rem #111111;
 }
 
-.c-modal-import__save-info>div {
+.c-modal-import__save-info > div {
   margin-top: 0.2rem;
 }
 
@@ -2330,7 +2335,13 @@ br {
 kbd {
   display: inline-block;
   vertical-align: middle;
-  font: 1.1rem SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  font:
+    1.1rem SFMono-Regular,
+    Consolas,
+    'Liberation Mono',
+    Menlo,
+    Courier,
+    monospace;
   line-height: 1rem;
   color: #444d56;
   background-color: #fafbfc;
@@ -2453,9 +2464,9 @@ kbd {
   align-items: center;
   flex-direction: column;
   height: 4rem;
-  border: 0.2rem solid #2AB4F8;
+  border: 0.2rem solid #2ab4f8;
   border-radius: var(--var-border-radius, 0.6rem);
-  background-color: #2AB4F8bb;
+  background-color: #2ab4f8bb;
   transition-duration: 0.2s;
   flex: 1;
   margin: 0 0.2rem;
@@ -2491,7 +2502,7 @@ kbd {
 
 .o-activate-btn--disabled:hover {
   background-color: #367593;
-  border-color: #4688A9;
+  border-color: #4688a9;
 }
 
 .o-amplify-btn--disabled {
@@ -2508,13 +2519,13 @@ kbd {
   align-items: center;
   margin: 2rem 4rem;
   height: 5rem;
-  border: 0.2rem solid #2AB4F8;
+  border: 0.2rem solid #2ab4f8;
   border-radius: var(--var-border-radius, 0.6rem);
-  background-color: #2AB4F822;
+  background-color: #2ab4f822;
 }
 
 .o-col-reset-btn--active {
-  background-color: #2AB4F866;
+  background-color: #2ab4f866;
 }
 
 /* NotationModal */
@@ -2827,7 +2838,7 @@ kbd {
 
   /* Align percents on center */
   text-align: center;
-  background-image: linear-gradient(to right, #99CCFF, #99ffcc);
+  background-image: linear-gradient(to right, #99ccff, #99ffcc);
   border-radius: inherit;
   transition-duration: 0.1s;
   pointer-events: none;
@@ -3205,7 +3216,7 @@ kbd {
   align-items: center;
   text-align: center;
   text-align-last: center;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   font-size: 1rem;
   color: black;
   border-radius: var(--var-border-radius, 0.4rem);
@@ -3443,7 +3454,6 @@ properly on certain themes. */
 
 /* #endregion Autobuyers */
 
-
 .c-autobuyer-buy-box {
   display: flex;
   width: 86rem;
@@ -3492,11 +3502,13 @@ properly on certain themes. */
 }
 
 .l-autobuyer-choice:first-child {
-  border-radius: var(--var-border-radius, 0.5rem) var(--var-border-radius, 0.5rem) 0 0;
+  border-radius: var(--var-border-radius, 0.5rem)
+    var(--var-border-radius, 0.5rem) 0 0;
 }
 
 .l-autobuyer-choice:last-child {
-  border-radius: 0 0 var(--var-border-radius, 0.5rem) var(--var-border-radius, 0.5rem);
+  border-radius: 0 0 var(--var-border-radius, 0.5rem)
+    var(--var-border-radius, 0.5rem);
 }
 
 .l-wrapper-apom {
@@ -3601,11 +3613,10 @@ properly on certain themes. */
 }
 
 .c-sale-pos {
-  z-index: 1
+  z-index: 1;
 }
 
-@media print,
-screen and (max-width: 960px) {
+@media print, screen and (max-width: 960px) {
   div.wrapper {
     width: auto;
     margin: 0;
@@ -3641,8 +3652,7 @@ screen and (max-width: 960px) {
   }
 }
 
-@media print,
-screen and (max-width: 720px) {
+@media print, screen and (max-width: 720px) {
   body {
     word-wrap: break-word;
   }
@@ -3657,8 +3667,7 @@ screen and (max-width: 720px) {
   }
 }
 
-@media print,
-screen and (max-width: 480px) {
+@media print, screen and (max-width: 480px) {
   body {
     padding: 15px;
   }
@@ -3668,7 +3677,7 @@ screen and (max-width: 480px) {
   }
 
   header li,
-  header ul li+li+li {
+  header ul li + li + li {
     width: 33%;
   }
 }
@@ -3705,7 +3714,6 @@ screen and (max-width: 480px) {
 }
 
 @keyframes a-spin4d {
-
   0%,
   100% {
     transform: scale(1) rotate3d(5.2, -2.8, 1.4, 0deg);
@@ -3733,7 +3741,6 @@ screen and (max-width: 480px) {
 }
 
 @keyframes a-implode {
-
   0%,
   100% {
     transform: scale(1);
@@ -3879,15 +3886,13 @@ screen and (max-width: 480px) {
 .o-prestige-button {
   width: 22rem;
   height: 7rem;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   font-size: 1.1rem;
   border: var(--var-border-width, 0.2rem) solid;
   border-radius: var(--var-border-radius, 0.4rem);
   transition-duration: 0.2s;
   cursor: pointer;
 }
-
-
 
 .o-prestige-button br {
   pointer-events: none;
@@ -4202,7 +4207,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 .o-steamer-upgrade-btn {
   width: 19rem;
   height: 9rem;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   font-size: 1rem;
   font-weight: bold;
   color: white;
@@ -4243,7 +4248,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 /* #region o-steamer-upgrade-btn--color-2 */
 
 .o-steamer-upgrade-btn--color-2.o-steamer-upgrade-btn--available:hover {
-  background-color: #FFFF99;
+  background-color: #ffff99;
 }
 
 .t-dark .o-steamer-upgrade-btn--color-2.o-steamer-upgrade-btn--available:hover,
@@ -4252,7 +4257,8 @@ o-tab-btn--collections .o-subtab__tooltip {
   background-color: #ffff99;
 }
 
-.s-base--metro .o-steamer-upgrade-btn--color-2.o-steamer-upgrade-btn--available:hover {
+.s-base--metro
+  .o-steamer-upgrade-btn--color-2.o-steamer-upgrade-btn--available:hover {
   background-color: #ffff99;
 }
 
@@ -4270,7 +4276,8 @@ o-tab-btn--collections .o-subtab__tooltip {
   background-color: #ffd600;
 }
 
-.s-base--metro .o-steamer-upgrade-btn--color-3.o-steamer-upgrade-btn--available:hover {
+.s-base--metro
+  .o-steamer-upgrade-btn--color-3.o-steamer-upgrade-btn--available:hover {
   background-color: #ffeb3b;
 }
 
@@ -4288,7 +4295,8 @@ o-tab-btn--collections .o-subtab__tooltip {
   background-color: #00e5ff;
 }
 
-.s-base--metro .o-steamer-upgrade-btn--color-4.o-steamer-upgrade-btn--available:hover {
+.s-base--metro
+  .o-steamer-upgrade-btn--color-4.o-steamer-upgrade-btn--available:hover {
   background-color: #00bcd4;
 }
 
@@ -4316,18 +4324,22 @@ o-tab-btn--collections .o-subtab__tooltip {
   background-color: #1f1f1f;
 }
 
-.t-dark .o-steamer-upgrade-btn--multiplier.o-steamer-upgrade-btn--available:hover,
+.t-dark
+  .o-steamer-upgrade-btn--multiplier.o-steamer-upgrade-btn--available:hover,
 .t-s6 .o-steamer-upgrade-btn--multiplier.o-steamer-upgrade-btn--available:hover,
-.t-s10 .o-steamer-upgrade-btn--multiplier.o-steamer-upgrade-btn--available:hover {
+.t-s10
+  .o-steamer-upgrade-btn--multiplier.o-steamer-upgrade-btn--available:hover {
   color: white;
 }
 
-.s-base--metro .o-steamer-upgrade-btn--multiplier.o-steamer-upgrade-btn--available {
+.s-base--metro
+  .o-steamer-upgrade-btn--multiplier.o-steamer-upgrade-btn--available {
   color: #e53935;
   border-color: #00bcd4;
 }
 
-.s-base--metro .o-steamer-upgrade-btn--multiplier.o-steamer-upgrade-btn--available:hover {
+.s-base--metro
+  .o-steamer-upgrade-btn--multiplier.o-steamer-upgrade-btn--available:hover {
   color: black;
   background-color: #00bcd4;
   border-color: black;
@@ -4339,7 +4351,8 @@ o-tab-btn--collections .o-subtab__tooltip {
   border-color: #dbd242;
 }
 
-.t-s1 .o-steamer-upgrade-btn--multiplier.o-steamer-upgrade-btn--available:hover {
+.t-s1
+  .o-steamer-upgrade-btn--multiplier.o-steamer-upgrade-btn--available:hover {
   color: black;
   background-color: white;
 }
@@ -4505,7 +4518,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 }
 
 .h2p-tooltip::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 0.6rem;
   left: 100%;
@@ -4536,7 +4549,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 }
 
 .o-stuffing-btn--cannot-big-reset {
-  background-color: #2AB4F888;
+  background-color: #2ab4f888;
 }
 
 .o-stuffing-btn--cannot-big-reset:hover {
@@ -4548,7 +4561,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 }
 
 .tutorial--glow::after {
-  content: "";
+  content: '';
   width: 100%;
   height: 100%;
   position: absolute;
@@ -4577,7 +4590,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 .fa,
 .far,
 .fas {
-  font-family: "Font Awesome 6 Free" !important;
+  font-family: 'Font Awesome 6 Free' !important;
 }
 
 .c-steamer-pos {
@@ -4902,7 +4915,9 @@ o-tab-btn--collections .o-subtab__tooltip {
   border-radius: var(--var-border-radius, 0.5rem);
   box-sizing: border-box;
   padding: 0.5rem 0.4rem;
-  transition: all 0.2s, visibility 0s;
+  transition:
+    all 0.2s,
+    visibility 0s;
 }
 
 .c-challenge-box--normal {
@@ -4949,7 +4964,7 @@ o-tab-btn--collections .o-subtab__tooltip {
   top: -2.2rem;
 }
 
-.l-challenge-box>* {
+.l-challenge-box > * {
   flex-shrink: 0;
 }
 
@@ -4972,13 +4987,15 @@ o-tab-btn--collections .o-subtab__tooltip {
 .o-challenge-btn {
   width: 15rem;
   height: 3rem;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   font-size: 1.2rem;
   font-weight: bold;
   border: var(--var-border-width, 0.3rem) solid #127a20;
   border-radius: var(--var-border-radius, 1rem);
   margin-bottom: 0.5rem;
-  transition: all 0.2s, visibility 0s;
+  transition:
+    all 0.2s,
+    visibility 0s;
   cursor: pointer;
 }
 
@@ -5386,11 +5403,19 @@ o-tab-btn--collections .o-subtab__tooltip {
 }
 
 .o-factory-row:nth-child(odd) {
-  background: linear-gradient(to right, rgba(255, 152, 136, 0.5) 60%, rgba(255, 152, 136, 0.1));
+  background: linear-gradient(
+    to right,
+    rgba(255, 152, 136, 0.5) 60%,
+    rgba(255, 152, 136, 0.1)
+  );
 }
 
 .o-factory-row:nth-child(even) {
-  background: linear-gradient(to right, rgba(96, 122, 205, 0.5) 60%, rgba(96, 122, 205, 0.1));
+  background: linear-gradient(
+    to right,
+    rgba(96, 122, 205, 0.5) 60%,
+    rgba(96, 122, 205, 0.1)
+  );
 }
 
 .o-factory-row {
@@ -5537,7 +5562,7 @@ o-tab-btn--collections .o-subtab__tooltip {
   height: 100%;
   font-size: 1.2rem;
   font-weight: bold;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   background: var(--color-background);
   border-style: solid;
   border-width: var(--var-border-width, 0.2rem);
@@ -5617,11 +5642,11 @@ o-tab-btn--collections .o-subtab__tooltip {
 }
 
 .o-task-container {
-  background-color: #24FFC488;
+  background-color: #24ffc488;
   font-size: 1.8rem;
   position: relative;
   margin: 1.5rem;
-  border: 0.2rem solid #27CE72;
+  border: 0.2rem solid #27ce72;
   padding: 1rem;
   display: flex;
   border-radius: var(--var-border-radius, 1rem);
@@ -5640,7 +5665,6 @@ o-tab-btn--collections .o-subtab__tooltip {
   margin: auto 0;
 }
 
-
 .o-task-btn {
   width: 80%;
   height: 5.8rem;
@@ -5652,7 +5676,7 @@ o-tab-btn--collections .o-subtab__tooltip {
   box-shadow: 0.1rem 0.1rem 0.3rem #9cf;
   padding: 1.5rem 1rem;
   color: var(--color-text);
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   transition-duration: 0.2s;
 }
 
@@ -5663,7 +5687,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 .o-task-percents {
   width: 80%;
   height: 1rem;
-  background-color: #27CE72;
+  background-color: #27ce72;
   margin: 1rem 0;
   border-radius: var(--var-border-radius, 0.5rem);
 }
@@ -5717,7 +5741,7 @@ o-tab-btn--collections .o-subtab__tooltip {
   height: 9rem;
   position: relative;
   text-align: center;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   font-size: 0.8rem;
   color: black;
   border: var(--var-border-width, 0.1rem) solid;
@@ -5734,7 +5758,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 
 .o-achievement--hidden {
   background-color: #999999;
-  background-image: url("../images/achhidden.png");
+  background-image: url('../images/achhidden.png');
   border-color: black;
   background-size: cover;
 }
@@ -5767,7 +5791,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 }
 
 .o-achievement__tooltip::after {
-  content: " ";
+  content: ' ';
   width: 0;
   position: absolute;
   bottom: 0;
@@ -5904,7 +5928,6 @@ o-tab-btn--collections .o-subtab__tooltip {
   border-color: #388e3c;
 }
 
-
 /* #endregion t-dark-metro */
 
 /* #region t-metro t-inverted-metro t-s8 */
@@ -5977,7 +6000,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 }
 
 .t-s4 .c-achievements-tab__header--multipliers::after {
-  content: "you can click the colon at the end of this line in any other theme to turn on these achievement images";
+  content: 'you can click the colon at the end of this line in any other theme to turn on these achievement images';
   width: 20rem;
   position: absolute;
   font-size: 0.8rem;
@@ -6162,7 +6185,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 
 .t-dark .c-background-overlay,
 .t-dark-metro .c-background-overlay {
-  background-image: url("./images/dark-bg.png");
+  background-image: url('./images/dark-bg.png');
   background-position: center;
 }
 
@@ -6175,7 +6198,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 }
 
 .t-s1 .c-background-overlay {
-  background: url("./images/s1-bg.svg") no-repeat;
+  background: url('./images/s1-bg.svg') no-repeat;
   background-attachment: fixed;
   background-color: #d72621;
   background-position: center bottom;
@@ -6183,16 +6206,18 @@ o-tab-btn--collections .o-subtab__tooltip {
 }
 
 .t-s1 .c-background-overlay::before {
-  content: "";
+  content: '';
   width: 100%;
   height: 100%;
   position: fixed;
   top: 0;
   left: 0;
-  background-image: url("../images/snow1.png"),
-    url("../images/snow2.png"),
-    url("../images/snow3.png");
-  animation: a-snow 10s linear infinite, a-snow-fade 10s cubic-bezier(0, 0.3, 1, 0.7) infinite;
+  background-image:
+    url('../images/snow1.png'), url('../images/snow2.png'),
+    url('../images/snow3.png');
+  animation:
+    a-snow 10s linear infinite,
+    a-snow-fade 10s cubic-bezier(0, 0.3, 1, 0.7) infinite;
 }
 
 .t-s2 .c-background-overlay {
@@ -6208,7 +6233,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 }
 
 .t-s4 .c-background-overlay::after {
-  content: "";
+  content: '';
   width: 100%;
   height: 100%;
   position: fixed;
@@ -6227,7 +6252,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 .t-s6 .c-background-overlay,
 .t-s10 .c-background-overlay {
   background: black;
-  background-image: url("./images/stars-bg.png");
+  background-image: url('./images/stars-bg.png');
   background-position: center;
   background-size: 100%;
 }
@@ -6260,9 +6285,8 @@ o-tab-btn--collections .o-subtab__tooltip {
   align-items: center;
 }
 
-
 .o-conclude-simulation-btn {
-  font-family: monospace, "Xia Lu Wen Kai";
+  font-family: monospace, 'Xia Lu Wen Kai';
   color: var(--color-text);
   background-color: transparent;
   border: 0.5rem solid var(--color-simulation);
@@ -6307,7 +6331,9 @@ o-tab-btn--collections .o-subtab__tooltip {
   height: 3.4rem;
   justify-content: center;
   align-items: center;
-  font: 1rem Typewriter, "Xia Lu Wen Kai";
+  font:
+    1rem Typewriter,
+    'Xia Lu Wen Kai';
   font-weight: bold;
   color: var(--color-text);
   background-color: var(--color-text-inverted);
@@ -6411,7 +6437,6 @@ o-tab-btn--collections .o-subtab__tooltip {
   cursor: default;
 }
 
-
 .l-wrapper {
   width: 62rem;
 }
@@ -6430,7 +6455,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 .general-tooltip .tooltip-inner {
   width: 20rem;
   text-align: center;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   font-size: 1.4rem;
   line-height: 1.2;
   color: white;
@@ -6458,11 +6483,11 @@ o-tab-btn--collections .o-subtab__tooltip {
   border: solid #dddddd;
 }
 
-.general-tooltip[x-placement^="top"] {
+.general-tooltip[x-placement^='top'] {
   margin-bottom: 5px;
 }
 
-.general-tooltip[x-placement^="top"] .tooltip-arrow {
+.general-tooltip[x-placement^='top'] .tooltip-arrow {
   bottom: -5px;
   left: calc(50% - 5px);
   border-width: 5px 5px 0 !important;
@@ -6473,11 +6498,11 @@ o-tab-btn--collections .o-subtab__tooltip {
   margin-bottom: 0;
 }
 
-.general-tooltip[x-placement^="bottom"] {
+.general-tooltip[x-placement^='bottom'] {
   margin-top: 5px;
 }
 
-.general-tooltip[x-placement^="bottom"] .tooltip-arrow {
+.general-tooltip[x-placement^='bottom'] .tooltip-arrow {
   top: -5px;
   left: calc(50% - 5px);
   border-width: 0 5px 5px;
@@ -6488,11 +6513,11 @@ o-tab-btn--collections .o-subtab__tooltip {
   margin-bottom: 0;
 }
 
-.general-tooltip[x-placement^="right"] {
+.general-tooltip[x-placement^='right'] {
   margin-left: 5px;
 }
 
-.general-tooltip[x-placement^="right"] .tooltip-arrow {
+.general-tooltip[x-placement^='right'] .tooltip-arrow {
   top: calc(50% - 5px);
   left: -5px;
   border-width: 5px 5px 5px 0;
@@ -6503,11 +6528,11 @@ o-tab-btn--collections .o-subtab__tooltip {
   margin-left: 0;
 }
 
-.general-tooltip[x-placement^="left"] {
+.general-tooltip[x-placement^='left'] {
   margin-right: 5px;
 }
 
-.general-tooltip[x-placement^="left"] .tooltip-arrow {
+.general-tooltip[x-placement^='left'] .tooltip-arrow {
   top: calc(50% - 5px);
   right: -5px;
   border-width: 5px 0 5px 5px;
@@ -6530,13 +6555,15 @@ o-tab-btn--collections .o-subtab__tooltip {
   border-color: #f9f9f9;
 }
 
-.general-tooltip[aria-hidden="true"] {
+.general-tooltip[aria-hidden='true'] {
   visibility: hidden;
   opacity: 0;
-  transition: opacity 0.3s, visibility 0.3s;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
 }
 
-.general-tooltip[aria-hidden="false"] {
+.general-tooltip[aria-hidden='false'] {
   visibility: visible;
   opacity: 1;
   transition: opacity 0.3s;
@@ -6588,12 +6615,12 @@ o-tab-btn--collections .o-subtab__tooltip {
   justify-content: center;
   align-items: center;
   background: linear-gradient(45deg, #d6d6d6, #cacaca);
-  border: var(--var-border-width, 0.2rem) solid #876F8F;
+  border: var(--var-border-width, 0.2rem) solid #876f8f;
   border-radius: var(--var-border-radius, 0.5rem);
   transition: box-shadow 0.5s;
   cursor: pointer;
   margin: auto;
-  overflow: hidden
+  overflow: hidden;
 }
 
 @keyframes a-bar-filling-sweep {
@@ -6620,19 +6647,19 @@ o-tab-btn--collections .o-subtab__tooltip {
 
 .o-milestone-progress-bar--reached {
   border-color: var(--color-simulation);
-  box-shadow: 0 0 0.6rem 0.1rem #D0A3DB;
+  box-shadow: 0 0 0.6rem 0.1rem #d0a3db;
 }
 
 .o-milestone-progress-bar--text {
   z-index: 2;
   font-size: 1.2rem;
   color: white;
-  filter: drop-shadow(0.1rem 0.1rem 0.1rem #FF6695);
+  filter: drop-shadow(0.1rem 0.1rem 0.1rem #ff6695);
 }
 
 .o-milestone-progress-bar--filling {
   position: absolute;
-  background-color: #DCAEF2;
+  background-color: #dcaef2;
   opacity: 0.5;
   left: 0;
   height: 100%;
@@ -6654,8 +6681,9 @@ o-tab-btn--collections .o-subtab__tooltip {
   background-color: #2ab4f8aa;
   background-position: center;
   background-repeat: no-repeat;
-  box-shadow: 0 0 0.4rem 0.2rem #2AB4F866 inset,
-    0.15rem 0.15rem 0.4rem 0.2rem #2AB4F822;
+  box-shadow:
+    0 0 0.4rem 0.2rem #2ab4f866 inset,
+    0.15rem 0.15rem 0.4rem 0.2rem #2ab4f822;
 }
 
 .l-collection-set-preview {
@@ -6682,8 +6710,8 @@ o-tab-btn--collections .o-subtab__tooltip {
   justify-content: center;
   align-items: center;
   padding: 0.8rem 0;
-  box-shadow: 0 0 0.6rem 0.3rem #2AB4F822 inset;
-  background-color: #2AB4F822;
+  box-shadow: 0 0 0.6rem 0.3rem #2ab4f822 inset;
+  background-color: #2ab4f822;
   margin: 1rem;
   height: 12rem;
 }
@@ -6703,14 +6731,14 @@ o-tab-btn--collections .o-subtab__tooltip {
   caret-color: var(--color-collection);
   color: white;
   text-align: center;
-  font-family: typewriter, "Xia Lu Wen Kai";
+  font-family: typewriter, 'Xia Lu Wen Kai';
   margin-top: 0.5rem;
   font-size: 1.5rem;
   width: 15rem;
 }
 
 .o-collection-preset__name-input:focus {
-  border-bottom-width: 0.2rem
+  border-bottom-width: 0.2rem;
 }
 
 .l-collection-preset-info--btns {
@@ -6741,7 +6769,7 @@ o-tab-btn--collections .o-subtab__tooltip {
   border: 0.2rem solid var(--color-collection);
   border-radius: var(--var-border-radius, 0.6rem);
   margin: 1rem 0;
-  box-shadow: 0 0 0.6rem 0.3rem #2AB4F822 inset;
+  box-shadow: 0 0 0.6rem 0.3rem #2ab4f822 inset;
 }
 
 .c-collection-preset-container--add {
@@ -6822,7 +6850,7 @@ o-tab-btn--collections .o-subtab__tooltip {
   font-size: 1rem;
   font-weight: bold;
   transition-duration: 0.2s;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   position: relative;
 }
 
@@ -6841,7 +6869,7 @@ o-tab-btn--collections .o-subtab__tooltip {
 }
 
 .t-s12 .o-simulation-upgrade--available {
-  background-image: linear-gradient(to right, #ADFACA, #AFE3FF, #D5BEF9);
+  background-image: linear-gradient(to right, #adfaca, #afe3ff, #d5bef9);
   color: #111111;
 }
 
@@ -6875,7 +6903,7 @@ o-tab-btn--collections .o-subtab__tooltip {
   padding: 1rem 0.5rem;
   margin: 1.2rem 0.3rem;
   border-radius: var(--var-border-radius, 0.4rem);
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
 }
 
 .t-s12 .c-reset-simulation-rebuyables {
@@ -6914,7 +6942,7 @@ code {
   background-color: rgba(107, 141, 255, 0.5);
   margin: 0.2rem;
   padding: 0.2rem;
-  font-family: Typewriter, "Xia Lu Wen Kai";
+  font-family: Typewriter, 'Xia Lu Wen Kai';
   border-radius: 0.5rem;
   color: white;
 }

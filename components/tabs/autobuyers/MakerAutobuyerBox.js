@@ -1,21 +1,21 @@
-import AutobuyerBox from "./AutobuyerBox.js";
-import AutobuyerIntervalButton from "./AutobuyerIntervalButton.js";
+import AutobuyerBox from './AutobuyerBox.js';
+import AutobuyerIntervalButton from './AutobuyerIntervalButton.js';
 
 export default {
-  name: "MakerAutobuyerBox",
+  name: 'MakerAutobuyerBox',
   components: {
     AutobuyerBox,
-    AutobuyerIntervalButton
+    AutobuyerIntervalButton,
   },
   props: {
     tier: {
       type: Number,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
-      mode: AUTOBUYER_MODE.BUY_SINGLE
+      mode: AUTOBUYER_MODE.BUY_SINGLE,
     };
   },
   computed: {
@@ -23,18 +23,17 @@ export default {
       return Autobuyer.maker(this.tier);
     },
     name() {
-      return Maker(this.tier)
-        .name;
+      return Maker(this.tier).name;
     },
     modeDisplay() {
       switch (this.mode) {
         case AUTOBUYER_MODE.BUY_SINGLE:
-          return $t("buysSingles");
+          return $t('buysSingles');
         case AUTOBUYER_MODE.BUY_MAX:
-          return $t("buysMax");
+          return $t('buysMax');
       }
-      throw "Unknown Maker Autobuyer mode";
-    }
+      throw 'Unknown Maker Autobuyer mode';
+    },
   },
   methods: {
     update() {
@@ -43,7 +42,7 @@ export default {
     toggleMode() {
       this.autobuyer.toggleMode();
       this.update();
-    }
+    },
   },
   template: `
   <AutobuyerBox
@@ -63,5 +62,5 @@ export default {
       </button>
     </template>
   </AutobuyerBox>
-  `
-}
+  `,
+};

@@ -2,63 +2,63 @@
 // Because apparently making the z-index of PelleStrike change with its expanded/contracted state is bad.
 // As such it may not be perfectly generalised. Changes should be made to generalise it more.
 export default {
-  name: "CustomizeableTooltip",
+  name: 'CustomizeableTooltip',
   props: {
     tooltipContentStyle: {
       type: Object,
       required: false,
-      default: () => ({})
+      default: () => ({}),
     },
     tooltipArrowStyle: {
       type: Object,
       required: false,
-      default: () => ({})
+      default: () => ({}),
     },
     left: {
       type: String,
       required: false,
-      default: ""
+      default: '',
     },
     top: {
       type: String,
       required: false,
-      default: ""
+      default: '',
     },
     right: {
       type: String,
       required: false,
-      default: ""
+      default: '',
     },
     bottom: {
       type: String,
       required: false,
-      default: ""
+      default: '',
     },
     contentClass: {
       type: [Object, String],
       required: false,
-      default: ""
+      default: '',
     },
     tooltipClass: {
       type: [Object, String],
       required: false,
-      default: ""
+      default: '',
     },
     mode: {
       type: String,
       required: false,
-      default: "top"
+      default: 'top',
     },
     show: {
       type: Boolean,
-      required: false
-    }
+      required: false,
+    },
   },
   data() {
     return {
       hovering: false,
       mainContent: null,
-      isDarkTheme: false
+      isDarkTheme: false,
     };
   },
   computed: {
@@ -67,28 +67,28 @@ export default {
         left: this.left,
         top: this.top,
         right: this.right,
-        bottom: this.bottom
+        bottom: this.bottom,
       };
     },
     tooltipType() {
       return `c-tooltip--${this.mode}`;
     },
     contentTransform() {
-      const axis = this.mode === "top" || this.mode === "bottom" ? "X" : "Y";
+      const axis = this.mode === 'top' || this.mode === 'bottom' ? 'X' : 'Y';
       return `translate${axis}(${this.showNegativeSign(axis)}50%)`;
     },
     tooltipTransform() {
       switch (this.mode) {
-        case "top":
-          return `translate(${this.showNegativeSign("X")}50%, -100%)`;
-        case "bottom":
-          return `translate(${this.showNegativeSign("X")}50%, 100%)`;
-        case "right":
-          return `translate(100%, ${this.showNegativeSign("Y")}50%)`;
-        case "left":
-          return `translate(-100%, ${this.showNegativeSign("Y")}50%)`;
+        case 'top':
+          return `translate(${this.showNegativeSign('X')}50%, -100%)`;
+        case 'bottom':
+          return `translate(${this.showNegativeSign('X')}50%, 100%)`;
+        case 'right':
+          return `translate(100%, ${this.showNegativeSign('Y')}50%)`;
+        case 'left':
+          return `translate(-100%, ${this.showNegativeSign('Y')}50%)`;
         default:
-          return "";
+          return '';
       }
     },
     showTooltip() {
@@ -97,39 +97,37 @@ export default {
     // Manual light-dark differentiation instead of just slapping on a .s-base--dark .c-tooltip is needed
     // to minimise specificity to make the custom class specify more styles
     tooltipContentLightDarkClass() {
-      return this.isDarkTheme ? "c-tooltip-content--dark" : "";
+      return this.isDarkTheme ? 'c-tooltip-content--dark' : '';
     },
     tooltipArrowLightDarkClass() {
-      return this.isDarkTheme ? "c-tooltip-arrow--dark" : "";
+      return this.isDarkTheme ? 'c-tooltip-arrow--dark' : '';
     },
     tooltipInternalClass() {
       return {
-        "c-tooltip-show": this.showTooltip,
-        [this.tooltipType]: true
+        'c-tooltip-show': this.showTooltip,
+        [this.tooltipType]: true,
       };
     },
     tooltipContentClass() {
       return [
-      this.tooltipInternalClass,
-      this.tooltipClass,
-      this.tooltipContentLightDarkClass];
+        this.tooltipInternalClass,
+        this.tooltipClass,
+        this.tooltipContentLightDarkClass,
+      ];
     },
     tooltipArrowClass() {
-      return [
-      this.tooltipInternalClass,
-      this.tooltipArrowLightDarkClass];
-    }
+      return [this.tooltipInternalClass, this.tooltipArrowLightDarkClass];
+    },
   },
   methods: {
     update() {
-      this.isDarkTheme = Theme.current()
-        .isDark();
+      this.isDarkTheme = Theme.current().isDark();
     },
     showNegativeSign(axis) {
-      if (axis === "X") {
-        return this.left ? "-" : "";
+      if (axis === 'X') {
+        return this.left ? '-' : '';
       }
-      return this.top ? "-" : "";
+      return this.top ? '-' : '';
     },
   },
   template: `
@@ -155,5 +153,5 @@ export default {
       :class="tooltipArrowClass"
       :style="[tooltipArrowStyle, positionStyle, { transform: tooltipTransform }]"
     />
-  </div>`
-}
+  </div>`,
+};

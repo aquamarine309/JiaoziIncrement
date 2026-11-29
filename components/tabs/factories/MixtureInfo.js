@@ -1,15 +1,15 @@
 export default {
-  name: "MixtureInfo",
+  name: 'MixtureInfo',
   props: {
     mixture: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
-      effectValue: 0
-    }
+      effectValue: 0,
+    };
   },
   computed: {
     name() {
@@ -21,12 +21,12 @@ export default {
     effectStyle() {
       if (!this.mixture.className) return;
       return `o-mixture-type__${this.mixture.className}`;
-    }
+    },
   },
   methods: {
     update() {
       this.effectValue = this.mixture.effectValue;
-    }
+    },
   },
   template: `
   <p>
@@ -38,5 +38,5 @@ export default {
       {{ formatX( effectValue, 2, 3) }}
     </span>
   </p>
-  `
-}
+  `,
+};

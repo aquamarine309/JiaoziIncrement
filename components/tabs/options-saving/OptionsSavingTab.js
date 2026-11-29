@@ -1,23 +1,23 @@
-import AutosaveIntervalSlider from "./AutosaveIntervalSlider.js";
-import OpenModalHotkeysButton from "../../OpenModalHotkeysButton.js";
-import OptionsButton from "../../OptionsButton.js";
-import PrimaryToggleButton from "../../PrimaryToggleButton.js";
-import SaveFileName from "./SaveFileName.js";
+import AutosaveIntervalSlider from './AutosaveIntervalSlider.js';
+import OpenModalHotkeysButton from '../../OpenModalHotkeysButton.js';
+import OptionsButton from '../../OptionsButton.js';
+import PrimaryToggleButton from '../../PrimaryToggleButton.js';
+import SaveFileName from './SaveFileName.js';
 
 export default {
-  name: "OptionsSavingTab",
+  name: 'OptionsSavingTab',
   components: {
     AutosaveIntervalSlider,
     OpenModalHotkeysButton,
     OptionsButton,
     PrimaryToggleButton,
-    SaveFileName
+    SaveFileName,
   },
   data() {
     return {
       syncSaveIntervals: false,
       showTimeSinceSave: false,
-      userName: ""
+      userName: '',
     };
   },
   watch: {
@@ -26,7 +26,7 @@ export default {
     },
     showTimeSinceSave(newValue) {
       player.options.showTimeSinceSave = newValue;
-    }
+    },
   },
   methods: {
     update() {
@@ -40,7 +40,7 @@ export default {
       if (event.target.files.length === 0) return;
 
       const reader = new FileReader();
-      reader.onload = function() {
+      reader.onload = function () {
         // File importing behavior should use the behavior on the existing and to-be-overwritten save instead of the
         // settings in the to-be-imported save. This is largely because the former is more easily edited by the player,
         // and in contrast with the import-as-string case which allows the player to choose.
@@ -51,7 +51,7 @@ export default {
         GameStorage.import(reader.result);
       };
       reader.readAsText(event.target.files[0]);
-    }
+    },
   },
   template: `<div class="l-options-tab">
 <div class="l-options-grid">
@@ -127,5 +127,5 @@ onclick="Modal.backupWindows.show()"
 </div>
 <OpenModalHotkeysButton />
 </div>
-</div>`
-}
+</div>`,
+};

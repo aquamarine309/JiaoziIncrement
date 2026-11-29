@@ -1,10 +1,10 @@
 export default {
-  name: "PopupModal",
+  name: 'PopupModal',
   props: {
     modal: {
       type: Object,
       required: true,
-    }
+    },
   },
   data() {
     return {
@@ -26,13 +26,14 @@ export default {
       const oldShowModal = this.showModal;
       // 2.5 is the cutoff point where the screen starts fading (interactivity disabled). However, we specifically
       // want to allow glyph customization to appear at the very end (and nothing else)
-      this.showModal = true
-      if (this.showModal !== oldShowModal) this.$nextTick(() => this.updatePositionStyles());
+      this.showModal = true;
+      if (this.showModal !== oldShowModal)
+        this.$nextTick(() => this.updatePositionStyles());
       this.updatePositionStyles();
     },
     updatePositionStyles() {
       if (!this.$refs.modal) return;
-      if (!this.showModal || this.$viewModel.theme !== "S12") {
+      if (!this.showModal || this.$viewModel.theme !== 'S12') {
         this.positionStyle = {};
         return;
       }
@@ -43,14 +44,14 @@ export default {
       this.positionStyle = {
         left: `${Math.round(innerWidth / 2 - w / 2)}px`,
         top: `${Math.round(innerHeight / 2 - h / 2)}px`,
-        transform: "none",
+        transform: 'none',
       };
     },
     hide() {
       if (!this.modal.isOpen) return;
       if (this.modal.hide) this.modal.hide();
       else Modal.hide();
-    }
+    },
   },
   template: `
     <div
@@ -64,5 +65,5 @@ export default {
       v-bind="modal.props"
       @close="hide"
       />
-    </div>`
-}
+    </div>`,
+};

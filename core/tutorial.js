@@ -2,7 +2,7 @@ export const TUTORIAL_STATE = {
   MAKER1: 0,
   WRAPPER: 1,
   STUFFING: 2,
-  COLLECTION: 3
+  COLLECTION: 3,
 };
 
 // Tutorial has two ways of moving on, either by Tutorial.moveOn() or by having it's condition be true. This
@@ -10,33 +10,37 @@ export const TUTORIAL_STATE = {
 const tutorialStates = [
   {
     id: TUTORIAL_STATE.MAKER1,
-    condition: () => true
+    condition: () => true,
   },
   {
     id: TUTORIAL_STATE.WRAPPER,
-    condition: () => Currency.money.gte(800)
+    condition: () => Currency.money.gte(800),
   },
   {
     id: TUTORIAL_STATE.STUFFING,
-    condition: () => Currency.money.gte(3e3)
+    condition: () => Currency.money.gte(3e3),
   },
   {
     id: TUTORIAL_STATE.COLLECTION,
-    condition: () => PlayerProgress.collectionUnlocked()
-  }
+    condition: () => PlayerProgress.collectionUnlocked(),
+  },
 ];
 
 export const Tutorial = {
-
   isActive(atState) {
-    return player.records.fullGameCompletions === 0 && ui.view.tutorialState === atState && ui.view.tutorialActive;
+    return (
+      player.records.fullGameCompletions === 0 &&
+      ui.view.tutorialState === atState &&
+      ui.view.tutorialActive
+    );
   },
 
   // This will remain visible until the first dimboost is purchased. However, since the tutorial state generally
   // only visually updates whenever the UI elements need changing, we need to explicitly check boost count or else
   // this will remain visible until a galaxy can be purchased
   emphasizeH2P() {
-    const hasFirstWrapper = player.tutorialState > TUTORIAL_STATE.WRAPPER || player.wrapper > 0;
+    const hasFirstWrapper =
+      player.tutorialState > TUTORIAL_STATE.WRAPPER || player.wrapper > 0;
     return player.records.fullGameCompletions === 0 && !hasFirstWrapper;
   },
 
@@ -61,7 +65,9 @@ export const Tutorial = {
   },
 
   tutorialLoop() {
-    const nextState = tutorialStates.find(o => o.id === player.tutorialState + 1);
+    const nextState = tutorialStates.find(
+      (o) => o.id === player.tutorialState + 1,
+    );
     if (nextState && nextState.condition()) this.moveOn(player.tutorialState);
-  }
+  },
 };

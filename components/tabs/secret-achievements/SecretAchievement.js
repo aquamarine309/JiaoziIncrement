@@ -1,16 +1,16 @@
 export default {
-  name: "SecretAchievement",
+  name: 'SecretAchievement',
   props: {
     achievement: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
       isUnlocked: false,
       isMouseOver: false,
-      showUnlockState: false
+      showUnlockState: false,
     };
   },
   computed: {
@@ -25,19 +25,19 @@ export default {
     },
     classObject() {
       return {
-        "o-achievement": true,
-        "o-achievement--hidden": !this.isUnlocked,
-        "o-achievement--unlocked": this.isUnlocked,
-        "o-achievement--secret": true
+        'o-achievement': true,
+        'o-achievement--hidden': !this.isUnlocked,
+        'o-achievement--unlocked': this.isUnlocked,
+        'o-achievement--secret': true,
       };
     },
     indicatorIconClass() {
-      return this.isUnlocked ? "fas fa-check" : "fas fa-times";
+      return this.isUnlocked ? 'fas fa-check' : 'fas fa-times';
     },
     indicatorClassObject() {
       return {
-        "o-achievement__indicator": true,
-        "o-achievement__indicator--locked": !this.isUnlocked
+        'o-achievement__indicator': true,
+        'o-achievement__indicator--locked': !this.isUnlocked,
       };
     },
   },
@@ -47,14 +47,18 @@ export default {
   methods: {
     update() {
       this.isUnlocked = this.achievement.isUnlocked;
-      this.showUnlockState = player.options.showHintText.achievementUnlockStates;
+      this.showUnlockState =
+        player.options.showHintText.achievementUnlockStates;
     },
     onMouseEnter() {
       clearTimeout(this.mouseOverInterval);
       this.isMouseOver = true;
     },
     onMouseLeave() {
-      this.mouseOverInterval = setTimeout(() => this.isMouseOver = false, 300);
+      this.mouseOverInterval = setTimeout(
+        () => (this.isMouseOver = false),
+        300,
+      );
     },
   },
   template: `
@@ -83,5 +87,5 @@ export default {
       <i class='fa fa-cogs o-star-small' />
     </div>
   </div>
-  `
-}
+  `,
+};

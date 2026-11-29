@@ -1,16 +1,16 @@
-import AutobuyerBox from "./AutobuyerBox.js";
-import AutobuyerIntervalButton from "./AutobuyerIntervalButton.js";
+import AutobuyerBox from './AutobuyerBox.js';
+import AutobuyerIntervalButton from './AutobuyerIntervalButton.js';
 
 export default {
-  name: "WrapperAutobuyerBox",
+  name: 'WrapperAutobuyerBox',
   components: {
     AutobuyerBox,
-    AutobuyerIntervalButton
+    AutobuyerIntervalButton,
   },
   data() {
     return {
       mode: AUTOBUYER_MODE.BUY_SINGLE,
-      isUnlocked: false
+      isUnlocked: false,
     };
   },
   computed: {
@@ -18,12 +18,12 @@ export default {
     modeDisplay() {
       switch (this.mode) {
         case AUTOBUYER_MODE.BUY_SINGLE:
-          return $t("buysSingles");
+          return $t('buysSingles');
         case AUTOBUYER_MODE.BUY_MAX:
-          return $t("buysMax");
+          return $t('buysMax');
       }
-      throw "Unknown wrapper autobuyer mode";
-    }
+      throw 'Unknown wrapper autobuyer mode';
+    },
   },
   methods: {
     update() {
@@ -33,7 +33,7 @@ export default {
     toggleMode() {
       this.autobuyer.toggleMode();
       this.update();
-    }
+    },
   },
   template: `
   <AutobuyerBox
@@ -54,5 +54,5 @@ export default {
       </button>
     </template>
   </AutobuyerBox>
-  `
-}
+  `,
+};

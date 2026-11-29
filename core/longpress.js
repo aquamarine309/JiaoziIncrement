@@ -31,15 +31,22 @@ class LongPress {
   }
 
   static addTo(obj, timeout, handlers) {
-    if (!Object.prototype.hasOwnProperty.call(handlers, "longPress")) {
-      throw "Need to specify a longPress handler";
+    if (!Object.prototype.hasOwnProperty.call(handlers, 'longPress')) {
+      throw 'Need to specify a longPress handler';
     }
-    const begin = e => LongPress._pressBegin(timeout, handlers.longPress, handlers.cancel, handlers.repeat, e);
-    obj.addEventListener("mousedown", begin);
-    obj.addEventListener("touchstart", begin);
-    obj.addEventListener("mouseout", LongPress._cancelCurrentPress);
-    obj.addEventListener("touchcancel", LongPress._cancelCurrentPress);
-    obj.addEventListener("touchmove", e => {
+    const begin = (e) =>
+      LongPress._pressBegin(
+        timeout,
+        handlers.longPress,
+        handlers.cancel,
+        handlers.repeat,
+        e,
+      );
+    obj.addEventListener('mousedown', begin);
+    obj.addEventListener('touchstart', begin);
+    obj.addEventListener('mouseout', LongPress._cancelCurrentPress);
+    obj.addEventListener('touchcancel', LongPress._cancelCurrentPress);
+    obj.addEventListener('touchmove', (e) => {
       // Suggested in stackoverflow example
       e.preventDefault();
       const t = e.changedTouches[0];
@@ -48,11 +55,15 @@ class LongPress {
       }
     });
     if (handlers.click) {
-      obj.addEventListener("click", e => LongPress._handleClick(e, handlers.click));
-      obj.addEventListener("touchend", e => LongPress._handleTouchEnd(e, handlers.click));
+      obj.addEventListener('click', (e) =>
+        LongPress._handleClick(e, handlers.click),
+      );
+      obj.addEventListener('touchend', (e) =>
+        LongPress._handleTouchEnd(e, handlers.click),
+      );
     } else {
-      obj.addEventListener("click", LongPress._cancelCurrentPress);
-      obj.addEventListener("touchend", LongPress._cancelCurrentPress);
+      obj.addEventListener('click', LongPress._cancelCurrentPress);
+      obj.addEventListener('touchend', LongPress._cancelCurrentPress);
     }
   }
 
@@ -75,7 +86,7 @@ class LongPress {
     // properly (a press shouldn't begin if it hasn't ended). Clear out any existing presses:
     LongPress._cancelCurrentPress(e);
     // Ignore right click
-    if (e.type === "click" && e.button !== 0) return;
+    if (e.type === 'click' && e.button !== 0) return;
     ++LongPress._pressCount;
     LongPress._currentCancelHandler = cancelHandler;
     LongPress._wasLongPress = false;
@@ -126,39 +137,39 @@ class LongPress {
 LongPress.initializeVars();
 
 export function useLongPress(vue) {
-  vue.directive("long-press", {
+  vue.directive('long-press', {
     bind(el, binding, vnode) {
       // This seems to be the only way to get events to our component
       const emit = (name, data) => {
-        const handlers = (vnode.data && vnode.data.on);
+        const handlers = vnode.data && vnode.data.on;
         if (handlers && handlers[name]) {
           handlers[name].fns(data);
         }
       };
       LongPress.addTo(el, binding.value.delay, {
-        longPress: () => emit("longpress"),
-        cancel: () => emit("longpresscancel"),
-        click: () => emit("longpressclick"),
+        longPress: () => emit('longpress'),
+        cancel: () => emit('longpresscancel'),
+        click: () => emit('longpressclick'),
       });
-    }
+    },
   });
 }
 
 export function useRepeatingClick(vue) {
-  vue.directive("repeating-click", {
+  vue.directive('repeating-click', {
     bind(el, binding, vnode) {
       // This seems to be the only way to get events to our component
       const emit = (name, data) => {
-        const handlers = (vnode.data && vnode.data.on);
+        const handlers = vnode.data && vnode.data.on;
         if (handlers && handlers[name]) {
           handlers[name].fns(data);
         }
       };
       LongPress.addTo(el, binding.value.delay, {
-        longPress: () => emit("repeatclick"),
-        click: () => emit("firstclick"),
-        repeat: 250
+        longPress: () => emit('repeatclick'),
+        click: () => emit('firstclick'),
+        repeat: 250,
       });
-    }
+    },
   });
 }

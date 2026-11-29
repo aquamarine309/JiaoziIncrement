@@ -1,5 +1,5 @@
 html {
-  background: url("../images/s2-bg.svg") no-repeat;
+  background: url('../images/s2-bg.svg') no-repeat;
   background-color: white;
   background-position-x: 50%;
   background-position-y: 50%;
@@ -8,7 +8,11 @@ html {
 
 body {
   color: white;
-  text-shadow: 1px 1px 1px black, -1px 1px 1px black, -1px -1px 1px black, 1px -1px 1px black;
+  text-shadow:
+    1px 1px 1px black,
+    -1px 1px 1px black,
+    -1px -1px 1px black,
+    1px -1px 1px black;
   background: none !important;
 }
 

@@ -1,19 +1,24 @@
-import JiaoziSaleButton from './JiaoziSaleButton.js'
-import PrimaryButton from '../../PrimaryButton.js'
+/**
+ * Header of the Maker tab: currency toggle (once the `moneyMaker` Simulation
+ * Upgrade allows buying Makers with Money), the sale button and "Max all".
+ */
+import JiaoziSaleButton from './JiaoziSaleButton.js';
+import PrimaryButton from '../../PrimaryButton.js';
 
 export default {
   name: 'MakerTabHeader',
   components: {
     JiaoziSaleButton,
-    PrimaryButton
+    PrimaryButton,
   },
   data() {
     return {
       showToggleBtn: false,
-      currencyName: ""
-    }
+      currencyName: '',
+    };
   },
   methods: {
+    /** Shows the currency toggle only after the relevant upgrade. */
     update() {
       this.showToggleBtn = SimulationUpgrade.moneyMaker.isBought;
       if (!this.showToggleBtn) return;
@@ -24,7 +29,7 @@ export default {
     },
     toggleCurrency() {
       Makers.toggle();
-    }
+    },
   },
   template: `
     <div class='o-maker-tab-header'>
@@ -33,7 +38,7 @@ export default {
         v-if="showToggleBtn"
         class="o-maker-currency-toggle"
       >
-        当前货币:
+        {{ $t('ui_tab_current_currency') }}
         <br>
         {{ currencyName }}
       </PrimaryButton>
@@ -47,5 +52,5 @@ export default {
         (M)
       </PrimaryButton>
     </div>
-  `
-}
+  `,
+};

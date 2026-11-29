@@ -1,15 +1,15 @@
-import ModalCloseButton from "./ModalCloseButton.js";
-import PrimaryButton from "../PrimaryButton.js";
+import ModalCloseButton from './ModalCloseButton.js';
+import PrimaryButton from '../PrimaryButton.js';
 
 export default {
-  name: "MessageModal",
+  name: 'MessageModal',
   components: {
     PrimaryButton,
     ModalCloseButton,
   },
   data() {
     return {
-      message: ""
+      message: '',
     };
   },
   computed: {
@@ -17,8 +17,8 @@ export default {
       return this.$viewModel.modal.current;
     },
     okay() {
-      return $t("okay");
-    }
+      return $t('okay');
+    },
   },
   created() {
     this.on$(GAME_EVENT.ENTER_PRESSED, this.handleClick);
@@ -34,7 +34,7 @@ export default {
       this.modal.callback?.();
       this.emitClose();
       EventHub.ui.offAll(this);
-    }
+    },
   },
   template: `
   <div class="c-modal-message l-modal-content--centered">
@@ -54,5 +54,5 @@ export default {
       {{ okay }}
     </PrimaryButton>
   </div>
-  `
-}
+  `,
+};

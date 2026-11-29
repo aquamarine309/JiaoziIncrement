@@ -1,8 +1,7 @@
-
 window.NotImplementedError = class NotImplementedError extends Error {
   constructor() {
-    super("The method is not implemented.");
-    this.name = "NotImplementedError";
+    super('The method is not implemented.');
+    this.name = 'NotImplementedError';
   }
 };
 
@@ -13,7 +12,7 @@ window.GlobalErrorHandler = {
     if (this.handled) return;
     this.handled = true;
     if (!this.cleanStart) {
-      document.getElementById("loading").style.display = "none";
+      document.getElementById('loading').style.display = 'none';
       requestAnimationFrame(() => this.crash(event));
       return;
     }
@@ -26,14 +25,18 @@ window.GlobalErrorHandler = {
   },
   crash(message) {
     if (window.GameUI !== undefined && GameUI.initialized) {
-      Modal.message.show(`${message}<br>Check the console for more details`, {}, 3);
+      Modal.message.show(
+        `${message}<br>Check the console for more details`,
+        {},
+        3,
+      );
     }
 
-    debugger
-  }
+    debugger;
+  },
 };
 
 window.onerror = (event, source) => {
-  if (!source.endsWith(".js")) return;
+  if (!source.endsWith('.js')) return;
   GlobalErrorHandler.onerror(event);
 };

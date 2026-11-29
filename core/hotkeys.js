@@ -1,6 +1,6 @@
-import Mousetrap from "../modules/mousetrap.js";
+import Mousetrap from '../modules/mousetrap.js';
 
-import { GameKeyboard } from "./keyboard.js";
+import { GameKeyboard } from './keyboard.js';
 
 // Add your hotkeys and combinations here
 // GameKeyboard.bind for single press combinations
@@ -23,117 +23,132 @@ import { GameKeyboard } from "./keyboard.js";
 // i, j, k, l, n, o, p, q, v, w, x
 
 export const shortcuts = [
- {
-    name: "购买最大数量",
-    keys: ["m"],
-    type: "bindRepeatableHotkey",
+  {
+    name: 'hotkey_buy_max',
+    keys: ['m'],
+    type: 'bindRepeatableHotkey',
     function: () => maxAll(),
-    visible: true
-  }, {
-    name: "饺子出售",
-    keys: ["s"],
-    type: "bindRepeatableHotkey",
+    visible: true,
+  },
+  {
+    name: 'hotkey_sale',
+    keys: ['s'],
+    type: 'bindRepeatableHotkey',
     function: () => saleReset(),
-    visible: true
-  }, {
-    name: "饺子皮",
-    keys: ["w"],
-    type: "bindRepeatableHotkey",
+    visible: true,
+  },
+  {
+    name: 'hotkey_wrapper',
+    keys: ['w'],
+    type: 'bindRepeatableHotkey',
     function: () => buyMaxWrapper(),
-    visible: true
-  }, {
-    name: "单个饺子皮",
-    keys: ["shift", "d"],
-    type: "bindRepeatableHotkey",
+    visible: true,
+  },
+  {
+    name: 'hotkey_single_wrapper',
+    keys: ['shift', 'd'],
+    type: 'bindRepeatableHotkey',
     function: () => buySingleWrapper(),
-    visible: false
-  }, {
-    name: "饺子馅",
-    keys: ["t"],
-    type: "bindRepeatableHotkey",
+    visible: false,
+  },
+  {
+    name: 'hotkey_stuffing',
+    keys: ['t'],
+    type: 'bindRepeatableHotkey',
     function: () => manualRequestStuffing(Infinity),
-    visible: true
-  }, {
-    name: "包饺砸",
-    keys: ["b"],
-    type: "bindHotkey",
+    visible: true,
+  },
+  {
+    name: 'hotkey_wrap',
+    keys: ['b'],
+    type: 'bindHotkey',
     function: () => makeJiaozi(),
-    visible: true
-  }, {
-    name: "蒸笼",
-    keys: ["f"],
-    type: "bindRepeatableHotkey",
+    visible: true,
+  },
+  {
+    name: 'hotkey_steamer',
+    keys: ['f'],
+    type: 'bindRepeatableHotkey',
     function: () => steamerRequest(),
-    visible: true
-  }, {
-    name: "打开游玩指导界面",
-    keys: ["h"],
-    type: "bind",
+    visible: true,
+  },
+  {
+    name: 'hotkey_open_h2p',
+    keys: ['h'],
+    type: 'bind',
     function: () => {
       keyboardH2PToggle();
       return false;
     },
-    visible: true
-  }, {
-    name: "切换界面",
-    keys: ["up"],
-    type: "bind",
+    visible: true,
+  },
+  {
+    name: 'hotkey_switch_tab',
+    keys: ['up'],
+    type: 'bind',
     function: () => {
-      EventHub.dispatch(GAME_EVENT.ARROW_KEY_PRESSED, "up");
+      EventHub.dispatch(GAME_EVENT.ARROW_KEY_PRESSED, 'up');
       return false;
     },
-    visible: false
-  }, {
-    name: "切换界面",
-    keys: ["down"],
-    type: "bind",
+    visible: false,
+  },
+  {
+    name: 'hotkey_switch_tab',
+    keys: ['down'],
+    type: 'bind',
     function: () => {
-      EventHub.dispatch(GAME_EVENT.ARROW_KEY_PRESSED, "down");
+      EventHub.dispatch(GAME_EVENT.ARROW_KEY_PRESSED, 'down');
       return false;
     },
-    visible: false
-  }, {
-    name: "切换子界面",
-    keys: ["left"],
-    type: "bind",
+    visible: false,
+  },
+  {
+    name: 'hotkey_switch_subtab',
+    keys: ['left'],
+    type: 'bind',
     function: () => {
-      EventHub.dispatch(GAME_EVENT.ARROW_KEY_PRESSED, "left");
+      EventHub.dispatch(GAME_EVENT.ARROW_KEY_PRESSED, 'left');
       return false;
     },
-    visible: false
-  }, {
-    name: "切换子界面",
-    keys: ["right"],
-    type: "bind",
+    visible: false,
+  },
+  {
+    name: 'hotkey_switch_subtab',
+    keys: ['right'],
+    type: 'bind',
     function: () => {
-      EventHub.dispatch(GAME_EVENT.ARROW_KEY_PRESSED, "right");
+      EventHub.dispatch(GAME_EVENT.ARROW_KEY_PRESSED, 'right');
       return false;
     },
-    visible: false
-  }
+    visible: false,
+  },
 ];
 
 for (const hotkey of shortcuts) {
-  GameKeyboard[hotkey.type](hotkey.keys.join("+"), hotkey.function);
+  GameKeyboard[hotkey.type](hotkey.keys.join('+'), hotkey.function);
 }
 
 // Same thing with Shift; we need to double-up on ctrl-shift as well since they're technically different keybinds
-GameKeyboard.bind("shift", () => setShiftKey(true), "keydown");
-GameKeyboard.bind("shift", () => setShiftKey(false), "keyup");
-GameKeyboard.bind("ctrl+shift", () => setShiftKey(true), "keydown");
-GameKeyboard.bind("ctrl+shift", () => setShiftKey(false), "keyup");
-GameKeyboard.bind("alt+shift", () => setShiftKey(true), "keydown");
-GameKeyboard.bind("alt+shift", () => setShiftKey(false), "keyup");
+GameKeyboard.bind('shift', () => setShiftKey(true), 'keydown');
+GameKeyboard.bind('shift', () => setShiftKey(false), 'keyup');
+GameKeyboard.bind('ctrl+shift', () => setShiftKey(true), 'keydown');
+GameKeyboard.bind('ctrl+shift', () => setShiftKey(false), 'keyup');
+GameKeyboard.bind('alt+shift', () => setShiftKey(true), 'keydown');
+GameKeyboard.bind('alt+shift', () => setShiftKey(false), 'keyup');
 
-(function() {
+(function () {
   function bindMakerHotkeys(tier) {
     GameKeyboard.bindRepeatableHotkey(`${tier}`, () => buyMaxMaker(tier));
     GameKeyboard.bindRepeatableHotkey(`num${tier}`, () => buyMaxMaker(tier));
-    GameKeyboard.bindRepeatableHotkey(`shift+${tier}`, () => buySingleMaker(tier));
-    GameKeyboard.bindRepeatableHotkey(`shift+num${tier}`, () => buySingleMaker(tier));
+    GameKeyboard.bindRepeatableHotkey(`shift+${tier}`, () =>
+      buySingleMaker(tier),
+    );
+    GameKeyboard.bindRepeatableHotkey(`shift+num${tier}`, () =>
+      buySingleMaker(tier),
+    );
   }
   for (let i = 1; i < 5; i++) bindMakerHotkeys(i);
-}());
+})();
 
 function keyboardPressQuestionMark() {
   if (Modal.hotkeys.isOpen) {
@@ -162,30 +177,34 @@ function keyboardVisibleTabsToggle() {
   Modal.hiddenTabs.show();
 }
 
-EventHub.logic.on(GAME_EVENT.ARROW_KEY_PRESSED, direction => {
+EventHub.logic.on(GAME_EVENT.ARROW_KEY_PRESSED, (direction) => {
   // Current tabs. Defined here as both tab and subtab movements require knowing your current tab.
   const currentTab = Tabs.current.key;
-  if (direction[0] === "up" || direction[0] === "down") {
+  if (direction[0] === 'up' || direction[0] === 'down') {
     // Make an array of the keys of all the unlocked and visible tabs
-    const tabs = Tabs.currentUIFormat.flatMap(i => (i.isAvailable ? [i.key] : []));
+    const tabs = Tabs.currentUIFormat.flatMap((i) =>
+      i.isAvailable ? [i.key] : [],
+    );
     // Find the index of the tab we are on
     let top = tabs.indexOf(currentTab);
     // Move in the desired direction
-    if (direction[0] === "up") top--;
+    if (direction[0] === 'up') top--;
     else top++;
     // Loop around if needed
     top = (top + tabs.length) % tabs.length;
     // And now we go there.
     Tab[tabs[top]].show(true);
-  } else if (direction[0] === "left" || direction[0] === "right") {
+  } else if (direction[0] === 'left' || direction[0] === 'right') {
     // Current subtabs
     const currentSubtab = Tabs.current._currentSubtab.key;
     // Make an array of the keys of all the unlocked and visible subtabs
-    const subtabs = Tabs.current.subtabs.flatMap(i => (i.isAvailable ? [i.key] : []));
+    const subtabs = Tabs.current.subtabs.flatMap((i) =>
+      i.isAvailable ? [i.key] : [],
+    );
     // Find the index of the subtab we are on
     let sub = subtabs.indexOf(currentSubtab);
     // Move in the desired direction
-    if (direction[0] === "left") sub--;
+    if (direction[0] === 'left') sub--;
     else sub++;
     // Loop around if needed
     sub = (sub + subtabs.length) % subtabs.length;
@@ -199,6 +218,6 @@ EventHub.logic.on(GAME_EVENT.ARROW_KEY_PRESSED, direction => {
 // and an individual key. To allow both the up keybind and the konami code to work, we will change how Mousetrap handles
 // all keys so the konami code functions entirely separately from the normal handling.
 const originalHandleKey = Mousetrap.prototype.handleKey;
-Mousetrap.prototype.handleKey = function(character, modifiers, e) {
+Mousetrap.prototype.handleKey = function (character, modifiers, e) {
   return originalHandleKey.apply(this, [character, modifiers, e]);
 };

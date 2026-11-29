@@ -1,13 +1,13 @@
 export default {
   computed: {
     version() {
-      return `r${Player.defaultStart.version}`
-    }
+      return `r${Player.defaultStart.version}`;
+    },
   },
   methods: {
     checkUpdate() {
       checkUpdate();
-    }
+    },
   },
   template: `
   <div
@@ -16,5 +16,5 @@ export default {
   >
     <span>{{ $t("version") }}: {{ version }}</span>
 </div>
-  `
-}
+  `,
+};

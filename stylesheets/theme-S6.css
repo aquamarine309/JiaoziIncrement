@@ -20,7 +20,7 @@
 body.t-s6 {
   color: #999999;
   background: black;
-  background-image: url("../images/stars-bg.png");
+  background-image: url('../images/stars-bg.png');
   background-position: center;
   background-size: 100%;
 }

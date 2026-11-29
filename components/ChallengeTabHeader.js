@@ -1,18 +1,18 @@
-import PrimaryButton from "./PrimaryButton.js";
-import PrimaryToggleButton from "./PrimaryToggleButton.js";
+import PrimaryButton from './PrimaryButton.js';
+import PrimaryToggleButton from './PrimaryToggleButton.js';
 
 export default {
-  name: "ChallengeTabHeader",
+  name: 'ChallengeTabHeader',
   components: {
     PrimaryButton,
-    PrimaryToggleButton
+    PrimaryToggleButton,
   },
   data() {
     return {
       retryChallenge: false,
       isInChallenge: false,
       isShowAllVisible: false,
-      updateCollectionSetAfterChallenge: false
+      updateCollectionSetAfterChallenge: false,
     };
   },
   watch: {
@@ -24,14 +24,15 @@ export default {
     },
     updateCollectionSetAfterChallenge(newValue) {
       player.options.updateCollectionSetAfterChallenge = newValue;
-    }
+    },
   },
   methods: {
     update() {
       this.retryChallenge = player.options.retryChallenge;
       this.showAllChallenges = player.options.showAllChallenges;
       this.isInChallenge = Player.isInAnyChallenge;
-      this.updateCollectionSetAfterChallenge = player.options.updateCollectionSetAfterChallenge;
+      this.updateCollectionSetAfterChallenge =
+        player.options.updateCollectionSetAfterChallenge;
     },
     restartChallenge() {
       const current = Player.anyChallenge;
@@ -45,7 +46,7 @@ export default {
       if (Player.isInAnyChallenge) {
         current.exit();
       }
-    }
+    },
   },
   template: `
   <div class="l-challenges-tab__header">
@@ -82,5 +83,5 @@ export default {
       />
     </div>
   </div>
-  `
-}
+  `,
+};

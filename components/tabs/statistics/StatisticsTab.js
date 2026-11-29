@@ -1,9 +1,9 @@
-import PrimaryButton from "../../PrimaryButton.js";
+import PrimaryButton from '../../PrimaryButton.js';
 
 export default {
-  name: "StatisticsTab",
+  name: 'StatisticsTab',
   components: {
-    PrimaryButton
+    PrimaryButton,
   },
   data() {
     return {
@@ -26,7 +26,7 @@ export default {
         best: TimeSpan.zero,
         this: TimeSpan.zero,
         thisReal: TimeSpan.zero,
-        bestRate: new Decimal(0)
+        bestRate: new Decimal(0),
       },
       simulation: {
         isUnlocked: false,
@@ -35,12 +35,12 @@ export default {
         best: TimeSpan.zero,
         this: TimeSpan.zero,
         thisReal: TimeSpan.zero,
-        bestRate: new Decimal(0)
+        bestRate: new Decimal(0),
       },
       paperclips: 0,
       fullTimePlayed: 0,
       buyMakerMult: new Decimal(0),
-      baoMult: new Decimal(0)
+      baoMult: new Decimal(0),
     };
   },
   computed: {
@@ -48,21 +48,48 @@ export default {
     // HTML template due to the fact that adding a linebreak also adds a space
     bigResetCountString() {
       const num = this.bigReset.count;
-      return num.gt(0) ?
-        $t("bigResetCountStat", [quantify($t("bigResetCount"), num, 0, 0, this.formatDecimalAmount), "次"]) :
-        $t("noBigResetCountStat");
+      return num.gt(0)
+        ? $t('bigResetCountStat', [
+            quantify(
+              $t('collectionResetCount'),
+              num,
+              0,
+              0,
+              this.formatDecimalAmount,
+            ),
+            $t('ui_tab_count_times'),
+          ])
+        : $t('noBigResetCountStat');
     },
     steamerCountString() {
       const num = this.steamer.count;
-      return num.gt(0) ?
-        $t("steamerCountStat", [quantify($t("steamerCount"), num, 0, 0, this.formatDecimalAmount, "次")]) :
-        $t("noSteamerCountStat");
+      return num.gt(0)
+        ? $t('steamerCountStat', [
+            quantify(
+              $t('steamerCount'),
+              num,
+              0,
+              0,
+              this.formatDecimalAmount,
+              $t('ui_tab_count_times'),
+            ),
+          ])
+        : $t('noSteamerCountStat');
     },
     concludesString() {
       const num = this.simulation.count;
-      return num.gt(0) ?
-        $t("concludesStat", [quantify($t("simulation"), num, 0, 0, this.formatDecimalAmount, "次")]) :
-        $t("noConcludesStat");
+      return num.gt(0)
+        ? $t('concludesStat', [
+            quantify(
+              $t('simulation'),
+              num,
+              0,
+              0,
+              this.formatDecimalAmount,
+              $t('ui_tab_count_times'),
+            ),
+          ])
+        : $t('noConcludesStat');
     },
     fullGameCompletions() {
       return player.records.fullGameCompletions;
@@ -79,13 +106,15 @@ export default {
       const records = player.records;
       this.totalJiaozi.copyFrom(records.totalJiaozi);
       this.realTimePlayed.setFrom(records.realTimePlayed);
-      this.fullTimePlayed = TimeSpan.fromMilliseconds(records.previousRunRealTime + records.realTimePlayed);
+      this.fullTimePlayed = TimeSpan.fromMilliseconds(
+        records.previousRunRealTime + records.realTimePlayed,
+      );
       this.timeSinceCreation = Date.now() - player.records.gameCreatedTime;
       this.buyMakerMult = Makers.buyOneMultiplier;
       this.baoMult = getMakeJiaoziMultiplier();
 
       const progress = PlayerProgress.current;
-      
+
       const isCollectionUnlocked = progress.isCollectionUnlocked;
       const bigReset = this.bigReset;
       const bestBigReset = records.bestBigReset;
@@ -107,7 +136,7 @@ export default {
         steamer.best.setFrom(bestSteamer.time);
         steamer.this.setFrom(records.thisSteamer.time);
       }
-      
+
       const isSimulationUnlocked = progress.isSimulationUnlocked;
       const simulation = this.simulation;
       const bestSimulation = records.bestSimulation;
@@ -120,8 +149,10 @@ export default {
       }
     },
     formatDecimalAmount(value) {
-      return value.gt(1e9) ? format(value, 3) : formatInt(Math.floor(value.toNumber()));
-    }
+      return value.gt(1e9)
+        ? format(value, 3)
+        : formatInt(Math.floor(value.toNumber()));
+    },
   },
   template: `
   <div class="c-stats-tab">
@@ -208,5 +239,5 @@ export default {
       <br>
     </div>
   </div>
-  `
-}
+  `,
+};

@@ -1,47 +1,47 @@
-import ModalWrapperChoice from "../ModalWrapperChoice.js";
+import ModalWrapperChoice from '../ModalWrapperChoice.js';
 
 export default {
-  name: "ResetModal",
+  name: 'ResetModal',
   components: {
     ModalWrapperChoice,
   },
   props: {
     header: {
       type: String,
-      required: true
+      required: true,
     },
     message: {
       type: String,
-      required: true
+      required: true,
     },
     gainedResources: {
       type: String,
-      required: true
+      required: true,
     },
     startingResources: {
       type: String,
       required: false,
-      default: undefined
+      default: undefined,
     },
     confirmOption: {
       type: String,
       required: false,
-      default: undefined
+      default: undefined,
     },
     confirmFn: {
       type: Function,
-      required: true
+      required: true,
     },
     alternateText: {
       type: String,
       required: false,
-      default: undefined
+      default: undefined,
     },
     alternateCondition: {
       type: Boolean,
       required: false,
-      default: false
-    }
+      default: false,
+    },
   },
   template: `<ModalWrapperChoice
 :option="confirmOption"
@@ -72,5 +72,5 @@ class="c-modal-message__text"
 {{ alternateText }}
 </div>
 </div>
-</ModalWrapperChoice>`
-}
+</ModalWrapperChoice>`,
+};

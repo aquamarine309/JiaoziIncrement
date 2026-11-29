@@ -1,10 +1,10 @@
 export default {
-  name: "ModernSidebarCurrency",
+  name: 'ModernSidebarCurrency',
   data() {
     return {
       sidebarID: 0,
-      resourceName: "",
-      resourceValue: new Decimal(0)
+      resourceName: '',
+      resourceValue: new Decimal(0),
     };
   },
   computed: {
@@ -15,33 +15,39 @@ export default {
     resource() {
       // With "default" sorting, return the latest unlocked resource - otherwise, return the specified one
       return this.sidebarID === 0
-        ? this.resourceDB.filter(e => e.isAvailable()).sort((a, b) => b.id - a.id)[0]
-        : this.resourceDB.find(e => e.id === this.sidebarID);
+        ? this.resourceDB
+            .filter((e) => e.isAvailable())
+            .sort((a, b) => b.id - a.id)[0]
+        : this.resourceDB.find((e) => e.id === this.sidebarID);
     },
     displayValue() {
       // RM + iM seems to cause strange, undesirable linebreaks
-      return this.resource.formatValue(this.resourceValue).replace(" + ", "+");
-    }
+      return this.resource.formatValue(this.resourceValue).replace(' + ', '+');
+    },
   },
   methods: {
     update() {
       this.sidebarID = player.options.sidebarResourceID;
       this.resourceValue.copyFrom(this.resource.value());
-      this.resourceName = $t(this.resource.resourceName ?? this.resource.optionName);
+      this.resourceName = $t(
+        this.resource.resourceName ?? this.resource.optionName,
+      );
     },
     cycleResource(dir) {
       const oldID = this.sidebarID;
-      this.sidebarID = (this.sidebarID + this.numDBEntries + dir) % this.numDBEntries;
+      this.sidebarID =
+        (this.sidebarID + this.numDBEntries + dir) % this.numDBEntries;
       while (this.sidebarID !== oldID) {
         if (this.resource.isAvailable()) break;
-        this.sidebarID = (this.sidebarID + this.numDBEntries + dir) % this.numDBEntries;
+        this.sidebarID =
+          (this.sidebarID + this.numDBEntries + dir) % this.numDBEntries;
       }
       player.options.sidebarResourceID = this.sidebarID;
     },
     containerClass() {
       return {
-        "c-sidebar-resource": true,
-        "c-sidebar-resource-default": this.sidebarID === 0,
+        'c-sidebar-resource': true,
+        'c-sidebar-resource-default': this.sidebarID === 0,
       };
     },
     styleObject() {
@@ -49,7 +55,7 @@ export default {
       return {
         transform: `scale(${strLen < 10 ? 1 : 10 / strLen})`,
       };
-    }
+    },
   },
   template: `
     <div
@@ -67,5 +73,5 @@ export default {
       <span class="c-sidebar-resource__name">{{ resourceName }}</span>
     </div>
   </div>
-  `
+  `,
 };

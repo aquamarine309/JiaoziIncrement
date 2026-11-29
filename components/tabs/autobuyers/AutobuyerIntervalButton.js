@@ -1,27 +1,27 @@
 export default {
-  name: "AutobuyerIntervalButton",
+  name: 'AutobuyerIntervalButton',
   props: {
     autobuyer: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
       cost: 0,
       isMaxed: false,
       isUpgradeable: false,
-      isAffordable: false
+      isAffordable: false,
     };
   },
   computed: {
     classObject() {
       return {
-        "o-autobuyer-btn": true,
-        "l-autobuyer-box__button": true,
-        "o-autobuyer-btn--unavailable": !this.isAffordable
+        'o-autobuyer-btn': true,
+        'l-autobuyer-box__button': true,
+        'o-autobuyer-btn--unavailable': !this.isAffordable,
       };
-    }
+    },
   },
   methods: {
     update() {
@@ -32,7 +32,7 @@ export default {
     },
     upgradeInterval() {
       this.autobuyer.upgradeInterval();
-    }
+    },
   },
   template: `
   <button
@@ -45,5 +45,5 @@ export default {
     {{ $t("cost") }} {{ format(cost, 2) }} {{ $t("money", null, true) }}
   </button>
   </button>
-  `
-}
+  `,
+};

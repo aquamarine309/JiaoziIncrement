@@ -1,23 +1,26 @@
-import HeaderPrestigeGroup from "./HeaderPrestigeGroup.js"
-import FixSteamerButton from "./FixSteamerButton.js"
-import HeaderChallengeDisplay from "./HeaderChallengeDisplay.js";
+import HeaderPrestigeGroup from './HeaderPrestigeGroup.js';
+import FixSteamerButton from './FixSteamerButton.js';
+import HeaderChallengeDisplay from './HeaderChallengeDisplay.js';
 
 export default {
-  name: "Ui",
+  name: 'Ui',
   components: {
     HeaderPrestigeGroup,
     FixSteamerButton,
-    HeaderChallengeDisplay
+    HeaderChallengeDisplay,
   },
   data() {
     return {
-      fixSteamer: false
-    }
+      fixSteamer: false,
+    };
   },
   methods: {
     update() {
-      this.fixSteamer = Player.canFixSteamer && !player.break && Time.bestSteamerRealTime.totalMinutes > 1
-    }
+      this.fixSteamer =
+        Player.canFixSteamer &&
+        !player.break &&
+        Time.bestSteamerRealTime.totalMinutes > 1;
+    },
   },
   template: `
     <div id='page'>
@@ -38,5 +41,5 @@ export default {
         </div>
       </div>
     </div>
-  `
-}
+  `,
+};

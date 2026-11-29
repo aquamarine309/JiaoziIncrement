@@ -17,8 +17,10 @@ class SubtabState {
   }
 
   get isHidden() {
-    return ((player.options.hiddenSubtabBits[this._parent.id] & (1 << this.id)) !== 0) &&
-      this.hidable;
+    return (
+      (player.options.hiddenSubtabBits[this._parent.id] & (1 << this.id)) !==
+        0 && this.hidable
+    );
   }
 
   get isUnlocked() {
@@ -26,7 +28,7 @@ class SubtabState {
   }
 
   get isAvailable() {
-    return (this.isOpen || !this.isHidden && this.isUnlocked);
+    return this.isOpen || (!this.isHidden && this.isUnlocked);
   }
 
   get hasNotification() {
@@ -51,8 +53,12 @@ class SubtabState {
   }
 
   toggleVisibility() {
-    if (this._parent.id === Tabs.current.id && this.id === Tabs.current._currentSubtab.id) return;
-    player.options.hiddenSubtabBits[this._parent.id] ^= (1 << this.id);
+    if (
+      this._parent.id === Tabs.current.id &&
+      this.id === Tabs.current._currentSubtab.id
+    )
+      return;
+    player.options.hiddenSubtabBits[this._parent.id] ^= 1 << this.id;
   }
 
   get isOpen() {
@@ -61,11 +67,14 @@ class SubtabState {
 }
 
 function findLastOpenSubtab(tabId, subtabs) {
-  return subtabs.find(s => s.id === player.options.lastOpenSubtab[tabId]) ?? subtabs[0];
+  return (
+    subtabs.find((s) => s.id === player.options.lastOpenSubtab[tabId]) ??
+    subtabs[0]
+  );
 }
 
 function cycleThroughSubtabs(subtabs, currentSubtab) {
-  const availableTabs = subtabs.filter(tab => tab.isAvailable);
+  const availableTabs = subtabs.filter((tab) => tab.isAvailable);
   const currentIndex = availableTabs.indexOf(currentSubtab);
   const direction = ui.view.shiftDown ? -1 : 1;
   let newIndex = currentIndex + direction;
@@ -105,8 +114,12 @@ class TabState {
   }
 
   get isHidden() {
-    const hasVisibleSubtab = this.subtabs.some(t => t.isAvailable);
-    return (((player.options.hiddenTabBits & (1 << this.id)) !== 0) || !hasVisibleSubtab) && this.hidable;
+    const hasVisibleSubtab = this.subtabs.some((t) => t.isAvailable);
+    return (
+      ((player.options.hiddenTabBits & (1 << this.id)) !== 0 ||
+        !hasVisibleSubtab) &&
+      this.hidable
+    );
   }
 
   get isUnlocked() {
@@ -114,7 +127,7 @@ class TabState {
   }
 
   get isAvailable() {
-    return (this.isOpen || !this.isHidden && this.isUnlocked);
+    return this.isOpen || (!this.isHidden && this.isUnlocked);
   }
 
   get isOpen() {
@@ -122,7 +135,7 @@ class TabState {
   }
 
   get hasNotification() {
-    return this.subtabs.some(tab => tab.hasNotification);
+    return this.subtabs.some((tab) => tab.hasNotification);
   }
 
   show(manual, subtab = undefined) {
@@ -130,7 +143,10 @@ class TabState {
     if (subtab !== undefined) {
       this._currentSubtab = subtab;
     } else if (ui.view.tab === this.key && ui.view.initialized && manual) {
-      this._currentSubtab = cycleThroughSubtabs(this.subtabs, this._currentSubtab);
+      this._currentSubtab = cycleThroughSubtabs(
+        this.subtabs,
+        this._currentSubtab,
+      );
     } else {
       this._currentSubtab = findLastOpenSubtab(this.id, this.subtabs);
     }
@@ -141,7 +157,8 @@ class TabState {
     ui.view.tab = this.key;
     ui.view.subtab = this._currentSubtab.key;
     const tabNotificationKey = this.key + this._currentSubtab.key;
-    if (player.tabNotifications.has(tabNotificationKey)) player.tabNotifications.delete(tabNotificationKey);
+    if (player.tabNotifications.has(tabNotificationKey))
+      player.tabNotifications.delete(tabNotificationKey);
 
     if (manual) Modal.hideAll();
     EventHub.dispatch(GAME_EVENT.TAB_CHANGED, this, this._currentSubtab);
@@ -153,13 +170,13 @@ class TabState {
 
   toggleVisibility() {
     if (this.id === Tabs.current.id) return;
-    player.options.hiddenTabBits ^= (1 << this.id);
+    player.options.hiddenTabBits ^= 1 << this.id;
 
     checkTabVisibilityForSecretAchievement();
   }
 
   resetToAvailable() {
-    this._currentSubtab = this.subtabs.find(tab => tab.isAvailable);
+    this._currentSubtab = this.subtabs.find((tab) => tab.isAvailable);
     if (this._currentSubtab === undefined) {
       this._currentSubtab = this.subtabs[0];
       this._currentSubtab.unhideTab();
@@ -167,20 +184,20 @@ class TabState {
   }
 
   resetToUnlocked() {
-    this._currentSubtab = this.subtabs.find(tab => tab.isUnlocked);
+    this._currentSubtab = this.subtabs.find((tab) => tab.isUnlocked);
   }
 }
 
 export const Tab = GameDatabase.tabs.mapToObject(
-  config => config.key,
-  config => new TabState(config)
+  (config) => config.key,
+  (config) => new TabState(config),
 );
 
-export const Tabs = (function() {
+export const Tabs = (function () {
   return {
     all: Object.values(Tab),
     get current() {
-      return Tabs.all.find(tab => tab.isOpen);
+      return Tabs.all.find((tab) => tab.isOpen);
     },
     get currentUIFormat() {
       return [
@@ -192,15 +209,18 @@ export const Tabs = (function() {
         Tab.collections,
         Tab.steamer,
         Tab.simulation,
-        Tab.options
-      ]
+        Tab.options,
+      ];
     },
   };
-}());
+})();
 
 const checkTabVisibilityForSecretAchievement = () => {
   // Checks if every unlocked tab that is hidable is hidden
-  if (Tabs.all.filter(t => t.isUnlocked && t.hidable).every(t => t.isHidden)) SecretAchievement(47).unlock();
+  if (
+    Tabs.all.filter((t) => t.isUnlocked && t.hidable).every((t) => t.isHidden)
+  )
+    SecretAchievement(47).unlock();
 };
 
 EventHub.logic.on(GAME_EVENT.TAB_CHANGED, () => {

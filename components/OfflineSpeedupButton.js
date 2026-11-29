@@ -1,19 +1,18 @@
-import PrimaryButton from "./PrimaryButton.js";
+import PrimaryButton from './PrimaryButton.js';
 
-export
-default {
-  name: "OfflineSpeedupButton",
+export default {
+  name: 'OfflineSpeedupButton',
   components: {
     PrimaryButton,
   },
   props: {
     button: {
       type: Object,
-      required: true
+      required: true,
     },
     progress: {
       type: Object,
-      required: true
+      required: true,
     },
   },
   computed: {
@@ -22,16 +21,16 @@ default {
     },
     buttonClass() {
       return {
-        "o-primary-btn--width-medium": true,
-        "o-primary-btn--disabled": !this.canBeClicked,
+        'o-primary-btn--width-medium': true,
+        'o-primary-btn--disabled': !this.canBeClicked,
       };
-    }
+    },
   },
   methods: {
     buttonClicked() {
       if (!this.canBeClicked) return;
       this.button.click();
-    }
+    },
   },
   template: `
   <PrimaryButton
@@ -40,5 +39,5 @@ default {
   >
     {{ $t(button.text) }}
   </PrimaryButton>
-  `
-}
+  `,
+};

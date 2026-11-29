@@ -1,9 +1,15 @@
-import CostDisplay from "../../CostDisplay.js";
-import DescriptionDisplay from "../../DescriptionDisplay.js";
-import EffectDisplay from "../../EffectDisplay.js";
+/**
+ * One button in the steamer upgrade grid.
+ *
+ * The same component is reused for break-infinity steamer upgrades, so the
+ * purchase logic is delegated entirely to `this.upgrade`.
+ */
+import CostDisplay from '../../CostDisplay.js';
+import DescriptionDisplay from '../../DescriptionDisplay.js';
+import EffectDisplay from '../../EffectDisplay.js';
 
 export default {
-  name: "SteamerUpgradeButton",
+  name: 'SteamerUpgradeButton',
   components: {
     DescriptionDisplay,
     EffectDisplay,
@@ -12,15 +18,15 @@ export default {
   props: {
     upgrade: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
       showWorstChallenge: false,
-      worstChallengeString: "",
+      worstChallengeString: '',
       canBeBought: false,
-      isBought: false
+      isBought: false,
     };
   },
   computed: {
@@ -32,14 +38,16 @@ export default {
     },
     classObject() {
       return {
-        "o-steamer-upgrade-btn": true,
-        "o-steamer-upgrade-btn--bought": this.isBought,
-        "o-steamer-upgrade-btn--available": !this.isBought && this.canBeBought,
-        "o-steamer-upgrade-btn--unavailable": !this.isBought && !this.canBeBought,
+        'o-steamer-upgrade-btn': true,
+        'o-steamer-upgrade-btn--bought': this.isBought,
+        'o-steamer-upgrade-btn--available': !this.isBought && this.canBeBought,
+        'o-steamer-upgrade-btn--unavailable':
+          !this.isBought && !this.canBeBought,
       };
-    }
+    },
   },
   methods: {
+    /** Refreshes bought/affordable state every frame. */
     update() {
       // Note that this component is used by both steamer upgrades and break steamer upgrades
       // (putting this comment here rather than at the top of the component since this function
@@ -47,7 +55,7 @@ export default {
       const upgrade = this.upgrade;
       this.isBought = upgrade.isBought || upgrade.isCapped;
       this.canBeBought = upgrade.canBeBought;
-    }
+    },
   },
   template: `<button
 :class="classObject"
@@ -66,8 +74,8 @@ br
 v-if="!isBought"
 br
 :config="config"
-:name="$t('sc')"
+:name="$t('steamerCoin')"
 />
 <slot />
-</button>`
-}
+</button>`,
+};

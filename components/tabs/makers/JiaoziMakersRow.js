@@ -1,15 +1,21 @@
-import PrimaryButton from '../../PrimaryButton.js'
+/**
+ * One row of the dumpling Maker list: name, multiplier, owned amount, growth
+ * rate and the buy-one button for a single tier.
+ *
+ * Values are refreshed by `update()`, which the game loop calls every frame.
+ */
+import PrimaryButton from '../../PrimaryButton.js';
 
 export default {
   name: 'JiaoziMakersRow',
   components: {
-    PrimaryButton
+    PrimaryButton,
   },
   props: {
     tier: {
       type: Number,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -21,10 +27,11 @@ export default {
       rate: new Decimal(0),
       name: '',
       hasTutorial: false,
-      currencyName: ""
-    }
+      currencyName: '',
+    };
   },
   methods: {
+    /** Copies the current Maker state into local reactive fields. */
     update() {
       const maker = Maker(this.tier);
       this.makers = maker.amount;
@@ -34,30 +41,31 @@ export default {
       this.isAvailable = maker.isAvailable;
       this.rate = maker.rate;
       this.name = maker.name;
-      this.hasTutorial = (maker.tier === 1 && Tutorial.isActive(TUTORIAL_STATE.MAKER1));
+      this.hasTutorial =
+        maker.tier === 1 && Tutorial.isActive(TUTORIAL_STATE.MAKER1);
       this.currencyName = Makers.currencyName;
     },
     buySingle() {
       buySingleMaker(this.tier);
-    }
+    },
   },
   computed: {
     rowClass() {
       return {
         'o-maker-row': true,
-        "o-maker-row--unavailable": !this.isAvailable
-      }
+        'o-maker-row--unavailable': !this.isAvailable,
+      };
     },
     btnClass() {
       return {
         'o-btn-buy-maker': true,
         'o-btn-buy-maker--affordable': this.isAffordable,
-        "tutorial--glow": this.isAffordable && this.hasTutorial
-      }
+        'tutorial--glow': this.isAffordable && this.hasTutorial,
+      };
     },
     showRate() {
       return this.rate.neq(0);
-    }
+    },
   },
   template: `
     <div :class='rowClass'>
@@ -96,5 +104,5 @@ export default {
         </PrimaryButton>
       </div>
     </div>
-  `
-}
+  `,
+};

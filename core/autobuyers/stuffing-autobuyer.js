@@ -1,6 +1,6 @@
-import { DC } from "../constants.js";
+import { DC } from '../constants.js';
 
-import { UpgradeableAutobuyerState } from "./autobuyer.js";
+import { UpgradeableAutobuyerState } from './autobuyer.js';
 
 export class StuffingAutobuyerState extends UpgradeableAutobuyerState {
   get data() {
@@ -8,7 +8,7 @@ export class StuffingAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   get name() {
-    return $t("stuffing");
+    return $t('stuffing');
   }
 
   get isUnlocked() {
@@ -56,15 +56,18 @@ export class StuffingAutobuyerState extends UpgradeableAutobuyerState {
   }
 
   toggleMode() {
-    this.mode = [
-      AUTOBUYER_MODE.BUY_SINGLE,
-      AUTOBUYER_MODE.BUY_MAX
-    ]
-      .nextSibling(this.mode);
+    this.mode = [AUTOBUYER_MODE.BUY_SINGLE, AUTOBUYER_MODE.BUY_MAX].nextSibling(
+      this.mode,
+    );
   }
 
   get canTick() {
-    return Stuffing.isSatisfied && Stuffing.canBeBought && !Stuffing.canBigReset && super.canTick;
+    return (
+      Stuffing.isSatisfied &&
+      Stuffing.canBeBought &&
+      !Stuffing.canBigReset &&
+      super.canTick
+    );
   }
 
   tick() {

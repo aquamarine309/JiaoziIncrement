@@ -1,5 +1,5 @@
 export default {
-  name: "HeaderBigResetContainer",
+  name: 'HeaderBigResetContainer',
   data() {
     return {
       showContainer: false,
@@ -15,85 +15,95 @@ export default {
       canSteamer: false,
       showBtn: false,
       hover: false,
-      headerTextColored: false
+      headerTextColored: false,
     };
   },
   methods: {
     update() {
-      this.showContainer = SteamerUpgrade.resetRequirement.isBought || PlayerProgress.simulationUnlocked();
+      this.showContainer =
+        SteamerUpgrade.resetRequirement.isBought ||
+        PlayerProgress.simulationUnlocked();
       this.showBtn = SteamerUpgrade.resetRequirement.isBought;
       this.canBigReset = Stuffing.bigResetCheck;
       this.colAmount = player.totalColls;
       this.extraAmount = Collections.extraAmount;
       const _gainedCols = gainedCols();
       this.gainedCols = _gainedCols;
-      this.currentColRate = _gainedCols / Math.clampMin(0.0005, Time.thisBigResetRealTime.totalMinutes);
+      this.currentColRate =
+        _gainedCols /
+        Math.clampMin(0.0005, Time.thisBigResetRealTime.totalMinutes);
       this.peakColRate = player.records.thisBigReset.bestColMin;
-      this.peakColRateVal = player.records.thisBigReset.bestColMinValue
+      this.peakColRateVal = player.records.thisBigReset.bestColMinValue;
       this.showColRate = this.peakColRate < this.rateThreshold;
       this.headerTextColored = player.options.headerTextColored;
       this.inChallenge = Player.isInNormalChallenge;
-      this.canSteamer = !player.
-      break && Player.canFixSteamer;
+      this.canSteamer = !player.break && Player.canFixSteamer;
     },
     bigReset() {
-      requestBigReset()
-    }
+      requestBigReset();
+    },
   },
   computed: {
     rateThreshold: () => 1e15,
     amountStyle() {
-      if (!this.headerTextColored || this.colAmount < this.rateThreshold) return {
-        "transition-duration": "0s"
-      };
-      if (this.hover) return {
-        color: "black",
-        "transition-duration": "0.2s"
-      };
+      if (!this.headerTextColored || this.colAmount < this.rateThreshold)
+        return {
+          'transition-duration': '0s',
+        };
+      if (this.hover)
+        return {
+          color: 'black',
+          'transition-duration': '0.2s',
+        };
 
       // Dynamically generate red-text-green based on the CSS entry for text color, returning a raw 6-digit hex color
       // code. stepRGB is an array specifying the three RGB codes, which are then interpolated between in order to
       // generate the final color; only ratios between 0.9-1.1 give a color gradient
       const textHexCode = getComputedStyle(document.body)
-        .getPropertyValue("--color-text")
-        .split("#")[1];
+        .getPropertyValue('--color-text')
+        .split('#')[1];
       const stepRGB = [
         [255, 0, 0],
         [
-        parseInt(textHexCode.substring(0, 2), 16),
-        parseInt(textHexCode.substring(2, 4), 16),
-        parseInt(textHexCode.substring(4), 16)],
-        [0, 255, 0]
+          parseInt(textHexCode.substring(0, 2), 16),
+          parseInt(textHexCode.substring(2, 4), 16),
+          parseInt(textHexCode.substring(4), 16),
+        ],
+        [0, 255, 0],
       ];
       const ratio = Math.log(this.gainedCols) / Math.log(this.colAmount);
-      const interFn = index => {
+      const interFn = (index) => {
         if (ratio < 0.9) return stepRGB[0][index];
         if (ratio < 1) {
           const r = 10 * (ratio - 0.9);
-          return Math.round(stepRGB[0][index] * (1 - r) + stepRGB[1][index] * r);
+          return Math.round(
+            stepRGB[0][index] * (1 - r) + stepRGB[1][index] * r,
+          );
         }
         if (ratio < 1.1) {
           const r = 10 * (ratio - 1);
-          return Math.round(stepRGB[1][index] * (1 - r) + stepRGB[2][index] * r);
+          return Math.round(
+            stepRGB[1][index] * (1 - r) + stepRGB[2][index] * r,
+          );
         }
         return stepRGB[2][index];
       };
       const rgb = [interFn(0), interFn(1), interFn(2)];
       return {
-        color: `rgb(${rgb.join(",")})`,
-        "transition-duration": "0.2s"
+        color: `rgb(${rgb.join(',')})`,
+        'transition-duration': '0.2s',
       };
     },
     buttonClassObject() {
       return {
-        "o-prestige-button": true,
-        "o-big-reset-button": true,
-        "o-big-reset-button--unavailable": !this.canBigReset
-      }
+        'o-prestige-button': true,
+        'o-big-reset-button': true,
+        'o-big-reset-button--unavailable': !this.canBigReset,
+      };
     },
     goal() {
-      return 1e50
-    }
+      return 1e50;
+    },
   },
   template: `
   <div
@@ -156,5 +166,5 @@ export default {
       </template>
     </button>
   </div>
-  `
-}
+  `,
+};

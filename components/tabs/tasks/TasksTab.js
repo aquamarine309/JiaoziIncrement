@@ -1,22 +1,26 @@
-import TaskEntry from "./TaskEntry.js";
-import PrimaryButton from "../../PrimaryButton.js";
+/**
+ * Task tab: lists all repeatable tasks and provides a button that toggles
+ * every task autobuyer at once.
+ */
+import TaskEntry from './TaskEntry.js';
+import PrimaryButton from '../../PrimaryButton.js';
 
 export default {
-  name: "TasksTab",
+  name: 'TasksTab',
   components: {
     TaskEntry,
-    PrimaryButton
+    PrimaryButton,
   },
   computed: {
     tasks() {
-      return Task.all
-    }
+      return Task.all;
+    },
   },
   data() {
     return {
-      isAuto: false
-    }
-  }, 
+      isAuto: false,
+    };
+  },
   methods: {
     update() {
       this.isAuto = SimulationMilestone.qols.isReached;
@@ -26,7 +30,7 @@ export default {
       for (let i = 1; i < 5; i++) {
         Autobuyer.task(i).isActive = !areEnabled;
       }
-    }
+    },
   },
   template: `
     <div>
@@ -45,5 +49,5 @@ export default {
         />
       </div>
     </div>
-  `
-}
+  `,
+};

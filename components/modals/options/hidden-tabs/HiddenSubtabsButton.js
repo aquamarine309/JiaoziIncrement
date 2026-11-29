@@ -1,18 +1,18 @@
 export default {
-  name: "HiddenSubtabsButton",
+  name: 'HiddenSubtabsButton',
   props: {
     subtab: {
       type: Object,
-      required: true
+      required: true,
     },
     tab: {
       type: Object,
-      required: true
+      required: true,
     },
     changeEnabled: {
       type: Boolean,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -22,17 +22,21 @@ export default {
   },
   computed: {
     isCurrentSubtab() {
-      return this.tab.id === Tabs.current.id && this.subtab.id === Tabs.current._currentSubtab.id;
+      return (
+        this.tab.id === Tabs.current.id &&
+        this.subtab.id === Tabs.current._currentSubtab.id
+      );
     },
     classObject() {
       return {
-        "c-hide-modal-tab-button": true,
-        "c-hide-modal-button--active": !this.hidden,
-        "c-hide-modal-button--inactive": this.hidden,
-        "c-hide-modal-button--always-visible": !this.hidable || this.isCurrentSubtab,
+        'c-hide-modal-tab-button': true,
+        'c-hide-modal-button--active': !this.hidden,
+        'c-hide-modal-button--inactive': this.hidden,
+        'c-hide-modal-button--always-visible':
+          !this.hidable || this.isCurrentSubtab,
         [`c-hide-modal-tab-button--${this.tab.key}`]: !this.isCurrentSubtab,
-      }
-    }
+      };
+    },
   },
   methods: {
     update() {
@@ -42,7 +46,7 @@ export default {
     toggleVisibility() {
       if (!this.changeEnabled) return;
       this.subtab.toggleVisibility();
-    }
+    },
   },
   template: `
   <div
@@ -59,5 +63,5 @@ export default {
       </div>
     </div>
   </div>
-  `
-}
+  `,
+};

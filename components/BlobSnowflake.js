@@ -1,12 +1,12 @@
-import TWEEN from "../modules/Tween.js";
+import TWEEN from '../modules/Tween.js';
 
 export default {
-  name: "BlobSnowflake",
+  name: 'BlobSnowflake',
   props: {
     bounds: {
       type: Object,
       required: true,
-    }
+    },
   },
   mounted() {
     this.fly();
@@ -32,19 +32,19 @@ export default {
       const snowMoveDir = Math.random() - 0.5;
 
       const tweenZig = new TWEEN.Tween(snowPos)
-        .to({ x: `${snowMoveDir < 0 ? "-" : "+"}${snowMoveX}` }, snowSpeed)
+        .to({ x: `${snowMoveDir < 0 ? '-' : '+'}${snowMoveX}` }, snowSpeed)
         .easing(TWEEN.Easing.Sinusoidal.InOut);
 
       const tweenZag = new TWEEN.Tween(snowPos)
-        .to({ x: `${snowMoveDir < 0 ? "+" : "-"}${snowMoveX}` }, snowSpeed)
+        .to({ x: `${snowMoveDir < 0 ? '+' : '-'}${snowMoveX}` }, snowSpeed)
         .easing(TWEEN.Easing.Sinusoidal.InOut);
 
       const tweenDrop = new TWEEN.Tween(snowPos)
         .to({ y: `+${snowMoveY}` }, snowSpeed)
         .easing(TWEEN.Easing.Linear.None)
         .onUpdate(() => {
-          this.$el.setAttribute("x", snowPos.x);
-          this.$el.setAttribute("y", snowPos.y);
+          this.$el.setAttribute('x', snowPos.x);
+          this.$el.setAttribute('y', snowPos.y);
           if (snowPos.y > snowPosBottom) {
             tweenZig.chain(tweenZigZagReset);
             tweenZag.chain(tweenZigZagReset);
@@ -53,7 +53,14 @@ export default {
         });
 
       const tweenZigZagReset = new TWEEN.Tween(snowPos)
-        .to({ x: windowSideOffset + Math.random() * (bounds.x - windowSideOffset * 2) }, 0)
+        .to(
+          {
+            x:
+              windowSideOffset +
+              Math.random() * (bounds.x - windowSideOffset * 2),
+          },
+          0,
+        )
         .chain(tweenZig)
         .easing(TWEEN.Easing.Linear.None);
 
@@ -63,9 +70,9 @@ export default {
         .chain(tweenDrop)
         .onUpdate(() => {
           this.$el.textContent = snowText();
-          this.$el.setAttribute("x", snowPos.x);
-          this.$el.setAttribute("y", snowPos.y);
-          this.$el.setAttribute("font-size", `${snowSize}em`);
+          this.$el.setAttribute('x', snowPos.x);
+          this.$el.setAttribute('y', snowPos.y);
+          this.$el.setAttribute('font-size', `${snowSize}em`);
           tweenZig.chain(tweenZag);
           tweenZag.chain(tweenZig);
           tweenDrop.chain(tweenDrop);
@@ -73,11 +80,17 @@ export default {
 
       tweenZigZagReset.start(snowDelay);
       tweenDropReset.start(snowDelay);
-      this.tweens = [tweenZig, tweenZag, tweenDrop, tweenZigZagReset, tweenDropReset];
+      this.tweens = [
+        tweenZig,
+        tweenZag,
+        tweenDrop,
+        tweenZigZagReset,
+        tweenDropReset,
+      ];
 
       function snowText() {
         const LEN = 23;
-        const START = "\uE010";
+        const START = '\uE010';
         const START_HEX = START.codePointAt(0) || 65;
         const SNOW = [];
         for (let i = 0; i < LEN; i++) {
@@ -88,5 +101,5 @@ export default {
     },
   },
   template: `
-  <text class="o-blob-snowflake" />`
-}
+  <text class="o-blob-snowflake" />`,
+};

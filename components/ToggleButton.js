@@ -1,42 +1,42 @@
 export default {
-name: "ToggleButton",
-props: {
-label: {
-type: String,
-required: false,
-default: ""
-},
-on: {
-type: String,
-required: false,
-default: "ON"
-},
-off: {
-type: String,
-required: false,
-default: "OFF"
-},
-value: {
-type: Boolean,
-required: true
-},
-tooltipClass: {
-type: String,
-required: false,
-default: ""
-},
-tooltipContent: {
-type: String,
-required: false,
-default: ""
-}
-},
-computed: {
-displayText() {
-return `${this.label} ${this.value ? this.on : this.off}`.trim();
-}
-},
-template: `<button
+  name: 'ToggleButton',
+  props: {
+    label: {
+      type: String,
+      required: false,
+      default: '',
+    },
+    on: {
+      type: String,
+      required: false,
+      default: 'ON',
+    },
+    off: {
+      type: String,
+      required: false,
+      default: 'OFF',
+    },
+    value: {
+      type: Boolean,
+      required: true,
+    },
+    tooltipClass: {
+      type: String,
+      required: false,
+      default: '',
+    },
+    tooltipContent: {
+      type: String,
+      required: false,
+      default: '',
+    },
+  },
+  computed: {
+    displayText() {
+      return `${this.label} ${this.value ? this.on : this.off}`.trim();
+    },
+  },
+  template: `<button
 v-bind="$attrs"
 @click="emitInput(!value)"
 >
@@ -47,5 +47,5 @@ v-if="tooltipClass"
 >
 {{ tooltipContent }}
 </div>
-</button>`
-}
+</button>`,
+};

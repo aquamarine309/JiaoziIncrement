@@ -1,61 +1,64 @@
-import HintText from "./HintText.js";
+import HintText from './HintText.js';
 
-export
-default {
-  name: "ChallengeBox",
+export default {
+  name: 'ChallengeBox',
   components: {
-    HintText
+    HintText,
   },
   props: {
     name: {
       type: String,
-      required: true
+      required: true,
     },
     isUnlocked: {
       type: Boolean,
-      required: true
+      required: true,
     },
     isRunning: {
       type: Boolean,
-      required: true
+      required: true,
     },
     isCompleted: {
       type: Boolean,
-      required: true
+      required: true,
     },
     lockedAt: {
       type: Decimal,
       required: false,
-      default: undefined
+      default: undefined,
     },
     overrideLabel: {
       type: String,
       required: false,
-      default: "",
+      default: '',
     },
   },
   computed: {
     buttonClassObject() {
-      const challengeLocked = !(this.isCompleted || this.isRunning || this.isUnlocked);
+      const challengeLocked = !(
+        this.isCompleted ||
+        this.isRunning ||
+        this.isUnlocked
+      );
       // It's important to disable the cursor for Normal Challenge 1, challenges that are running, or
       // for challenges unable to be unlocked and not unlocked.
       const challengeNotEnterable = !this.isUnlocked || this.isRunning;
       return {
-        "o-challenge-btn": true,
-        "o-challenge-btn--running": this.isRunning,
-        "o-challenge-btn--completed": this.isCompleted && this.isUnlocked,
-        "o-challenge-btn--unlocked": !this.isCompleted && this.isUnlocked,
-        "o-challenge-btn--locked": challengeLocked,
-        "o-challenge-btn--unenterable": challengeNotEnterable,
+        'o-challenge-btn': true,
+        'o-challenge-btn--running': this.isRunning,
+        'o-challenge-btn--completed': this.isCompleted && this.isUnlocked,
+        'o-challenge-btn--unlocked': !this.isCompleted && this.isUnlocked,
+        'o-challenge-btn--locked': challengeLocked,
+        'o-challenge-btn--unenterable': challengeNotEnterable,
       };
     },
     buttonText() {
       if (this.overrideLabel.length > 0) return this.overrideLabel;
-      if (this.isRunning) return $t("running");
-      if (this.isCompleted) return $t("completed");
-      if (this.isUnlocked) return $t("start");
-      return `${$t("locked")}`;
-    }
+      if (this.isRunning) return $t('running');
+      if (this.isCompleted) return $t('completed');
+      if (this.isUnlocked) return $t('start');
+      return `${$t('locked')}`;
+    },
   },
   template: `
   <div class="c-challenge-box l-challenge-box">
@@ -75,5 +78,5 @@ default {
     </button>
     <slot name="bottom" />
   </div>
-  `
-}
+  `,
+};

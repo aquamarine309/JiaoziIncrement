@@ -1,15 +1,15 @@
-import BackupEntry from "./BackupEntry.js";
-import ModalWrapper from "../ModalWrapper.js";
-import PrimaryButton from "../../PrimaryButton.js";
+import BackupEntry from './BackupEntry.js';
+import ModalWrapper from '../ModalWrapper.js';
+import PrimaryButton from '../../PrimaryButton.js';
 
-import { AutoBackupSlots } from "../../../core/storage/index.js";
+import { AutoBackupSlots } from '../../../core/storage/index.js';
 
 export default {
-  name: "BackupWindowModal",
+  name: 'BackupWindowModal',
   components: {
     ModalWrapper,
     BackupEntry,
-    PrimaryButton
+    PrimaryButton,
   },
   data() {
     return {
@@ -20,7 +20,7 @@ export default {
   },
   computed: {
     backupSlots: () => AutoBackupSlots,
-    deleteText: () => "clearing your browser cookies",
+    deleteText: () => 'clearing your browser cookies',
   },
   watch: {
     ignoreOffline(newValue) {
@@ -29,13 +29,15 @@ export default {
   },
   methods: {
     update() {
-      this.nextSave = Object.values(GameStorage.lastBackupTimes).map(t => t && t.backupTimer).sum();
+      this.nextSave = Object.values(GameStorage.lastBackupTimes)
+        .map((t) => t && t.backupTimer)
+        .sum();
       this.ignoreOffline = player.options.loadBackupWithoutOffline;
     },
     offlineOptionClass() {
       return {
-        "c-modal__confirmation-toggle__checkbox": true,
-        "c-modal__confirmation-toggle__checkbox--active": this.ignoreOffline
+        'c-modal__confirmation-toggle__checkbox': true,
+        'c-modal__confirmation-toggle__checkbox--active': this.ignoreOffline,
       };
     },
     toggleOffline() {
@@ -46,7 +48,7 @@ export default {
       if (event.target.files.length === 0) return;
 
       const reader = new FileReader();
-      reader.onload = function() {
+      reader.onload = function () {
         GameStorage.importBackupsFromFile(reader.result);
       };
       reader.readAsText(event.target.files[0]);
@@ -54,13 +56,10 @@ export default {
   },
   template: `<ModalWrapper>
 <template #header>
-自动备份存档
+{{ $t('ui_modal_backup_header') }}
 </template>
 <div class="c-info c-modal--short">
-游戏会根据您在线或离线花费的时间进行自动备份。
-在线备份的计时器仅在游戏打开时运行，离线备份仅保存到备份槽
-具有最长的适用定时器。
-此外，每当加载此处的备份时，您当前保存的内容都会保存到最后一个中。
+{{ $t('ui_modal_backup_info') }}
 <div
 class="c-modal__confirmation-toggle"
 @click="toggleOffline"
@@ -105,5 +104,5 @@ accept=".txt"
 </div>
 Each of your three save slots has its own separate set of backups.
 </div>
-</ModalWrapper>`
-}
+</ModalWrapper>`,
+};

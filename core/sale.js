@@ -1,4 +1,4 @@
-import { DC } from './constants.js'
+import { DC } from './constants.js';
 
 export function saleReset() {
   if (!Sale.isAvailable) return false;
@@ -17,9 +17,9 @@ export function gainedMoney() {
   jiaozi = jiaozi.powEffectOf(NormalChallenge(2));
   const isMoreThanMax = jiaozi.gt(player.maxResetJiaozi);
   let unit = DC.D0_390895;
-  const calcLessPart = j => {
+  const calcLessPart = (j) => {
     return j.pow(0.85).times(unit);
-  }
+  };
   let result;
   if (Collections.fire.isEffectActive) {
     result = jiaozi.times(unit);
@@ -34,7 +34,6 @@ export function gainedMoney() {
 }
 
 export class Sale {
-
   static get requirement() {
     if (NormalChallenge(4).isRunning) return 1e21;
     if (Collections.adofai.isEffectActive) return 50;
@@ -42,11 +41,15 @@ export class Sale {
   }
 
   static get isAvailable() {
-    return Currency.jiaozi.gte(this.requirement) && (player.break || !Player.canFixSteamer);
+    return (
+      Currency.jiaozi.gte(this.requirement) &&
+      (player.break || !Player.canFixSteamer)
+    );
   }
 
   static get unavailableText() {
-    if (Currency.jiaozi.lt(this.requirement)) return $t("atLeast", [quantify($t("jiaozi"), this.requirement, 2)]);
-    return $t("cannotSale");
+    if (Currency.jiaozi.lt(this.requirement))
+      return $t('atLeast', [quantify($t('jiaozi'), this.requirement, 2)]);
+    return $t('cannotSale');
   }
 }

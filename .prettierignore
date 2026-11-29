@@ -1,0 +1,5 @@
+# 第三方库（vue、pako、break_infinity 等），保持原样
+modules/
+# 资源文件
+images/
+*.min.js

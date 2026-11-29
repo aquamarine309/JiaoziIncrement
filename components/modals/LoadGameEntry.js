@@ -1,21 +1,21 @@
-import PrimaryButton from "../PrimaryButton.js";
+import PrimaryButton from '../PrimaryButton.js';
 
 export default {
-  name: "LoadGameEntry",
+  name: 'LoadGameEntry',
   components: {
-    PrimaryButton
+    PrimaryButton,
   },
   props: {
     saveId: {
       type: Number,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     const save = GameStorage.saves[this.saveId];
     return {
       jiaozi: new Decimal(save ? save.jiaozi : 10),
-      fileName: save ? save.options.saveFileName : ""
+      fileName: save ? save.options.saveFileName : '',
     };
   },
   computed: {
@@ -23,20 +23,20 @@ export default {
       return GameStorage.currentSlot === this.saveId;
     },
     save() {
-      return $t("save");
+      return $t('save');
     },
     fileNameText() {
-      return $t("fileName");
+      return $t('fileName');
     },
     dumpling() {
-      return $t("jiaozi", null, true);
+      return $t('jiaozi', null, true);
     },
     loadText() {
-      return $t("load");
+      return $t('load');
     },
     selected() {
-      return $t("selected");
-    }
+      return $t('selected');
+    },
   },
   methods: {
     load() {
@@ -49,7 +49,7 @@ export default {
       if (this.isSelected) {
         this.jiaozi.copyFrom(Currency.jiaozi);
       }
-    }
+    },
   },
   template: `
   <div class="l-modal-options__save-record">
@@ -62,5 +62,5 @@ export default {
     >
       {{ loadText }}
     </PrimaryButton>
-  </div>`
-}
+  </div>`,
+};

@@ -1,9 +1,15 @@
+/**
+ * The "fix steamer" call-to-action shown during normal play.
+ *
+ * It only appears before breaking, while a steamer reset is allowed, and
+ * switches to a compact layout for very fast first runs.
+ */
 export default {
-  name: "FixSteamerButton",
+  name: 'FixSteamerButton',
   data() {
     return {
       smallSteamer: false,
-      shouldDisplay: false
+      shouldDisplay: false,
     };
   },
   methods: {
@@ -15,7 +21,7 @@ export default {
     handleClick() {
       if (PlayerProgress.steamerUnlocked()) manualSteamerRequest();
       else Modal.steamer.show();
-    }
+    },
   },
   template: `
     <span v-if="shouldDisplay">
@@ -36,5 +42,5 @@ export default {
           {{ $t("fixSteamer") }}
         </button>
       </div>
-    </span>`
-}
+    </span>`,
+};

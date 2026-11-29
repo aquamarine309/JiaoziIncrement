@@ -1,15 +1,15 @@
-import { deepmergeAll } from "../../deepmerge.js";
+import { deepmergeAll } from '../../deepmerge.js';
 
 export const migrations = {
   patches: {
-    2.1: player => {
+    2.1: (player) => {
       player.makers.push({
         amount: 0,
-        bought: 0
+        bought: 0,
       });
       player.auto.makers.all.push(Player.defaultStart.auto.makers.all[8]);
     },
-    7.3: player => {
+    7.3: (player) => {
       if (player.concludes) {
         player.simulations = new Decimal(player.concludes);
       }
@@ -18,12 +18,15 @@ export const migrations = {
       const collectionUnlocked = player.bigResetCount.gt(0) || steamerUnlocked;
       let maxMakerTier = 0;
       if (!collectionUnlocked) {
-        maxMakerTier = Math.max(player.makers.findIndex(m => m.amount.eq(0)), player.stuffing);
+        maxMakerTier = Math.max(
+          player.makers.findIndex((m) => m.amount.eq(0)),
+          player.stuffing,
+        );
       } else if (!steamerUnlocked) {
         maxMakerTier = 4;
 
         //r22
-        if (player.collections.every(c => c >= 1)) {
+        if (player.collections.every((c) => c >= 1)) {
           player.achievementBits[1] |= 2;
         }
       } else if (!player.break && !simulationUnlocked) {
@@ -37,7 +40,7 @@ export const migrations = {
 
       //r11 - r18
       for (let i = 0; i < maxMakerTier; i++) {
-        player.achievementBits[0] |= (1 << i);
+        player.achievementBits[0] |= 1 << i;
       }
 
       //r21
@@ -57,7 +60,10 @@ export const migrations = {
       }
 
       //27
-      if ((player.challenge.normal.completedBits & 1) !== 0 || simulationUnlocked) {
+      if (
+        (player.challenge.normal.completedBits & 1) !== 0 ||
+        simulationUnlocked
+      ) {
         player.achievementBits[1] |= 64;
       }
 
@@ -73,7 +79,10 @@ export const migrations = {
       if (player.factories[3].isUnlocked || simulationUnlocked) {
         player.achievementBits[2] |= 2;
       }
-      if (player.tasks && Object.values(player.tasks).every(t => t >= 1) || simulationUnlocked) {
+      if (
+        (player.tasks && Object.values(player.tasks).every((t) => t >= 1)) ||
+        simulationUnlocked
+      ) {
         player.achievementBits[2] |= 4;
       }
       if (player.factories[7].isUnlocked || simulationUnlocked) {
@@ -95,34 +104,38 @@ export const migrations = {
       delete player.GAME_VERSION;
       delete player.simulationNodes;
     },
-    7.4: player => {
+    7.4: (player) => {
       if (player.cores.gte(5)) {
         player.challenge.normal.completedBits = 510;
       }
     },
-    8: player => {
-      if (typeof player.simulation.upgrades.review[0] === "number") return;
+    8: (player) => {
+      if (typeof player.simulation.upgrades.review[0] === 'number') return;
 
       delete player.simulation.upgrades.review.activeId;
       delete player.simulation.upgrades.review.purchases;
       delete player.simulation.upgrades.preview;
     },
-    8.1: player => {
-      player.options.lastOpenSubtab[7] = 
-      Math.max(0, player.options.lastOpenSubtab[7] - 1);
+    8.1: (player) => {
+      player.options.lastOpenSubtab[7] = Math.max(
+        0,
+        player.options.lastOpenSubtab[7] - 1,
+      );
     },
-    8.11: player => {
+    8.11: (player) => {
       //RARE: (1 << 4) | (1 << 5)
       player.requirementChecks.simulation.allRare = player.activeColBits === 48;
     },
-    8.12: player => {
-      player.records.recentBigReset = Player.defaultStart.records.recentBigReset;
+    8.12: (player) => {
+      player.records.recentBigReset =
+        Player.defaultStart.records.recentBigReset;
       player.records.recentSteamer = Player.defaultStart.records.recentSteamer;
-      player.records.recentSimulation = Player.defaultStart.records.recentSimulation;
+      player.records.recentSimulation =
+        Player.defaultStart.records.recentSimulation;
     },
-    8.14: player => {
-      player.collections = player.collections.map(coll => Math.round(coll));
-    }
+    8.14: (player) => {
+      player.collections = player.collections.map((coll) => Math.round(coll));
+    },
   },
   prePatch(saveData) {
     saveData.version = saveData.version || 0;
@@ -133,7 +146,10 @@ export const migrations = {
     const player = deepmergeAll([Player.defaultStart, saveData]);
     const versions = Object.keys(this.patches).map(parseFloat).sort();
     let version;
-    while ((version = versions.find(v => player.version < v && v < maxVersion)) !== undefined) {
+    while (
+      (version = versions.find((v) => player.version < v && v < maxVersion)) !==
+      undefined
+    ) {
       const patch = this.patches[version];
       patch(player);
       player.version = version;
@@ -142,6 +158,11 @@ export const migrations = {
   },
 
   patchPlayer(saveData) {
-    return this.patch(saveData, Object.keys(migrations.patches).map(k => Number(k)).max() + 1);
-  }
-}
+    return this.patch(
+      saveData,
+      Object.keys(migrations.patches)
+        .map((k) => Number(k))
+        .max() + 1,
+    );
+  },
+};

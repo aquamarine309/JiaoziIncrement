@@ -1,4 +1,4 @@
-import { Effect } from "./effect.js";
+import { Effect } from './effect.js';
 
 /**
  * @abstract
@@ -6,7 +6,7 @@ import { Effect } from "./effect.js";
 export class GameMechanicState extends Effect {
   constructor(config) {
     if (!config) {
-      throw new Error("Must specify config for GameMechanicState");
+      throw new Error('Must specify config for GameMechanicState');
     }
     super(config.effect, config.cap, config.effectCondition);
     this._config = config;
@@ -15,14 +15,22 @@ export class GameMechanicState extends Effect {
       for (const key in config.effects) {
         const nested = config.effects[key];
         let effect;
-        if (typeof nested === "number" || typeof nested === "function" || nested instanceof Decimal) {
+        if (
+          typeof nested === 'number' ||
+          typeof nested === 'function' ||
+          nested instanceof Decimal
+        ) {
           effect = new Effect(nested);
         } else {
-          effect = new Effect(nested.effect, nested.cap, nested.effectCondition);
+          effect = new Effect(
+            nested.effect,
+            nested.cap,
+            nested.effectCondition,
+          );
         }
-        Object.defineProperty(effect, "isEffectActive", {
+        Object.defineProperty(effect, 'isEffectActive', {
           configurable: false,
-          get: () => this.isEffectActive
+          get: () => this.isEffectActive,
         });
         this.effects[key] = effect;
       }
@@ -44,8 +52,8 @@ export class GameMechanicState extends Effect {
   }
 
   static createAccessor(gameData) {
-    const index = mapGameData(gameData, config => new this(config));
-    const accessor = id => index[id];
+    const index = mapGameData(gameData, (config) => new this(config));
+    const accessor = (id) => index[id];
     accessor.index = index;
     return accessor;
   }

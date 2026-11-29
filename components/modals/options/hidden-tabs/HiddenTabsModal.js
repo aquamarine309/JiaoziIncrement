@@ -1,8 +1,8 @@
-import HiddenTabGroup from "./HiddenTabGroup.js";
-import ModalWrapperOptions from "../ModalWrapperOptions.js";
+import HiddenTabGroup from './HiddenTabGroup.js';
+import ModalWrapperOptions from '../ModalWrapperOptions.js';
 
 export default {
-  name: "HiddenTabsModal",
+  name: 'HiddenTabsModal',
   components: {
     HiddenTabGroup,
     ModalWrapperOptions,
@@ -13,14 +13,14 @@ export default {
   template: `
   <ModalWrapperOptions class="l-wrapper">
     <template #header>
-      修改可见标签页
+      {{ $t('ui_modal_hidden_tabs_header') }}
     </template>
     <div class="c-modal--short">
-      点击按钮以切换显示状态
+      {{ $t('ui_modal_hidden_tabs_click') }}
       <br>
-      你无法隐藏某些标签页
+      {{ $t('ui_modal_hidden_tabs_locked') }}
       <br>
-      隐藏标签页的同时也会隐藏其子标签页
+      {{ $t('ui_modal_hidden_tabs_subtabs') }}
       <br>
       <HiddenTabGroup
         v-for="(tab, index) in tabs"
@@ -31,5 +31,5 @@ export default {
       />
     </div>
   </ModalWrapperOptions>
-  `
-}
+  `,
+};

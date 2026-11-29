@@ -1,17 +1,17 @@
-import PrimaryButton from "../../PrimaryButton.js";
+import PrimaryButton from '../../PrimaryButton.js';
 
-import { BACKUP_SLOT_TYPE } from "../../../core/storage/index.js";
+import { BACKUP_SLOT_TYPE } from '../../../core/storage/index.js';
 
 export default {
-  name: "BackupEntry",
+  name: 'BackupEntry',
   components: {
-    PrimaryButton
+    PrimaryButton,
   },
   props: {
     slotData: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -23,11 +23,11 @@ export default {
       return GameStorage.loadFromBackup(this.slotData.id);
     },
     progressStr() {
-      if (!this.save) return "(空)";
+      if (!this.save) return $t('ui_modal_backup_empty');
 
       // These will be checked in order; the first nonzero resource will be returned
       const resources = [this.save.jiaozi];
-      const names = ['饺子'];
+      const names = [$t('jiaozi')];
 
       for (let index = 0; index < resources.length; index++) {
         const val = new Decimal(resources[index]);
@@ -35,26 +35,28 @@ export default {
       }
 
       // In practice this should never happen, unless a save triggers on the same tick the very first AD1 is bought
-      return "没有资源";
+      return $t('ui_modal_backup_no_resources');
     },
     slotType() {
       const formattedTime = this.slotData.intervalStr?.();
       switch (this.slotData.type) {
         case BACKUP_SLOT_TYPE.ONLINE:
-          return `每在线${formattedTime}时存档`;
+          return $t('ui_modal_backup_slot_online', [formattedTime]);
         case BACKUP_SLOT_TYPE.OFFLINE:
-          return `离线后${formattedTime}存档`;
+          return $t('ui_modal_backup_slot_offline', [formattedTime]);
         case BACKUP_SLOT_TYPE.RESERVE:
-          return "加载前存档";
+          return $t('ui_modal_backup_slot_reserve');
         default:
-          throw new Error("Unrecognized backup save type");
+          throw new Error('Unrecognized backup save type');
       }
     },
     lastSaved() {
       const lastSave = GameStorage.lastBackupTimes[this.slotData.id]?.date ?? 0;
-      return lastSave ?
-        `上次存档: ${TimeSpan.fromMilliseconds(this.currTime - lastSave)} 之前` :
-        "当前存档槽未使用";
+      return lastSave
+        ? $t('ui_modal_backup_last_saved', [
+            TimeSpan.fromMilliseconds(this.currTime - lastSave).toString(),
+          ])
+        : $t('ui_modal_backup_slot_unused');
     },
   },
   methods: {
@@ -73,10 +75,12 @@ export default {
       GameStorage.saveToReserveSlot();
 
       GameStorage.ignoreBackupTimer = true;
-      GameStorage.offlineEnabled = player.options.loadBackupWithoutOffline ? false : undefined;
+      GameStorage.offlineEnabled = player.options.loadBackupWithoutOffline
+        ? false
+        : undefined;
       GameStorage.oldBackupTimer = player.backupTimer;
       GameStorage.loadPlayerObject(toLoad);
-      GameUI.notify.info(`游戏以保存备用存档 #${this.slotData.id}`);
+      GameUI.notify.info($t('ui_modal_backup_saved', [this.slotData.id]));
       GameStorage.loadBackupTimes();
       GameStorage.ignoreBackupTimer = false;
       GameStorage.offlineEnabled = undefined;
@@ -96,7 +100,7 @@ class="o-primary-btn--width-medium"
 :class="{ 'o-primary-btn--disabled' : !save }"
 @click="load()"
 >
-加载
+{{ $t('ui_modal_backup_load') }}
 </PrimaryButton>
-</div>`
-}
+</div>`,
+};

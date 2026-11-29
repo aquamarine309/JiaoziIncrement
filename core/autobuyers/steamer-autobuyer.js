@@ -1,4 +1,4 @@
-import { AutobuyerState } from "./autobuyer.js";
+import { AutobuyerState } from './autobuyer.js';
 
 export class SteamerAutobuyerState extends AutobuyerState {
   get data() {
@@ -6,7 +6,7 @@ export class SteamerAutobuyerState extends AutobuyerState {
   }
 
   get name() {
-    return $t("steamer");
+    return $t('steamer');
   }
 
   maxIntervalForFree() {}
@@ -98,7 +98,9 @@ export class SteamerAutobuyerState extends AutobuyerState {
         return Time.thisSteamerRealTime.totalSeconds > this.time;
       case AUTO_STEAMER_MODE.X_HIGHEST:
       default:
-        return gainedSteamerCoins().gte(this.highestPrevPrestige.times(this.xHighest));
+        return gainedSteamerCoins().gte(
+          this.highestPrevPrestige.times(this.xHighest),
+        );
     }
   }
 

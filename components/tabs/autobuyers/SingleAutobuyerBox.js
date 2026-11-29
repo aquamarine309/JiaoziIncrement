@@ -1,20 +1,20 @@
-import AutobuyerInput from "./AutobuyerInput.js";
-import AutobuyerIntervalLabel from "./AutobuyerIntervalLabel.js";
-import AutobuyerSingleToggleLabel from "./AutobuyerSingleToggleLabel.js";
+import AutobuyerInput from './AutobuyerInput.js';
+import AutobuyerIntervalLabel from './AutobuyerIntervalLabel.js';
+import AutobuyerSingleToggleLabel from './AutobuyerSingleToggleLabel.js';
 
 // This component contains a single "special" autobuyer toggle (eg. sacrifice, annihilation, 2xIP etc.)
 export default {
-  name: "SingleAutobuyerBox",
+  name: 'SingleAutobuyerBox',
   components: {
     AutobuyerSingleToggleLabel,
     AutobuyerIntervalLabel,
-    AutobuyerInput
+    AutobuyerInput,
   },
   props: {
     autobuyer: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -26,7 +26,7 @@ export default {
   computed: {
     name() {
       return this.autobuyer.name;
-    }
+    },
   },
   methods: {
     update() {
@@ -56,5 +56,5 @@ export default {
       </span>
     </div>
   </span>
-  `
-}
+  `,
+};

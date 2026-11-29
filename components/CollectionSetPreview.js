@@ -1,24 +1,24 @@
-import CollectionComponent from "./CollectionComponent.js";
+import CollectionComponent from './CollectionComponent.js';
 
 export default {
-  name: "CollectionSetPreview",
+  name: 'CollectionSetPreview',
   components: {
-    CollectionComponent
+    CollectionComponent,
   },
   props: {
     activeBits: {
       type: Number,
       required: false,
-      default: 0
+      default: 0,
     },
     collections: {
       type: Array,
-      required: false
+      required: false,
     },
     label: {
       type: String,
-      required: false
-    }
+      required: false,
+    },
   },
   computed: {
     activeCollections() {
@@ -35,11 +35,11 @@ export default {
       return this.activeCollections.length > 0;
     },
     voidText() {
-      return $t("void");
+      return $t('void');
     },
     displayLabel() {
-      return this.label ?? $t("collocation_");
-    }
+      return this.label ?? $t('collocation_');
+    },
   },
   template: `
     <div class="l-collection-set-preview">
@@ -55,5 +55,5 @@ export default {
         {{ voidText }}
       </div>
     </div>
-  `
-}
+  `,
+};
